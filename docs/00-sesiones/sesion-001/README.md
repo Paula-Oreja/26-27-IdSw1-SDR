@@ -1,3 +1,19 @@
+<!-- NAV:START -->
+<div align="center">
+
+[![Inicio](https://img.shields.io/badge/Inicio-1f2328?style=flat&logo=github&logoColor=white)](../../../README.md)
+[![Sesiones](https://img.shields.io/badge/Sesiones-FFF?style=flat&logo=readthedocs&logoColor=black)](../../../docs/00-sesiones/README.md)
+[![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../docs/01-modeloDeDominio/README.md)
+[![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](../../../docs/02-casosDeUso/README.md)
+[![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](../../../docs/02-casosDeUso/02-detalle/README.md)
+[![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../docs/99-recursos/README.md)
+
+[Inicio](../../../README.md) / [Documentacion](../../../docs/README.md) / [Sesiones](../../../docs/00-sesiones/README.md) / **sesion-001**
+
+</div>
+
+---
+<!-- NAV:END -->
 
 # Sesión 001 de Requisitado con el cliente
 
@@ -220,3 +236,14 @@ Estos aspectos deberán consultarse y validarse con el cliente antes de consider
 - Confirmar con el cliente qué funcionalidades deben incluirse y cuáles quedan fuera del alcance.
 - Identificar las entidades principales del dominio a partir de las necesidades y los casos de uso validados.
 - Elaborar una primera versión del Modelo del Dominio, que será revisada y refinada en las siguientes sesiones.
+
+<!-- FOOTER:START -->
+
+---
+
+<div align="center">
+
+[Volver al indice](../README.md) | [sesion-002 &rarr;](../sesion-002/README.md)
+
+</div>
+<!-- FOOTER:END -->

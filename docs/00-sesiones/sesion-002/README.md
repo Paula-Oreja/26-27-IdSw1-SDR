@@ -1,3 +1,19 @@
+<!-- NAV:START -->
+<div align="center">
+
+[![Inicio](https://img.shields.io/badge/Inicio-1f2328?style=flat&logo=github&logoColor=white)](../../../README.md)
+[![Sesiones](https://img.shields.io/badge/Sesiones-FFF?style=flat&logo=readthedocs&logoColor=black)](../../../docs/00-sesiones/README.md)
+[![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../docs/01-modeloDeDominio/README.md)
+[![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](../../../docs/02-casosDeUso/README.md)
+[![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](../../../docs/02-casosDeUso/02-detalle/README.md)
+[![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../docs/99-recursos/README.md)
+
+[Inicio](../../../README.md) / [Documentacion](../../../docs/README.md) / [Sesiones](../../../docs/00-sesiones/README.md) / **sesion-002**
+
+</div>
+
+---
+<!-- NAV:END -->
 
 # Sesión 002 de Requisitado con el cliente
 
@@ -593,3 +609,14 @@ Las próximas actividades serán:
 8. Revisar las propuestas con el cliente e incorporar las modificaciones que se consideren necesarias.
 
 El objetivo de la siguiente reunión será **presentar y revisar los modelos del dominio propuestos por el equipo**, utilizándolos como base para continuar concretando las necesidades y el alcance de la Plataforma Alumni.
+
+<!-- FOOTER:START -->
+
+---
+
+<div align="center">
+
+[&larr; sesion-001](../sesion-001/README.md) | [Volver al indice](../README.md) | [sesion-003 &rarr;](../sesion-003/README.md)
+
+</div>
+<!-- FOOTER:END -->
