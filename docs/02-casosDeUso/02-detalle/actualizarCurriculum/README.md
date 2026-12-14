@@ -1,7 +1,7 @@
 # Caso de Uso: `actualizarCurriculum`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n actualizarCurriculum](./especificacion.svg)
+![Especificación actualizarCurriculum](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

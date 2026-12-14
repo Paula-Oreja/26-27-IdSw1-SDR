@@ -1,7 +1,7 @@
 # Caso de Uso: `publicarOfertaDeEmpleo`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n publicarOfertaDeEmpleo](./especificacion.svg)
+![Especificación publicarOfertaDeEmpleo](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

@@ -1,7 +1,7 @@
 # Caso de Uso: `publicarEvento`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n publicarEvento](./especificacion.svg)
+![Especificación publicarEvento](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

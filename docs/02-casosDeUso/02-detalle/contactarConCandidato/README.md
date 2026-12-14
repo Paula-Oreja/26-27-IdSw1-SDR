@@ -1,7 +1,7 @@
 # Caso de Uso: `contactarConCandidato`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n contactarConCandidato](./especificacion.svg)
+![Especificación contactarConCandidato](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

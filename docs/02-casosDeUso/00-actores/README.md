@@ -1,12 +1,12 @@
-# Actores y Casos de Uso por MÃ³dulo
+# Actores y Casos de Uso por Módulo
 
-## AdministraciÃ³n
+## Administración
 ### Vista general
-![Actores AdministraciÃ³n](./administracion/actores.svg)
+![Actores Administración](./administracion/actores.svg)
 - [PlantUML](./administracion/actores.puml)
 
-### Vista con mÃ©todos
-![Actores AdministraciÃ³n MÃ©todos](./administracion/actoresMetodos.svg)
+### Vista con métodos
+![Actores Administración Métodos](./administracion/actoresMetodos.svg)
 - [PlantUML](./administracion/actoresMetodos.puml)
 
 ---
@@ -16,8 +16,8 @@
 ![Actores Laboral](./laboral/actores.svg)
 - [PlantUML](./laboral/actores.puml)
 
-### Vista con mÃ©todos
-![Actores Laboral MÃ©todos](./laboral/actoresMetodos.svg)
+### Vista con métodos
+![Actores Laboral Métodos](./laboral/actoresMetodos.svg)
 - [PlantUML](./laboral/actoresMetodos.puml)
 
 ---
@@ -27,8 +27,8 @@
 ![Actores Privacidad](./privacidad/actores.svg)
 - [PlantUML](./privacidad/actores.puml)
 
-### Vista con mÃ©todos
-![Actores Privacidad MÃ©todos](./privacidad/actoresMetodos.svg)
+### Vista con métodos
+![Actores Privacidad Métodos](./privacidad/actoresMetodos.svg)
 - [PlantUML](./privacidad/actoresMetodos.puml)
 
 ---
@@ -38,6 +38,6 @@
 ![Actores Social](./social/actores.svg)
 - [PlantUML](./social/actores.puml)
 
-### Vista con mÃ©todos
-![Actores Social MÃ©todos](./social/actoresMetodos.svg)
+### Vista con métodos
+![Actores Social Métodos](./social/actoresMetodos.svg)
 - [PlantUML](./social/actoresMetodos.puml)

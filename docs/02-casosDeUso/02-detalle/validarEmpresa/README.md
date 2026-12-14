@@ -1,7 +1,7 @@
 # Caso de Uso: `validarEmpresa`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n validarEmpresa](./especificacion.svg)
+![Especificación validarEmpresa](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

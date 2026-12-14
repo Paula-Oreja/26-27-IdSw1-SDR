@@ -1,7 +1,7 @@
 # Caso de Uso: `editarPerfilProfesional`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n editarPerfilProfesional](./especificacion.svg)
+![Especificación editarPerfilProfesional](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

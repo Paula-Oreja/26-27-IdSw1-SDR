@@ -1,7 +1,7 @@
 # Caso de Uso: `consultarMetricas`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n consultarMetricas](./especificacion.svg)
+![Especificación consultarMetricas](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

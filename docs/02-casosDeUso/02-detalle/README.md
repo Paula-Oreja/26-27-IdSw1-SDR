@@ -1,8 +1,8 @@
 # Detalle de Casos de Uso
 
-Ãndice de especificaciones y diagramas de estado individuales.
+Índice de especificaciones y diagramas de estado individuales.
 
-| Caso de Uso | EspecificaciÃ³n | Diagrama de Estados |
+| Caso de Uso | Especificación | Diagrama de Estados |
 | :--- | :---: | :---: |
 | [actualizarCurriculum](./actualizarCurriculum/README.md) | Si \vert{}- |
 | [administrarAutorizacionesDeDatos](./administrarAutorizacionesDeDatos/README.md) | Si \vert{}- |

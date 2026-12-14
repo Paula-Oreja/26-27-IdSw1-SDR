@@ -1,7 +1,7 @@
 # Caso de Uso: `consultarCandidaturasRecibidas`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n consultarCandidaturasRecibidas](./especificacion.svg)
+![Especificación consultarCandidaturasRecibidas](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

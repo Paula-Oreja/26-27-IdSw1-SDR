@@ -1,7 +1,7 @@
 # Caso de Uso: `administrarPerfilesAlumni`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n administrarPerfilesAlumni](./especificacion.svg)
+![Especificación administrarPerfilesAlumni](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

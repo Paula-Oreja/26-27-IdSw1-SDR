@@ -1,7 +1,7 @@
 # Caso de Uso: `revisarPropuestaDeEvento`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n revisarPropuestaDeEvento](./especificacion.svg)
+![Especificación revisarPropuestaDeEvento](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

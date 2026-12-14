@@ -17,14 +17,14 @@
 
 </div>
 
-- [CÃ³digo PlantUML](./contextoGeneral.puml)
+- [Código PlantUML](./contextoGeneral.puml)
 
 ---
 
-## Contexto por MÃ³dulo
+## Contexto por Módulo
 
-### AdministraciÃ³n
-![Contexto AdministraciÃ³n](./administracion.svg)
+### Administración
+![Contexto Administración](./administracion.svg)
 - [PlantUML](./administracion.puml)
 
 ### Laboral

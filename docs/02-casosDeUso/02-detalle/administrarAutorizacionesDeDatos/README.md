@@ -1,7 +1,7 @@
 # Caso de Uso: `administrarAutorizacionesDeDatos`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n administrarAutorizacionesDeDatos](./especificacion.svg)
+![Especificación administrarAutorizacionesDeDatos](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

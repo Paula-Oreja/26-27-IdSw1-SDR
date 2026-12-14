@@ -1,7 +1,7 @@
 # Caso de Uso: `retirarOfertaDeEmpleo`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n retirarOfertaDeEmpleo](./especificacion.svg)
+![Especificación retirarOfertaDeEmpleo](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

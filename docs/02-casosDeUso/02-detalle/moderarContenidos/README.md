@@ -1,7 +1,7 @@
 # Caso de Uso: `moderarContenidos`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n moderarContenidos](./especificacion.svg)
+![Especificación moderarContenidos](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

@@ -1,7 +1,7 @@
 # Caso de Uso: `asignarPermisosAAlumni`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n asignarPermisosAAlumni](./especificacion.svg)
+![Especificación asignarPermisosAAlumni](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

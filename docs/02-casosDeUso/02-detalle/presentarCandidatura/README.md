@@ -1,7 +1,7 @@
 # Caso de Uso: `presentarCandidatura`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n presentarCandidatura](./especificacion.svg)
+![Especificación presentarCandidatura](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

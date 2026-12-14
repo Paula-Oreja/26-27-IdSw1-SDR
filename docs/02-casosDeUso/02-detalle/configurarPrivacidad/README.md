@@ -1,7 +1,7 @@
 # Caso de Uso: `configurarPrivacidad`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n configurarPrivacidad](./especificacion.svg)
+![Especificación configurarPrivacidad](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

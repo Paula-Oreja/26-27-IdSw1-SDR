@@ -1,7 +1,7 @@
 # Caso de Uso: `revisarOfertaDeEmpleo`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n revisarOfertaDeEmpleo](./especificacion.svg)
+![Especificación revisarOfertaDeEmpleo](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

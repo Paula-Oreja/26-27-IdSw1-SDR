@@ -10,6 +10,6 @@ Ciclo de vida de las entidades principales del sistema.
 ![Oferta de Empleo](./ofertaEmpleo/diagramaEstados.svg)
 - [Codigo PlantUML](./ofertaEmpleo/diagramaEstados.puml)
 
-## VerificaciÃ³n de Perfil
+## Verificación de Perfil
 ![Verificacion de Perfil](./verificacionPerfil/diagramaEstados.svg)
 - [Codigo PlantUML](./verificacionPerfil/diagramaEstados.puml)

@@ -16,5 +16,5 @@
 
 </div>
 
-- [CÃ³digo PlantUML del Modelo de Dominio](./recursos/modeloDeDominio.puml)
+- [Código PlantUML del Modelo de Dominio](./recursos/modeloDeDominio.puml)
 - [Diagramas de Estado de Entidades](./diagramasDeEstado/README.md)

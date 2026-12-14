@@ -1,12 +1,12 @@
 # Recursos Adicionales
 
-Esta carpeta contiene recursos adicionales que sirven como apoyo, referencias o entregables para el proyecto. Se organiza segÃºn el tipo de recurso para un acceso mÃ¡s fÃ¡cil.
+Esta carpeta contiene recursos adicionales que sirven como apoyo, referencias o entregables para el proyecto. Se organiza según el tipo de recurso para un acceso más fácil.
 
 ## Contenido
 
 - **Preguntas de requisitado:** [preguntasRequisitado.md](./preguntas/preguntasRequisitado.md)
 - **Borradores:** [primerBorradorEstados.puml](./borradores/primerBorradorEstados.puml)
-- **ImÃ¡genes de apoyo:**
+- **Imágenes de apoyo:**
   - [Logo Alumni](./imagenes/logo-alumni.png)
   - [Modelo de Dominio (Pizarra)](./imagenes/modelo-dominio-pizarra.png)
   - [Casos de Uso (Pizarra)](./imagenes/casos-de-uso.jpg)

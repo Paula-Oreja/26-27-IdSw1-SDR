@@ -1,7 +1,7 @@
 # Sesiones y Minutas
 
-Registro cronolÃ³gico de las sesiones de levantamiento de requisitos.
+Registro cronológico de las sesiones de levantamiento de requisitos.
 
-- [SesiÃ³n 001](./sesion-001/README.md)
-- [SesiÃ³n 002](./sesion-002/README.md)
-- [SesiÃ³n 003](./sesion-003/README.md)
+- [Sesión 001](./sesion-001/README.md)
+- [Sesión 002](./sesion-002/README.md)
+- [Sesión 003](./sesion-003/README.md)

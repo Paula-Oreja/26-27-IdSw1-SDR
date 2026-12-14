@@ -4,4 +4,4 @@
 
 ![Diagrama de Estados inscribirseEvento](./diagramaEstados.svg)
 
-- [CÃ³digo PlantUML](./diagramaEstados.puml)
+- [Código PlantUML](./diagramaEstados.puml)

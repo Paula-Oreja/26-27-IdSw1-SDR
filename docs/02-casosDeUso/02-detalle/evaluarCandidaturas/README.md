@@ -1,7 +1,7 @@
 # Caso de Uso: `evaluarCandidaturas`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n evaluarCandidaturas](./especificacion.svg)
+![Especificación evaluarCandidaturas](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)

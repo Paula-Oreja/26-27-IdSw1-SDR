@@ -1,7 +1,7 @@
 # Caso de Uso: `crearPerfilProfesional`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n crearPerfilProfesional](./especificacion.svg)
+![Especificación crearPerfilProfesional](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)
