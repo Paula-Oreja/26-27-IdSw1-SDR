@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Perfil y privacidad - editarPerfilProfesional()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "editarPerfilProfesional()" {
+
+    usecase "modificarDatosDeContacto()" as CU03_1
+    usecase "actualizarExperienciaLaboral()" as CU03_2
+    usecase "actualizarFormacionAcademica()" as CU03_3
+    usecase "gestionarIdiomasYCertificaciones()" as CU03_4
+    usecase "guardarCambiosDelPerfil()" as CU03_5
+
+}
+
+Alumni -- CU03_1
+Alumni -- CU03_2
+Alumni -- CU03_3
+Alumni -- CU03_4
+Alumni -- CU03_5
+@enduml
