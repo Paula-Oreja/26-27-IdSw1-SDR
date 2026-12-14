@@ -1,0 +1,29 @@
+@startuml
+title Plataforma Alumni - Administración - revisarOfertaDeEmpleo()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Administrador
+
+rectangle "revisarOfertaDeEmpleo()" {
+
+    usecase "consultarOfertasPendientes()" as CU26_1
+    usecase "verificarRequisitosYCondiciones()" as CU26_2
+    usecase "aprobarOfertaDeEmpleo()" as CU26_3
+    usecase "rechazarOfertaDeEmpleo()" as CU26_4
+    usecase "solicitarModificacionDeOferta()" as CU26_5
+    usecase "notificarEstadoAEmpresa()" as CU26_6
+
+}
+
+Administrador -- CU26_1
+Administrador -- CU26_2
+Administrador -- CU26_3
+Administrador -- CU26_4
+Administrador -- CU26_5
+Administrador -- CU26_6
+@enduml

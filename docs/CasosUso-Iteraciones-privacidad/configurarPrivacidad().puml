@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Perfil y privacidad - configurarPrivacidad()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "configurarPrivacidad()" {
+
+    usecase "definirVisibilidadDelPerfil()" as CU06_1
+    usecase "configurarVisibilidadDeDatosDeContacto()" as CU06_2
+    usecase "restringirAccesoACurriculum()" as CU06_3
+    usecase "gestionarAparicionEnBusquedas()" as CU06_4
+    usecase "guardarPreferenciasDePrivacidad()" as CU06_5
+
+}
+
+Alumni -- CU06_1
+Alumni -- CU06_2
+Alumni -- CU06_3
+Alumni -- CU06_4
+Alumni -- CU06_5
+@enduml

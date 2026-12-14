@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Administración - publicarEvento()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Administrador
+
+rectangle "publicarEvento()" {
+
+    usecase "configurarVisibilidadDelEvento()" as CU31_1
+    usecase "definirAforoYPlazos()" as CU31_2
+    usecase "activarInscripciones()" as CU31_3
+    usecase "difundirEventoEnPlataforma()" as CU31_4
+    usecase "cancelarPublicacionDeEvento()" as CU31_5
+
+}
+
+Administrador -- CU31_1
+Administrador -- CU31_2
+Administrador -- CU31_3
+Administrador -- CU31_4
+Administrador -- CU31_5
+@enduml

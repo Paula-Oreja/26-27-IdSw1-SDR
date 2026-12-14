@@ -1,0 +1,29 @@
+@startuml
+title Plataforma Alumni - Administración - mantenerPerfilesDeEmpresas()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Administrador
+
+rectangle "mantenerPerfilesDeEmpresas()" {
+
+    usecase "buscarPerfilDeEmpresa()" as CU28_1
+    usecase "consultarFichaDeEmpresa()" as CU28_2
+    usecase "actualizarDatosDeEmpresa()" as CU28_3
+    usecase "deshabilitarPerfilDeEmpresa()" as CU28_4
+    usecase "reactivarPerfilDeEmpresa()" as CU28_5
+    usecase "eliminarPerfilDeEmpresa()" as CU28_6
+
+}
+
+Administrador -- CU28_1
+Administrador -- CU28_2
+Administrador -- CU28_3
+Administrador -- CU28_4
+Administrador -- CU28_5
+Administrador -- CU28_6
+@enduml

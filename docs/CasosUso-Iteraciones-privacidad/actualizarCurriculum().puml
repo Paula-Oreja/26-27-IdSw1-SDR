@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Perfil y privacidad - actualizarCurriculum()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "actualizarCurriculum()" {
+
+    usecase "consultarCurriculumActual()" as CU05_1
+    usecase "reemplazarArchivoDeCurriculum()" as CU05_2
+    usecase "eliminarCurriculumAnterior()" as CU05_3
+    usecase "guardarNuevaVersionDeCurriculum()" as CU05_4
+
+}
+
+Alumni -- CU05_1
+Alumni -- CU05_2
+Alumni -- CU05_3
+Alumni -- CU05_4
+@enduml

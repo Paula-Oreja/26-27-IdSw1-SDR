@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Módulo laboral - contactarConCandidato()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Empresa
+
+rectangle "contactarConCandidato()" {
+
+    usecase "seleccionarCandidatoPreseleccionado()" as CU24_1
+    usecase "redactarMensajeDeContacto()" as CU24_2
+    usecase "proponerFechaDeEntrevista()" as CU24_3
+    usecase "enviarNotificacionAlCandidato()" as CU24_4
+    usecase "consultarHistorialDeMensajes()" as CU24_5
+
+}
+
+Empresa -- CU24_1
+Empresa -- CU24_2
+Empresa -- CU24_3
+Empresa -- CU24_4
+Empresa -- CU24_5
+@enduml
