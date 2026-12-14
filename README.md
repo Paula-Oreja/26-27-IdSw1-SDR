@@ -39,20 +39,6 @@
 - **Módulo social y comunidad:** eventos universitarios, grupos de interés, foros, publicaciones y red de antiguos alumnos.
 - **Privacidad y administración:** control granular de visibilidad y consentimiento de datos, gestión de perfiles y métricas de actividad para la institución.
 
-### Equipo de Trabajo
-
-| Integrante | GitHub |
-| :--- | :--- |
-| **Paula Oreja (Coordinadora)** | [@Paula-Oreja](https://github.com/Paula-Oreja) |
-| **Alexis Espino** | [@alexisef23](https://github.com/alexisef23) |
-| **Elhadji Niang** | [@elhadjiniang646](https://github.com/elhadjiniang646) |
-| **José Melgares** | [@fogg928s4](https://github.com/fogg928s4) |
-| **Mario Osorio** | [@Maritoz](https://github.com/Maritoz) |
-| **Miguel Gómez** | [@miguelgomz](https://github.com/miguelgomz) |
-| **Miguel Rojas** | [@MiguelRojas-1](https://github.com/MiguelRojas-1) |
-
----
-
 ## [Modelo del Dominio](docs/01-modeloDeDominio/README.md)
 
 Describe la estructura lógica del negocio, las entidades de datos y los ciclos de vida principales de la plataforma.
