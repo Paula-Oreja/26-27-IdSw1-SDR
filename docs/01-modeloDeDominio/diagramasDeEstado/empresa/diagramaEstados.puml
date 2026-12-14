@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Estados - Entidad: Empresa
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #FAFAFA
+    BorderColor #555555
+}
+
+[*] --> Registrada : solicitarRegistro()
+Registrada --> PendienteValidacion : enviarDocumentacion()
+PendienteValidacion --> Validada : validarEmpresa()
+PendienteValidacion --> Rechazada : rechazarEmpresa()
+Rechazada --> PendienteValidacion : corregirDatos()
+Validada --> Suspendida : suspenderEmpresa()
+Suspendida --> Validada : reactivarEmpresa()
+Validada --> Inactiva : darDeBaja()
+Suspendida --> Inactiva : darDeBaja()
+Inactiva --> [*]
+@enduml

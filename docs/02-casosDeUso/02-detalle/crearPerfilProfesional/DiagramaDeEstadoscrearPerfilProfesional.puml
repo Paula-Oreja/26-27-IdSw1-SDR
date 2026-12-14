@@ -1,0 +1,41 @@
+@startuml
+
+title Plataforma Alumni - crearPerfilProfesional()
+
+top to bottom direction
+
+hide empty description
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam linetype polyline
+skinparam nodesep 120
+skinparam ranksep 100
+skinparam padding 15
+skinparam stateFontSize 15
+skinparam ArrowFontSize 13
+
+state "Perfil sin crear" as Inicial
+state "Datos personales registrados" as Datos
+state "Perfil en elaboración" as Elaboracion
+state "Perfil publicado" as Publicado
+
+[*] -down-> Inicial
+
+Inicial -down-> Datos : ingresarDatosPersonalesYContacto()
+
+Datos -down-> Elaboracion
+
+Elaboracion : registrarFormacionAcademica()
+Elaboracion : registrarExperienciaLaboral()
+Elaboracion : añadirHabilidadesYCompetencias()
+
+Elaboracion -down-> Publicado : guardarYPublicarPerfil()
+
+Publicado -down-> [*]
+
+@enduml

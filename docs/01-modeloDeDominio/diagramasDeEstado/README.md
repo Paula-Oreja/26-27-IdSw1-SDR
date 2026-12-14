@@ -15,18 +15,38 @@
 ---
 <!-- NAV:END -->
 
-# Diagramas de Estado del Modelo de Dominio
+# Diagramas de Estado de Entidades
 
-Ciclo de vida de las entidades principales del sistema.
+Ciclo de vida de las entidades principales del Modelo del Dominio.
 
-## Aplicar Candidatura
-![Aplicar Candidatura](./aplicarCandidatura/diagramaEstados.svg)
-- [Codigo PlantUML](./aplicarCandidatura/diagramaEstados.puml)
+## Aplicar Candidatura (Candidatura)
+![Diagrama de Estados - Candidatura](./aplicarCandidatura/diagramaEstados.svg)
+- [Código PlantUML](./aplicarCandidatura/diagramaEstados.puml)
 
 ## Oferta de Empleo
-![Oferta de Empleo](./ofertaEmpleo/diagramaEstados.svg)
-- [Codigo PlantUML](./ofertaEmpleo/diagramaEstados.puml)
+![Diagrama de Estados - Oferta de Empleo](./ofertaEmpleo/diagramaEstados.svg)
+- [Código PlantUML](./ofertaEmpleo/diagramaEstados.puml)
 
-## Verificación de Perfil
-![Verificacion de Perfil](./verificacionPerfil/diagramaEstados.svg)
-- [Codigo PlantUML](./verificacionPerfil/diagramaEstados.puml)
+## Verificación de Perfil (PerfilProfesional / Alumni)
+![Diagrama de Estados - Verificación de Perfil](./verificacionPerfil/diagramaEstados.svg)
+- [Código PlantUML](./verificacionPerfil/diagramaEstados.puml)
+
+## Empresa
+![Diagrama de Estados - Empresa](./empresa/diagramaEstados.svg)
+- [Código PlantUML](./empresa/diagramaEstados.puml)
+
+## Evento
+![Diagrama de Estados - Evento](./evento/diagramaEstados.svg)
+- [Código PlantUML](./evento/diagramaEstados.puml)
+
+## Publicación
+![Diagrama de Estados - Publicación](./publicacion/diagramaEstados.svg)
+- [Código PlantUML](./publicacion/diagramaEstados.puml)
+
+## Currículum
+![Diagrama de Estados - Currículum](./curriculum/diagramaEstados.svg)
+- [Código PlantUML](./curriculum/diagramaEstados.puml)
+
+## Autorización de Datos
+![Diagrama de Estados - Autorización de Datos](./autorizacionDatos/diagramaEstados.svg)
+- [Código PlantUML](./autorizacionDatos/diagramaEstados.puml)

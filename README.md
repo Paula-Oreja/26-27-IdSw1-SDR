@@ -1,4 +1,7 @@
 <div align="center">
+  <img src="docs/99-recursos/imagenes/logo-alumni.png" alt="Logo Plataforma Alumni UNEATLANTICO" width="220" />
+</div>
+<div align="center">
 
 [![Documentación](https://img.shields.io/badge/-Documentación-FFF?style=flat&logo=gitbook&logoColor=black)](docs/README.md)
 [![Modelo de Dominio](https://img.shields.io/badge/-Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](docs/01-modeloDeDominio/README.md)
@@ -58,6 +61,11 @@ Describe la estructura lógica del negocio, las entidades de datos y los ciclos 
 - [Diagrama de Estados — Aplicar a Candidatura](docs/01-modeloDeDominio/diagramasDeEstado/aplicarCandidatura/diagramaEstados.svg)
 - [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
 - [Diagrama de Estados — Verificación de Perfil](docs/01-modeloDeDominio/diagramasDeEstado/verificacionPerfil/diagramaEstados.svg)
+- [Diagrama de Estados — Empresa](docs/01-modeloDeDominio/diagramasDeEstado/empresa/diagramaEstados.svg)
+- [Diagrama de Estados — Evento](docs/01-modeloDeDominio/diagramasDeEstado/evento/diagramaEstados.svg)
+- [Diagrama de Estados — Publicación](docs/01-modeloDeDominio/diagramasDeEstado/publicacion/diagramaEstados.svg)
+- [Diagrama de Estados — Currículum](docs/01-modeloDeDominio/diagramasDeEstado/curriculum/diagramaEstados.svg)
+- [Diagrama de Estados — Autorización de Datos](docs/01-modeloDeDominio/diagramasDeEstado/autorizacionDatos/diagramaEstados.svg)
 - [Diagrama de Estados — Búsqueda y Filtros](docs/02-casosDeUso/02-detalle/busquedaFiltro/diagramaEstados.svg)
 - [Diagrama de Estados — Cargar CV](docs/02-casosDeUso/02-detalle/incorporarCurriculum/diagramaEstados.svg)
 - [Diagrama de Estados — Consultar Perfil Alumni](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/diagramaEstados.svg)
