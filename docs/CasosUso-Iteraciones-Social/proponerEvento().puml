@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Módulo social - proponerEvento()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Empresa
+
+rectangle "proponerEvento()" {
+
+    usecase "completarFormularioDePropuesta()" as CU15_1
+    usecase "indicarObjetivoYPublicoDestinatario()" as CU15_2
+    usecase "proponerFechaYRecursosNecesarios()" as CU15_3
+    usecase "enviarPropuestaARevision()" as CU15_4
+    usecase "consultarEstadoDePropuesta()" as CU15_5
+
+}
+
+Empresa -- CU15_1
+Empresa -- CU15_2
+Empresa -- CU15_3
+Empresa -- CU15_4
+Empresa -- CU15_5
+@enduml

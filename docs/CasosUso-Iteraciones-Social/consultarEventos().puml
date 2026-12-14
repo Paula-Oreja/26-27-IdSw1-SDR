@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - consultarEventos()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "consultarEventos()" {
+
+    usecase "listarEventosDisponibles()" as CU10_1
+    usecase "filtrarEventosPorFechaOCategoria()" as CU10_2
+    usecase "consultarDetalleDeEvento()" as CU10_3
+    usecase "verificarAforoYEstadoDeInscripcion()" as CU10_4
+
+}
+
+Alumni -- CU10_1
+Alumni -- CU10_2
+Alumni -- CU10_3
+Alumni -- CU10_4
+@enduml

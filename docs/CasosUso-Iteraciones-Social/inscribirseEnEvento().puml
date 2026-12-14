@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - inscribirseEnEvento()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "inscribirseEnEvento()" {
+
+    usecase "seleccionarEventoDisponible()" as CU11_1
+    usecase "comprobarDisponibilidadDePlazas()" as CU11_2
+    usecase "confirmarAsistenciaAlEvento()" as CU11_3
+    usecase "recibirConfirmacionDeInscripcion()" as CU11_4
+
+}
+
+Alumni -- CU11_1
+Alumni -- CU11_2
+Alumni -- CU11_3
+Alumni -- CU11_4
+@enduml

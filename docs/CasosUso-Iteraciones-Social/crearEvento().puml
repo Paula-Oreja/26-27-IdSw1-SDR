@@ -1,0 +1,34 @@
+@startuml
+title Plataforma Alumni - Módulo social - crearEvento()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Alumni autorizado" as Autorizado
+actor Administrador
+
+rectangle "crearEvento()" {
+
+    usecase "completarDatosGeneralesDelEvento()" as CU14_1
+    usecase "definirFechaLugarYModalidad()" as CU14_2
+    usecase "establecerAforoMaximo()" as CU14_3
+    usecase "adjuntarImagenOMaterialInformativo()" as CU14_4
+    usecase "guardarYRegistrarEvento()" as CU14_5
+
+}
+
+Autorizado -- CU14_1
+Autorizado -- CU14_2
+Autorizado -- CU14_3
+Autorizado -- CU14_4
+Autorizado -- CU14_5
+
+Administrador -- CU14_1
+Administrador -- CU14_2
+Administrador -- CU14_3
+Administrador -- CU14_4
+Administrador -- CU14_5
+@enduml

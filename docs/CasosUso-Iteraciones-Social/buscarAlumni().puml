@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - buscarAlumni()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "buscarAlumni()" {
+
+    usecase "buscarAlumniPorNombre()" as CU08_1
+    usecase "filtrarAlumniPorPromocionOTitulacion()" as CU08_2
+    usecase "filtrarAlumniPorSectorOUbicacion()" as CU08_3
+    usecase "listarResultadosDeBusqueda()" as CU08_4
+
+}
+
+Alumni -- CU08_1
+Alumni -- CU08_2
+Alumni -- CU08_3
+Alumni -- CU08_4
+@enduml

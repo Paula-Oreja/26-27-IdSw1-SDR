@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - consultarParticipantes()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "consultarParticipantes()" {
+
+    usecase "seleccionarEventoInscrito()" as CU13_1
+    usecase "listarAsistentesConfirmados()" as CU13_2
+    usecase "filtrarParticipantesPorPrivacidad()" as CU13_3
+    usecase "accederAPerfilDeParticipante()" as CU13_4
+
+}
+
+Alumni -- CU13_1
+Alumni -- CU13_2
+Alumni -- CU13_3
+Alumni -- CU13_4
+@enduml

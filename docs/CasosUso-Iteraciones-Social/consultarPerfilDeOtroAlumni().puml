@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - consultarPerfilDeOtroAlumni()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "consultarPerfilDeOtroAlumni()" {
+
+    usecase "seleccionarAlumniDeLaLista()" as CU09_1
+    usecase "verificarPermisosDeVisibilidad()" as CU09_2
+    usecase "visualizarTrayectoriaDeAlumni()" as CU09_3
+    usecase "consultarDatosDeContactoPermitidos()" as CU09_4
+
+}
+
+Alumni -- CU09_1
+Alumni -- CU09_2
+Alumni -- CU09_3
+Alumni -- CU09_4
+@enduml

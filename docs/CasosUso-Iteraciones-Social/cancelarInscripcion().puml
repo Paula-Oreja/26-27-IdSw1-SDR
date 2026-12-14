@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Módulo social - cancelarInscripcion()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "cancelarInscripcion()" {
+
+    usecase "consultarMisInscripcionesActivas()" as CU12_1
+    usecase "seleccionarInscripcionACancelar()" as CU12_2
+    usecase "confirmarBajaDelEvento()" as CU12_3
+    usecase "liberarPlazaYNotificarCancelacion()" as CU12_4
+
+}
+
+Alumni -- CU12_1
+Alumni -- CU12_2
+Alumni -- CU12_3
+Alumni -- CU12_4
+@enduml
