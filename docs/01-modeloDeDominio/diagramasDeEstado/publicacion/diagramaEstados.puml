@@ -1,0 +1,20 @@
+@startuml
+title Diagrama de Estados - Entidad: Publicacion
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #FAFAFA
+    BorderColor #555555
+}
+
+[*] --> Borrador : crearPublicacion()
+Borrador --> Publicada : publicar()
+Publicada --> EnModeracion : reportarContenido()
+EnModeracion --> Publicada : aprobarContenido()
+EnModeracion --> Oculta : ocultarContenido()
+Oculta --> Publicada : restaurarContenido()
+Oculta --> Eliminada : eliminarPorInfraccion()
+Publicada --> Eliminada : eliminarPublicacion()
+Borrador --> Eliminada : descartarBorrador()
+Eliminada --> [*]
+@enduml

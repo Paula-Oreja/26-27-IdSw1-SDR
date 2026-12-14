@@ -1,0 +1,19 @@
+@startuml
+title Diagrama de Estados - Entidad: AutorizacionDatos
+
+skinparam shadowing false
+skinparam state {
+    BackgroundColor #FAFAFA
+    BorderColor #555555
+}
+
+[*] --> Pendiente : solicitarConsentimiento()
+Pendiente --> Otorgada : concederAutorizacion()
+Pendiente --> Rechazada : denegarAutorizacion()
+Otorgada --> Revocada : revocarAutorizacion()
+Otorgada --> Expirada : vencerVigencia()
+Revocada --> Otorgada : concederAutorizacion()
+Expirada --> Otorgada : renovarAutorizacion()
+Rechazada --> [*]
+Revocada --> [*]
+@enduml
