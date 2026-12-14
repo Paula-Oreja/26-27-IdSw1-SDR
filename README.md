@@ -59,7 +59,7 @@ Describe la estructura lógica del negocio, las entidades de datos y los ciclos 
 - [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
 - [Diagrama de Estados — Verificación de Perfil](docs/01-modeloDeDominio/diagramasDeEstado/verificacionPerfil/diagramaEstados.svg)
 - [Diagrama de Estados — Búsqueda y Filtros](docs/02-casosDeUso/02-detalle/busquedaFiltro/diagramaEstados.svg)
-- [Diagrama de Estados — Cargar CV](docs/02-casosDeUso/02-detalle/cargarCV/diagramaEstados.svg)
+- [Diagrama de Estados — Cargar CV](docs/02-casosDeUso/02-detalle/incorporarCurriculum/diagramaEstados.svg)
 - [Diagrama de Estados — Consultar Perfil Alumni](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/diagramaEstados.svg)
 - [Diagrama de Estados — Inscribirse a Evento](docs/02-casosDeUso/02-detalle/inscribirseEvento/diagramaEstados.svg)
 

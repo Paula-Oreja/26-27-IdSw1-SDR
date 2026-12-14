@@ -1,7 +1,13 @@
 # Caso de Uso: `incorporarCurriculum`
 
-## EspecificaciÃ³n
+## Especificación
 
-![EspecificaciÃ³n incorporarCurriculum](./especificacion.svg)
+![Especificación incorporarCurriculum](./especificacion.svg)
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+- [Código PlantUML](./especificacion.puml)
+
+## Diagrama de Estados
+
+![Diagrama de Estados incorporarCurriculum](./diagramaEstados.svg)
+
+- [Código PlantUML](./diagramaEstados.puml)

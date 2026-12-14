@@ -9,7 +9,6 @@
 | [administrarPerfilesAlumni](./administrarPerfilesAlumni/README.md) | Si \vert{}- |
 | [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Si \vert{}- |
 | [busquedaFiltro](./busquedaFiltro/README.md) | - \vert{}Si |
-| [cargarCV](./cargarCV/README.md) | - \vert{}Si |
 | [configurarPrivacidad](./configurarPrivacidad/README.md) | Si \vert{}- |
 | [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Si \vert{}- |
 | [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Si \vert{}- |
