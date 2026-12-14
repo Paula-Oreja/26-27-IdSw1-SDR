@@ -50,13 +50,13 @@
 Describe la estructura lógica del negocio, las entidades de datos y los ciclos de vida principales de la plataforma.
 
 * [Modelo de Dominio General](docs/modeloDeDominio/modelo%20de%20domino.jpg)
-* [Diagrama de Estados — Aplicar a Candidatura](docs/DiagramasDeEstado/Aplicar-Candidatura/Candidatura.svg)
-* [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/DiagramasDeEstado/Oferta-Empleo/DIAGRAMA%20DE%20ESTADOS%20EMPRESA.svg)
-* [Diagrama de Estados — Verificación de Perfil](docs/DiagramasDeEstado/Verificacion-Perfil/Perfil.svg)
-* [Diagrama de Estados — Búsqueda y Filtros](docs/casosDeUso/Busqueda-Filtro/BusquedaFiltro.svg)
-* [Diagrama de Estados — Cargar CV](docs/casosDeUso/Cargar-CV/CargarCv.svg)
-* [Diagrama de Estados — Consultar Perfil Alumni](docs/casosDeUso/Consultar-Perfil-Alumni/ConsultarPerfil.svg)
-* [Diagrama de Estados — Inscribirse a Evento](docs/casosDeUso/Inscribirse-Evento/Inscribirse.svg)
+* [Diagrama de Estados — Aplicar a Candidatura](docs/modeloDeDominio/DiagramasDeEstado/Aplicar-Candidatura/Candidatura.svg)
+* [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/modeloDeDominio/DiagramasDeEstado/Oferta-Empleo/DIAGRAMA%20DE%20ESTADOS%20EMPRESA.svg)
+* [Diagrama de Estados — Verificación de Perfil](docs/modeloDeDominio/DiagramasDeEstado/Verificacion-Perfil/Perfil.svg)
+* [Diagrama de Estados — Búsqueda y Filtros](docs/CasosDeUso/Privacidad/Busqueda-Filtro/BusquedaFiltro.svg)
+* [Diagrama de Estados — Cargar CV](docs/CasosDeUso/Laboral/Cargar-CV/CargarCv.svg)
+* [Diagrama de Estados — Consultar Perfil Alumni](docs/CasosDeUso/Privacidad/Consultar-Perfil-Alumni/ConsultarPerfil.svg)
+* [Diagrama de Estados — Inscribirse a Evento](docs/CasosDeUso/Social/Inscribirse-Evento/Inscribirse.svg)
 
 ---
 
@@ -89,42 +89,42 @@ Especificación individual e iteraciones de cada caso de uso por módulo.
 <details>
 <summary><strong>Módulo de Perfil y Privacidad (7 casos de uso)</strong></summary>
 
-* [`crearPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/crearPerfilProfesional%28%29.svg)
-* [`editarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/editarPerfilProfesional%28%29.svg)
-* [`consultarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/consultarPerfilProfesional%28%29.svg)
-* [`incorporarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/incorporarCurriculum%28%29.svg)
-* [`actualizarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/actualizarCurriculum%28%29.svg)
-* [`configurarPrivacidad()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/configurarPrivacidad%28%29.svg)
-* [`administrarAutorizacionesDeDatos()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/administrarAutorizacionesDeDatos%28%29.svg)
+* [`crearPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/crearPerfilProfesional%28%29.svg)
+* [`editarPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/editarPerfilProfesional%28%29.svg)
+* [`consultarPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/consultarPerfilProfesional%28%29.svg)
+* [`incorporarCurriculum()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/incorporarCurriculum%28%29.svg)
+* [`actualizarCurriculum()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/actualizarCurriculum%28%29.svg)
+* [`configurarPrivacidad()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/configurarPrivacidad%28%29.svg)
+* [`administrarAutorizacionesDeDatos()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/administrarAutorizacionesDeDatos%28%29.svg)
 
 </details>
 
 <details>
 <summary><strong>Módulo Laboral (8 casos de uso)</strong></summary>
 
-* [`publicarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/publicarOfertaDeEmpleo%28%29.svg)
-* [`editarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/editarOfertaDeEmpleo%28%29.svg)
-* [`retirarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/retirarOfertaDeEmpleo%28%29.svg)
-* [`presentarCandidatura()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/presentarCandidatura%28%29.svg)
-* [`consultarCandidaturasPropias()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasPropias%28%29.svg)
-* [`consultarCandidaturasRecibidas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasRecibidas%28%29.svg)
-* [`evaluarCandidaturas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/evaluarCandidaturas%28%29.svg)
-* [`contactarConCandidato()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/contactarConCandidato%28%29.svg)
+* [`publicarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/publicarOfertaDeEmpleo%28%29.svg)
+* [`editarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/editarOfertaDeEmpleo%28%29.svg)
+* [`retirarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/retirarOfertaDeEmpleo%28%29.svg)
+* [`presentarCandidatura()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/presentarCandidatura%28%29.svg)
+* [`consultarCandidaturasPropias()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasPropias%28%29.svg)
+* [`consultarCandidaturasRecibidas()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasRecibidas%28%29.svg)
+* [`evaluarCandidaturas()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/evaluarCandidaturas%28%29.svg)
+* [`contactarConCandidato()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/contactarConCandidato%28%29.svg)
 
 </details>
 
 <details>
 <summary><strong>Módulo de Administración (9 casos de uso)</strong></summary>
 
-* [`validarEmpresa()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/ValidarEmpresa.svg)
-* [`administrarPerfilesAlumni()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/administrarperfilesalumni.svg)
-* [`asignarPermisosAAlumni()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/asignarpermisos.svg)
-* [`consultarMetricas()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/consultarMetricas.svg)
-* [`mantenerPerfilesDeEmpresas()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/mantenerPerfiles.svg)
-* [`moderarContenidos()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/moderarContenidos.svg)
-* [`publicarEvento()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/publicarevento.svg)
-* [`revisarOfertaDeEmpleo()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarofertaempleo.svg)
-* [`revisarPropuestaDeEvento()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarpropuestaevento.svg)
+* [`validarEmpresa()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/ValidarEmpresa.svg)
+* [`administrarPerfilesAlumni()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/administrarperfilesalumni.svg)
+* [`asignarPermisosAAlumni()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/asignarpermisos.svg)
+* [`consultarMetricas()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/consultarMetricas.svg)
+* [`mantenerPerfilesDeEmpresas()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/mantenerPerfiles.svg)
+* [`moderarContenidos()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/moderarContenidos.svg)
+* [`publicarEvento()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/publicarevento.svg)
+* [`revisarOfertaDeEmpleo()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarofertaempleo.svg)
+* [`revisarPropuestaDeEvento()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarpropuestaevento.svg)
 
 </details>
 ---
