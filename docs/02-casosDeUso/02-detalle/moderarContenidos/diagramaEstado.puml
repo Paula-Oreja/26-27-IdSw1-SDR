@@ -1,0 +1,30 @@
+@startuml
+title Diagrama de estados propuesto - moderarContenidos()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Contenido reportado" as Reportado
+state "Reporte consultado" as Consultado
+state "En revisión" as Revision
+state "Contenido mantenido" as Mantenido
+state "Contenido oculto" as Oculto
+state "Contenido eliminado" as Eliminado
+
+[*] --> Reportado
+
+Reportado --> Consultado : Consultar reportes
+Consultado --> Revision : Revisar publicación reportada
+
+Revision --> Revision : Emitir advertencia a usuario
+
+Revision --> Mantenido : Mantener contenido
+Revision --> Oculto : Ocultar contenido
+Revision --> Eliminado : Eliminar contenido
+
+Mantenido --> [*]
+Oculto --> [*]
+Eliminado --> [*]
+
+@enduml

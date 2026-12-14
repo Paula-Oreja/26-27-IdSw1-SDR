@@ -1,0 +1,31 @@
+@startuml
+title Diagrama de estados propuesto - revisarOfertaDeEmpleo()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Oferta pendiente" as Pendiente
+state "En revisión" as Revision
+state "Oferta evaluada" as Evaluada
+state "Oferta aprobada" as Aprobada
+state "Oferta rechazada" as Rechazada
+state "Modificación solicitada" as Modificacion
+state "Empresa notificada" as Notificada
+
+[*] --> Pendiente
+
+Pendiente --> Revision : Consultar ofertas pendientes
+Revision --> Evaluada : Verificar requisitos y condiciones
+
+Evaluada --> Aprobada : Aprobar oferta de empleo
+Evaluada --> Rechazada : Rechazar oferta de empleo
+Evaluada --> Modificacion : Solicitar modificación de oferta
+
+Aprobada --> Notificada : Notificar estado a empresa
+Rechazada --> Notificada : Notificar estado a empresa
+Modificacion --> Notificada : Notificar estado a empresa
+
+Notificada --> [*]
+
+@enduml

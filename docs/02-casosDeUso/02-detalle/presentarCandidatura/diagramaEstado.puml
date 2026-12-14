@@ -1,0 +1,30 @@
+@startuml
+title Diagrama de estados propuesto - presentarCandidatura()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Oferta disponible" as Disponible
+state "En preparación" as Preparacion
+state "En verificación" as Verificacion
+state "Pendiente de confirmación" as Pendiente
+state "Candidatura presentada" as Presentada
+
+[*] --> Disponible
+
+Disponible --> Preparacion : Seleccionar oferta de empleo
+
+Preparacion --> Preparacion : Adjuntar currículum
+Preparacion --> Preparacion : Redactar carta de presentación
+
+Preparacion --> Verificacion : Verificar requisitos de postulación
+
+Verificacion --> Preparacion : Requisitos no cumplidos
+Verificacion --> Pendiente : Requisitos cumplidos
+
+Pendiente --> Presentada : Confirmar envío de candidatura
+
+Presentada --> [*]
+
+@enduml

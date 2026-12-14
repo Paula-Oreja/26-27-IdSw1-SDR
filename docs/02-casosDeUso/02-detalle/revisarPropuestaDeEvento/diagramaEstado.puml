@@ -1,0 +1,29 @@
+@startuml
+title Plataforma Alumni - revisarPropuestaDeEvento()
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+left to right direction
+
+actor Administrador
+
+rectangle "revisarPropuestaDeEvento()" {
+    usecase "consultarPropuestasPendientes()" as CU1
+    usecase "verificarDetallesDelEvento()" as CU2
+    usecase "aprobarPropuestaDeEvento()" as CU3
+    usecase "rechazarPropuestaDeEvento()" as CU4
+    usecase "solicitarAjustesDePropuesta()" as CU5
+    usecase "notificarResolucionAEmpresa()" as CU6
+}
+
+Administrador -- CU1
+Administrador -- CU2
+Administrador -- CU3
+Administrador -- CU4
+Administrador -- CU5
+Administrador -- CU6
+
+@enduml

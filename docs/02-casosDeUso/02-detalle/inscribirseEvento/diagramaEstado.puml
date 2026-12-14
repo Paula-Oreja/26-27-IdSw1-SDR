@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de estados propuesto - inscribirseEvento()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Evento disponible" as Disponible
+state "Evento consultado" as Consultado
+state "Inscripción solicitada" as Solicitada
+state "Inscripción confirmada" as Confirmada
+state "Sin plazas disponibles" as SinPlazas
+state "Inscripción cancelada" as Cancelada
+
+[*] --> Disponible
+
+Disponible --> Consultado : Consultar evento
+Consultado --> Solicitada : Solicitar inscripción
+
+Solicitada --> Confirmada : Plaza disponible
+Solicitada --> SinPlazas : Aforo completo
+
+Confirmada --> Cancelada : Cancelar inscripción
+
+SinPlazas --> [*]
+Confirmada --> [*]
+Cancelada --> [*]
+
+@enduml
