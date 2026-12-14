@@ -1,60 +1,79 @@
 @startuml
-
 title Plataforma Alumni UNEATLANTICO - Modelo del Dominio
 
 top to bottom direction
 
 skinparam shadowing false
 skinparam linetype polyline
-skinparam nodesep 65
-skinparam ranksep 75
+skinparam packageStyle folder
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam roundcorner 8
 
-hide members
-hide circle
-
-package "parteUniversidad" {
-class Universidad
-class Administrador
-class Titulacion
+skinparam rectangle {
+    BackgroundColor #FAFAFA
+    BorderColor #555555
 }
 
-package "parteAlumni" {
-class Alumni
-  class PerfilProfesional
-  class Curriculum
-  class ExperienciaLaboral
-  class ComunidadAlumni
-  class Evento
+package "Entorno Universitario" as EntornoUniversitario {
+
+    package "Alumni" as pkgAlumni {
+        rectangle "**Alumni**" as Alumni
+        rectangle PerfilProfesional
+        rectangle ExperienciaLaboral
+        rectangle ConfiguracionPrivacidad
+        rectangle AutorizacionDatos
+        rectangle ComunidadAlumni
+        rectangle Publicacion
+        rectangle Evento
+        rectangle Curriculum
+    }
+
+    package "Universidad" as pkgUniversidad {
+        rectangle Administrador
+        rectangle Universidad
+        rectangle Titulacion
+    }
 }
 
-package "parteEmpresarial" {
-  class Empresa
-  class OfertaEmpleo
-  class Candidatura
-  class Contratacion
+package "Empresarial" as pkgEmpresarial {
+    rectangle Empresa
+    rectangle OfertaEmpleo
+    rectangle Candidatura
 }
 
-Alumni -down-> Titulacion : ha cursado
-Alumni -down- PerfilProfesional : dispone de
-Alumni -down- Curriculum : dispone de
-Alumni -down- ComunidadAlumni : pertenece a
-Alumni -down- Evento : participa en
-Alumni -down- Candidatura : presenta
-Alumni -down- Administrador : es gestionado por
+' Orden horizontal: Alumni (izq) -> Universidad (centro) -> Empresarial (der)
+Alumni -[hidden]right-> Administrador
+Administrador -[hidden]right-> Empresa
 
-PerfilProfesional -down- ExperienciaLaboral : incluye
+' Relaciones internas de Alumni
+Alumni -down-> PerfilProfesional : dispone de
+Alumni -down-> Curriculum : dispone de
+Alumni -down-> ConfiguracionPrivacidad : configura
+Alumni -down-> AutorizacionDatos : administra
+Alumni -down-> ComunidadAlumni : pertenece a
+Alumni -down-> Evento : participa en
+Alumni -down-> Publicacion : crea
 
-ComunidadAlumni -down- Evento : organiza
+PerfilProfesional -down-> ExperienciaLaboral : incluye
+ComunidadAlumni -down-> Evento : organiza
+ComunidadAlumni -down-> Publicacion : agrupa
 
-Administrador -down- Universidad : pertenece a
-Administrador -- OfertaEmpleo : revisa
+' Relaciones de Alumni con Universidad y Empresarial
+Alumni -right-> Administrador : es controlado por
+Alumni -right-> Titulacion : ha cursado
+Alumni -right-> Candidatura : presenta
 
-Universidad -- Titulacion : ofrece
+' Relaciones de Universidad / Administración
+Administrador -down-> Universidad : pertenece a
+Universidad -down-> Titulacion : ofrece
+Administrador -left-> Evento : revisa y publica
+Administrador -left-> Publicacion : modera
+Administrador -right-> Empresa : valida
+Administrador -right-> OfertaEmpleo : revisa
 
-Empresa -down- OfertaEmpleo : propone
-
-OfertaEmpleo -- Candidatura : recibe
-
-Candidatura -down- Contratacion : puede originar
+' Relaciones internas de Empresarial
+Empresa -down-> OfertaEmpleo : propone
+OfertaEmpleo -down-> Candidatura : recibe
 
 @enduml
