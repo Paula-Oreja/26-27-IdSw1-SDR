@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Módulo laboral - publicarOfertaDeEmpleo()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Empresa
+
+rectangle "publicarOfertaDeEmpleo()" {
+
+    usecase "completarDatosDeLaOferta()" as CU19_1
+    usecase "definirRequisitosYCondiciones()" as CU19_2
+    usecase "establecerFechaLimiteDePostulacion()" as CU19_3
+    usecase "previsualizarOfertaDeEmpleo()" as CU19_4
+    usecase "enviarOfertaARevision()" as CU19_5
+
+}
+
+Empresa -- CU19_1
+Empresa -- CU19_2
+Empresa -- CU19_3
+Empresa -- CU19_4
+Empresa -- CU19_5
+@enduml

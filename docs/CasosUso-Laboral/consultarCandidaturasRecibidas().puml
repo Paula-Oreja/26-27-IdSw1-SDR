@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Módulo laboral - consultarCandidaturasRecibidas()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Empresa
+
+rectangle "consultarCandidaturasRecibidas()" {
+
+    usecase "seleccionarOfertaDeEmpresa()" as CU22_1
+    usecase "listarPostulantesRecibidos()" as CU22_2
+    usecase "filtrarCandidatosPorPerfil()" as CU22_3
+    usecase "consultarPerfilProfesionalDeCandidato()" as CU22_4
+    usecase "descargarCurriculumDeCandidato()" as CU22_5
+
+}
+
+Empresa -- CU22_1
+Empresa -- CU22_2
+Empresa -- CU22_3
+Empresa -- CU22_4
+Empresa -- CU22_5
+@enduml

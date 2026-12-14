@@ -1,0 +1,27 @@
+@startuml
+title Plataforma Alumni - Módulo laboral - editarOfertaDeEmpleo()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Empresa
+
+rectangle "editarOfertaDeEmpleo()" {
+
+    usecase "seleccionarOfertaPublicada()" as CU20_1
+    usecase "modificarDescripcionDePuesto()" as CU20_2
+    usecase "actualizarRequisitosYCondiciones()" as CU20_3
+    usecase "ampliarPlazoDeInscripcion()" as CU20_4
+    usecase "guardarCambiosDeOferta()" as CU20_5
+
+}
+
+Empresa -- CU20_1
+Empresa -- CU20_2
+Empresa -- CU20_3
+Empresa -- CU20_4
+Empresa -- CU20_5
+@enduml
