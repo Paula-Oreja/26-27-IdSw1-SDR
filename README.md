@@ -90,4 +90,69 @@ Describe las interacciones de los actores con el sistema y los requisitos funcio
 
 ## [Detalle de Casos de Uso](docs/02-casosDeUso/02-detalle/README.md)
 
-Especificación
+Especificación individual e iteraciones de cada caso de uso por módulo.
+
+<details>
+<summary><strong>Módulo de Perfil y Privacidad (7 casos de uso)</strong></summary>
+
+- [`crearPerfilProfesional()`](docs/02-casosDeUso/02-detalle/crearPerfilProfesional/README.md)
+- [`editarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/editarPerfilProfesional/README.md)
+- [`consultarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/README.md)
+- [`incorporarCurriculum()`](docs/02-casosDeUso/02-detalle/incorporarCurriculum/README.md)
+- [`actualizarCurriculum()`](docs/02-casosDeUso/02-detalle/actualizarCurriculum/README.md)
+- [`configurarPrivacidad()`](docs/02-casosDeUso/02-detalle/configurarPrivacidad/README.md)
+- [`administrarAutorizacionesDeDatos()`](docs/02-casosDeUso/02-detalle/administrarAutorizacionesDeDatos/README.md)
+
+</details>
+
+<details>
+<summary><strong>Módulo Laboral (9 casos de uso)</strong></summary>
+
+- [`publicarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/publicarOfertaDeEmpleo/README.md)
+- [`editarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/editarOfertaDeEmpleo/README.md)
+- [`retirarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/retirarOfertaDeEmpleo/README.md)
+- [`consultarOfertasDeEmpleo()`](docs/02-casosDeUso/02-detalle/consultarOfertasDeEmpleo/README.md)
+- [`presentarCandidatura()`](docs/02-casosDeUso/02-detalle/presentarCandidatura/README.md)
+- [`consultarCandidaturasPropias()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasPropias/README.md)
+- [`consultarCandidaturasRecibidas()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasRecibidas/README.md)
+- [`evaluarCandidaturas()`](docs/02-casosDeUso/02-detalle/evaluarCandidaturas/README.md)
+- [`contactarConCandidato()`](docs/02-casosDeUso/02-detalle/contactarConCandidato/README.md)
+
+</details>
+
+<details>
+<summary><strong>Módulo de Administración (9 casos de uso)</strong></summary>
+
+- [`validarEmpresa()`](docs/02-casosDeUso/02-detalle/validarEmpresa/README.md)
+- [`administrarPerfilesAlumni()`](docs/02-casosDeUso/02-detalle/administrarPerfilesAlumni/README.md)
+- [`asignarPermisosAAlumni()`](docs/02-casosDeUso/02-detalle/asignarPermisosAAlumni/README.md)
+- [`consultarMetricas()`](docs/02-casosDeUso/02-detalle/consultarMetricas/README.md)
+- [`mantenerPerfilesDeEmpresas()`](docs/02-casosDeUso/02-detalle/mantenerPerfilesDeEmpresas/README.md)
+- [`moderarContenidos()`](docs/02-casosDeUso/02-detalle/moderarContenidos/README.md)
+- [`publicarEvento()`](docs/02-casosDeUso/02-detalle/publicarEvento/README.md)
+- [`revisarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/revisarOfertaDeEmpleo/README.md)
+- [`revisarPropuestaDeEvento()`](docs/02-casosDeUso/02-detalle/revisarPropuestaDeEvento/README.md)
+
+</details>
+
+---
+
+## [Sesiones de Requisitado](docs/00-sesiones/README.md)
+
+Minutas y acuerdos levantados en las reuniones con el cliente (**Jesús Peña — UNEATLANTICO**).
+
+- [Sesión 001 — Contacto inicial e identificación del problema (04/11/2026)](docs/00-sesiones/sesion-001/README.md)
+- [Sesión 002 — Definición funcional, perfiles y privacidad (11/11/2026)](docs/00-sesiones/sesion-002/README.md)
+- [Sesión 003 — Validación de casos de uso, dominio y métricas (18/11/2026)](docs/00-sesiones/sesion-003/README.md)
+
+---
+
+## [Evidencias y Recursos](docs/99-recursos/README.md)
+
+Material de apoyo, cuestionarios de requisitado y bocetos iniciales en pizarra.
+
+- [Preguntas de Requisitado](docs/99-recursos/preguntas/preguntasRequisitado.md)
+- [Modelo de Dominio en Pizarra](docs/99-recursos/imagenes/modelo-dominio-pizarra.png)
+- [Boceto de Casos de Uso](docs/99-recursos/imagenes/casos-de-uso.jpg)
+- [Caso de Uso — Apoyo 1](docs/99-recursos/imagenes/caso-uso-1.png) · [Caso de Uso — Apoyo 2](docs/99-recursos/imagenes/caso-uso-2.png)
+- [Declaración de Uso de IA](IA-Uso.md)
