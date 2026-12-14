@@ -21,12 +21,12 @@
 
 | Caso de Uso | Especificación | Diagrama de Estados |
 | :--- | :---: | :---: |
-| [actualizarCurriculum](./actualizarCurriculum/README.md) | Sí | - |
-| [administrarAutorizacionesDeDatos](./administrarAutorizacionesDeDatos/README.md) | Sí | - |
-| [administrarPerfilesAlumni](./administrarPerfilesAlumni/README.md) | Sí | - |
-| [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Sí | - |
+| [actualizarCurriculum](./actualizarCurriculum/README.md) | Sí | Sí |
+| [administrarAutorizacionesDeDatos](./administrarAutorizacionesDeDatos/README.md) | Sí | Sí |
+| [administrarPerfilesAlumni](./administrarPerfilesAlumni/README.md) | Sí | Sí |
+| [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Sí |Sí |
 | [busquedaFiltro](./busquedaFiltro/README.md) | - | Sí |
-| [configurarPrivacidad](./configurarPrivacidad/README.md) | Sí | - |
+| [configurarPrivacidad](./configurarPrivacidad/README.md) | Sí | Sí |
 | [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Sí | - |
 | [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Sí | - |
 | [consultarMetricas](./consultarMetricas/README.md) | Sí | - |
