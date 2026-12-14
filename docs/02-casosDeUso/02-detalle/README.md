@@ -27,13 +27,13 @@
 | [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Sí |Sí |
 | [busquedaFiltro](./busquedaFiltro/README.md) | - | Sí |
 | [configurarPrivacidad](./configurarPrivacidad/README.md) | Sí | Sí |
-| [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Sí | - |
-| [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Sí | - |
-| [consultarMetricas](./consultarMetricas/README.md) | Sí | - |
-| [consultarOfertasDeEmpleo](./consultarOfertasDeEmpleo/README.md) | Sí | - |
+| [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Sí |Sí |
+| [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Sí | Sí |
+| [consultarMetricas](./consultarMetricas/README.md) | Sí | Sí |
+| [consultarOfertasDeEmpleo](./consultarOfertasDeEmpleo/README.md) | Sí | Sí |
 | [consultarPerfilProfesional](./consultarPerfilProfesional/README.md) | Sí | Sí |
-| [contactarConCandidato](./contactarConCandidato/README.md) | Sí | - |
-| [crearPerfilProfesional](./crearPerfilProfesional/README.md) | Sí | - |
+| [contactarConCandidato](./contactarConCandidato/README.md) | Sí | Sí |
+| [crearPerfilProfesional](./crearPerfilProfesional/README.md) | Sí | Sí |
 | [editarOfertaDeEmpleo](./editarOfertaDeEmpleo/README.md) | Sí | - |
 | [editarPerfilProfesional](./editarPerfilProfesional/README.md) | Sí | - |
 | [evaluarCandidaturas](./evaluarCandidaturas/README.md) | Sí | - |
