@@ -29,6 +29,12 @@
 
 ## Diagrama de Estados
 
+<div align="center">
+
+![Diagrama de Estados - revisarPropuestaDeEvento](./diagramaEstado.svg)
+
+</div>
+
 - [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
