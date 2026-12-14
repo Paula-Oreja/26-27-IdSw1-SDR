@@ -1,5 +1,7 @@
 # Caso de Uso: `consultarOfertasDeEmpleo`
 
-## EspecificaciÃ³n
+## Especificación
 
-- [CÃ³digo PlantUML](./especificacion.puml)
+![Especificación consultarOfertasDeEmpleo](./especificacion.svg)
+
+- [Código PlantUML](./especificacion.puml)

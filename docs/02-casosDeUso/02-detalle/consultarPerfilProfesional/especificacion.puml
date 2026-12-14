@@ -1,0 +1,25 @@
+@startuml
+title Plataforma Alumni - Perfil y privacidad - consultarPerfilProfesional()
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Alumni
+
+rectangle "consultarPerfilProfesional()" {
+
+    usecase "visualizarResumenProfesional()" as CU3_1
+    usecase "consultarHistorialAcademico()" as CU3_2
+    usecase "consultarTrayectoriaLaboral()" as CU3_3
+    usecase "previsualizarVistaPublicaDelPerfil()" as CU3_4
+
+}
+
+Alumni -- CU3_1
+Alumni -- CU3_2
+Alumni -- CU3_3
+Alumni -- CU3_4
+@enduml
