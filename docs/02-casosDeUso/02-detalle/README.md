@@ -34,7 +34,7 @@
 | [consultarPerfilProfesional](./consultarPerfilProfesional/README.md) | Sí | Sí |
 | [contactarConCandidato](./contactarConCandidato/README.md) | Sí | Sí |
 | [crearPerfilProfesional](./crearPerfilProfesional/README.md) | Sí | Sí |
-| [editarOfertaDeEmpleo](./editarOfertaDeEmpleo/README.md) | Sí | - |
+| [editarOfertaDeEmpleo](./editarOfertaDeEmpleo/README.md) | Sí | Sí |
 | [editarPerfilProfesional](./editarPerfilProfesional/README.md) | Sí | Sí |
 | [evaluarCandidaturas](./evaluarCandidaturas/README.md) | Sí | Sí |
 | [incorporarCurriculum](./incorporarCurriculum/README.md) | Sí | Sí |
