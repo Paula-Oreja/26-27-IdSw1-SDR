@@ -1,0 +1,265 @@
+@startuml
+
+title Plataforma Alumni UNEATLANTICO - Diagrama de contexto
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam stateBackgroundColor #F2F2F2
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam linetype polyline
+skinparam nodesep 60
+skinparam ranksep 90
+
+state SESION_CERRADA
+state SISTEMA_DISPONIBLE
+
+state PERFIL_ABIERTO
+state CURRICULUM_ABIERTO
+state EXPERIENCIA_LABORAL_ABIERTA
+
+state PRIVACIDAD_ABIERTA
+
+state COMUNIDAD_ABIERTA
+state ALUMNI_ABIERTO
+
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO
+
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTA
+
+state CANDIDATURAS_ABIERTO
+state CANDIDATURA_ABIERTA
+state CONTRATACION_ABIERTA
+
+state PORTAL_EMPRESARIAL_ABIERTO
+state EMPRESA_ABIERTA
+state PROPUESTAS_EVENTOS_ABIERTO
+
+state ADMINISTRACION_ABIERTA
+state USUARIOS_ABIERTO
+state USUARIO_ABIERTO
+state PERMISOS_ABIERTO
+state TITULACIONES_ABIERTO
+state METRICAS_ABIERTO
+
+' =====================================
+' ACCESO AL SISTEMA
+' =====================================
+
+[*] --> SESION_CERRADA
+
+SESION_CERRADA --> SISTEMA_DISPONIBLE : iniciarSesion() [acceso autorizado]
+SISTEMA_DISPONIBLE --> SESION_CERRADA : cerrarSesion()
+
+' =====================================
+' PERFIL PROFESIONAL
+' =====================================
+
+SISTEMA_DISPONIBLE --> PERFIL_ABIERTO : abrirPerfil() [Alumni]
+PERFIL_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+PERFIL_ABIERTO --> PERFIL_ABIERTO : crearPerfil()
+PERFIL_ABIERTO --> PERFIL_ABIERTO : editarPerfil()
+
+PERFIL_ABIERTO --> CURRICULUM_ABIERTO : abrirCurriculum()
+CURRICULUM_ABIERTO --> PERFIL_ABIERTO : completarGestion()
+
+CURRICULUM_ABIERTO --> CURRICULUM_ABIERTO : incorporarCurriculum()
+CURRICULUM_ABIERTO --> CURRICULUM_ABIERTO : actualizarCurriculum()
+
+PERFIL_ABIERTO --> EXPERIENCIA_LABORAL_ABIERTA : abrirExperienciaLaboral()
+EXPERIENCIA_LABORAL_ABIERTA --> PERFIL_ABIERTO : completarGestion()
+
+EXPERIENCIA_LABORAL_ABIERTA --> EXPERIENCIA_LABORAL_ABIERTA : anadirExperiencia()
+EXPERIENCIA_LABORAL_ABIERTA --> EXPERIENCIA_LABORAL_ABIERTA : editarExperiencia()
+EXPERIENCIA_LABORAL_ABIERTA --> EXPERIENCIA_LABORAL_ABIERTA : eliminarExperiencia()
+
+' =====================================
+' PRIVACIDAD
+' =====================================
+
+SISTEMA_DISPONIBLE --> PRIVACIDAD_ABIERTA : abrirPrivacidad() [Alumni]
+PRIVACIDAD_ABIERTA --> SISTEMA_DISPONIBLE : completarGestion()
+
+PRIVACIDAD_ABIERTA --> PRIVACIDAD_ABIERTA : configurarPrivacidad()
+PRIVACIDAD_ABIERTA --> PRIVACIDAD_ABIERTA : autorizarDatos()
+PRIVACIDAD_ABIERTA --> PRIVACIDAD_ABIERTA : revocarAutorizacion()
+
+' =====================================
+' COMUNIDAD ALUMNI
+' =====================================
+
+SISTEMA_DISPONIBLE --> COMUNIDAD_ABIERTA : abrirComunidad() [Alumni]
+COMUNIDAD_ABIERTA --> SISTEMA_DISPONIBLE : completarGestion()
+
+COMUNIDAD_ABIERTA --> COMUNIDAD_ABIERTA : buscarAlumni()
+COMUNIDAD_ABIERTA --> COMUNIDAD_ABIERTA : filtrarAlumni()
+
+COMUNIDAD_ABIERTA --> ALUMNI_ABIERTO : abrirAlumni()
+ALUMNI_ABIERTO --> COMUNIDAD_ABIERTA : completarGestion()
+
+ALUMNI_ABIERTO --> ALUMNI_ABIERTO : consultarPerfil()
+ALUMNI_ABIERTO --> ALUMNI_ABIERTO : consultarContacto() [consentimiento]
+
+' =====================================
+' EVENTOS
+' =====================================
+
+SISTEMA_DISPONIBLE --> EVENTOS_ABIERTO : abrirEventos() [Alumni o Administrador]
+EVENTOS_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+EVENTOS_ABIERTO --> EVENTOS_ABIERTO : buscarEventos()
+EVENTOS_ABIERTO --> EVENTOS_ABIERTO : crearEvento() [permiso de gestion]
+
+EVENTOS_ABIERTO --> EVENTO_ABIERTO : abrirEvento()
+EVENTO_ABIERTO --> EVENTOS_ABIERTO : completarGestion()
+
+EVENTO_ABIERTO --> EVENTO_ABIERTO : inscribirseEvento() [Alumni]
+EVENTO_ABIERTO --> EVENTO_ABIERTO : cancelarInscripcion() [Alumni inscrito]
+EVENTO_ABIERTO --> EVENTO_ABIERTO : consultarParticipantes() [visibilidad autorizada]
+EVENTO_ABIERTO --> EVENTO_ABIERTO : editarEvento() [permiso de gestion]
+EVENTO_ABIERTO --> EVENTO_ABIERTO : publicarEvento() [permiso de publicacion]
+
+' =====================================
+' OFERTAS DE EMPLEO
+' =====================================
+
+SISTEMA_DISPONIBLE --> OFERTAS_ABIERTO : abrirOfertas()
+OFERTAS_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+OFERTAS_ABIERTO --> OFERTAS_ABIERTO : buscarOfertas()
+OFERTAS_ABIERTO --> OFERTAS_ABIERTO : filtrarOfertas()
+OFERTAS_ABIERTO --> OFERTAS_ABIERTO : proponerOferta() [Empresa]
+
+OFERTAS_ABIERTO --> OFERTA_ABIERTA : abrirOferta() [acceso autorizado]
+OFERTA_ABIERTA --> OFERTAS_ABIERTO : completarGestion()
+
+OFERTA_ABIERTA --> OFERTA_ABIERTA : presentarCandidatura() [Alumni]
+OFERTA_ABIERTA --> OFERTA_ABIERTA : editarOferta() [Empresa propietaria]
+OFERTA_ABIERTA --> OFERTA_ABIERTA : retirarOferta() [Empresa propietaria]
+OFERTA_ABIERTA --> OFERTA_ABIERTA : revisarOferta() [Administrador]
+
+' =====================================
+' CANDIDATURAS
+' =====================================
+
+SISTEMA_DISPONIBLE --> CANDIDATURAS_ABIERTO : abrirCandidaturas() [Alumni o Empresa]
+CANDIDATURAS_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+CANDIDATURAS_ABIERTO --> CANDIDATURAS_ABIERTO : filtrarCandidaturas()
+
+CANDIDATURAS_ABIERTO --> CANDIDATURA_ABIERTA : abrirCandidatura() [propia o recibida]
+CANDIDATURA_ABIERTA --> CANDIDATURAS_ABIERTO : completarGestion()
+
+CANDIDATURA_ABIERTA --> CANDIDATURA_ABIERTA : consultarEstado()
+CANDIDATURA_ABIERTA --> CANDIDATURA_ABIERTA : aceptarCandidatura() [Empresa responsable]
+CANDIDATURA_ABIERTA --> CANDIDATURA_ABIERTA : rechazarCandidatura() [Empresa responsable]
+CANDIDATURA_ABIERTA --> CANDIDATURA_ABIERTA : consultarCurriculum() [Empresa responsable y consentimiento]
+CANDIDATURA_ABIERTA --> CANDIDATURA_ABIERTA : contactarCandidato() [Empresa responsable y consentimiento]
+
+' =====================================
+' CONTRATACIONES
+' =====================================
+
+CANDIDATURA_ABIERTA --> CONTRATACION_ABIERTA : registrarContratacion() [Empresa responsable y candidatura aceptada]
+CONTRATACION_ABIERTA --> CANDIDATURA_ABIERTA : completarGestion()
+
+CONTRATACION_ABIERTA --> CONTRATACION_ABIERTA : consultarContratacion()
+
+' =====================================
+' PORTAL EMPRESARIAL
+' =====================================
+
+SISTEMA_DISPONIBLE --> PORTAL_EMPRESARIAL_ABIERTO : abrirPortalEmpresarial() [Empresa]
+PORTAL_EMPRESARIAL_ABIERTO --> SISTEMA_DISPONIBLE : completarGestion()
+
+PORTAL_EMPRESARIAL_ABIERTO --> EMPRESA_ABIERTA : abrirPerfilEmpresa()
+EMPRESA_ABIERTA --> PORTAL_EMPRESARIAL_ABIERTO : completarGestion() [Empresa]
+
+EMPRESA_ABIERTA --> EMPRESA_ABIERTA : consultarEmpresa()
+EMPRESA_ABIERTA --> EMPRESA_ABIERTA : editarEmpresa() [Empresa propietaria]
+
+PORTAL_EMPRESARIAL_ABIERTO --> PROPUESTAS_EVENTOS_ABIERTO : abrirPropuestasEventos()
+PROPUESTAS_EVENTOS_ABIERTO --> PORTAL_EMPRESARIAL_ABIERTO : completarGestion() [Empresa]
+
+PROPUESTAS_EVENTOS_ABIERTO --> PROPUESTAS_EVENTOS_ABIERTO : proponerEvento() [Empresa]
+PROPUESTAS_EVENTOS_ABIERTO --> PROPUESTAS_EVENTOS_ABIERTO : consultarPropuestasPropias() [Empresa]
+
+' =====================================
+' ADMINISTRACION
+' =====================================
+
+SISTEMA_DISPONIBLE --> ADMINISTRACION_ABIERTA : abrirAdministracion() [Administrador]
+ADMINISTRACION_ABIERTA --> SISTEMA_DISPONIBLE : completarGestion()
+
+ADMINISTRACION_ABIERTA --> ADMINISTRACION_ABIERTA : moderarContenidos()
+
+' =====================================
+' GESTION DE USUARIOS
+' =====================================
+
+ADMINISTRACION_ABIERTA --> USUARIOS_ABIERTO : abrirUsuarios()
+USUARIOS_ABIERTO --> ADMINISTRACION_ABIERTA : completarGestion()
+
+USUARIOS_ABIERTO --> USUARIOS_ABIERTO : buscarUsuarios()
+
+USUARIOS_ABIERTO --> USUARIO_ABIERTO : abrirUsuario()
+USUARIO_ABIERTO --> USUARIOS_ABIERTO : completarGestion()
+
+USUARIO_ABIERTO --> USUARIO_ABIERTO : validarUsuario()
+USUARIO_ABIERTO --> USUARIO_ABIERTO : gestionarPerfil()
+
+' =====================================
+' PERMISOS
+' =====================================
+
+USUARIO_ABIERTO --> PERMISOS_ABIERTO : abrirPermisos()
+PERMISOS_ABIERTO --> USUARIO_ABIERTO : completarGestion()
+
+PERMISOS_ABIERTO --> PERMISOS_ABIERTO : asignarPermiso()
+PERMISOS_ABIERTO --> PERMISOS_ABIERTO : retirarPermiso()
+
+' =====================================
+' GESTION DE EMPRESAS
+' =====================================
+
+ADMINISTRACION_ABIERTA --> EMPRESA_ABIERTA : gestionarEmpresa()
+EMPRESA_ABIERTA --> ADMINISTRACION_ABIERTA : completarGestion() [Administrador]
+
+EMPRESA_ABIERTA --> EMPRESA_ABIERTA : validarEmpresa() [Administrador]
+
+' =====================================
+' REVISION DE PROPUESTAS DE EVENTOS
+' =====================================
+
+ADMINISTRACION_ABIERTA --> PROPUESTAS_EVENTOS_ABIERTO : revisarPropuestasEventos()
+PROPUESTAS_EVENTOS_ABIERTO --> ADMINISTRACION_ABIERTA : completarGestion() [Administrador]
+
+PROPUESTAS_EVENTOS_ABIERTO --> PROPUESTAS_EVENTOS_ABIERTO : aceptarPropuesta() [Administrador]
+PROPUESTAS_EVENTOS_ABIERTO --> PROPUESTAS_EVENTOS_ABIERTO : rechazarPropuesta() [Administrador]
+
+' =====================================
+' TITULACIONES
+' =====================================
+
+ADMINISTRACION_ABIERTA --> TITULACIONES_ABIERTO : abrirTitulaciones()
+TITULACIONES_ABIERTO --> ADMINISTRACION_ABIERTA : completarGestion()
+
+TITULACIONES_ABIERTO --> TITULACIONES_ABIERTO : consultarTitulaciones()
+
+' =====================================
+' METRICAS
+' =====================================
+
+ADMINISTRACION_ABIERTA --> METRICAS_ABIERTO : abrirMetricas()
+METRICAS_ABIERTO --> ADMINISTRACION_ABIERTA : completarGestion()
+
+METRICAS_ABIERTO --> METRICAS_ABIERTO : consultarMetricas()
+METRICAS_ABIERTO --> METRICAS_ABIERTO : filtrarMetricas()
+
+@enduml
