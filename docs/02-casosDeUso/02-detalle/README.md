@@ -25,7 +25,7 @@
 | [administrarAutorizacionesDeDatos](./administrarAutorizacionesDeDatos/README.md) | Sí | Sí |
 | [administrarPerfilesAlumni](./administrarPerfilesAlumni/README.md) | Sí | Sí |
 | [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Sí |Sí |
-| [busquedaFiltro](./busquedaFiltro/README.md) | - | Sí |
+| [busquedaFiltro](./busquedaFiltro/README.md) | Sí | Sí |
 | [configurarPrivacidad](./configurarPrivacidad/README.md) | Sí | Sí |
 | [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Sí |Sí |
 | [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Sí | Sí |
@@ -35,16 +35,16 @@
 | [contactarConCandidato](./contactarConCandidato/README.md) | Sí | Sí |
 | [crearPerfilProfesional](./crearPerfilProfesional/README.md) | Sí | Sí |
 | [editarOfertaDeEmpleo](./editarOfertaDeEmpleo/README.md) | Sí | - |
-| [editarPerfilProfesional](./editarPerfilProfesional/README.md) | Sí | - |
-| [evaluarCandidaturas](./evaluarCandidaturas/README.md) | Sí | - |
+| [editarPerfilProfesional](./editarPerfilProfesional/README.md) | Sí | Sí |
+| [evaluarCandidaturas](./evaluarCandidaturas/README.md) | Sí | Sí |
 | [incorporarCurriculum](./incorporarCurriculum/README.md) | Sí | Sí |
-| [inscribirseEvento](./inscribirseEvento/README.md) | - | Sí |
-| [mantenerPerfilesDeEmpresas](./mantenerPerfilesDeEmpresas/README.md) | Sí | - |
-| [moderarContenidos](./moderarContenidos/README.md) | Sí | - |
-| [presentarCandidatura](./presentarCandidatura/README.md) | Sí | - |
-| [publicarEvento](./publicarEvento/README.md) | Sí | - |
-| [publicarOfertaDeEmpleo](./publicarOfertaDeEmpleo/README.md) | Sí | - |
-| [retirarOfertaDeEmpleo](./retirarOfertaDeEmpleo/README.md) | Sí | - |
-| [revisarOfertaDeEmpleo](./revisarOfertaDeEmpleo/README.md) | Sí | - |
-| [revisarPropuestaDeEvento](./revisarPropuestaDeEvento/README.md) | Sí | - |
-| [validarEmpresa](./validarEmpresa/README.md) | Sí | - |
+| [inscribirseEvento](./inscribirseEvento/README.md) | Sí | Sí |
+| [mantenerPerfilesDeEmpresas](./mantenerPerfilesDeEmpresas/README.md) | Sí | Sí |
+| [moderarContenidos](./moderarContenidos/README.md) | Sí | Sí |
+| [presentarCandidatura](./presentarCandidatura/README.md) | Sí | Sí |
+| [publicarEvento](./publicarEvento/README.md) | Sí | Sí |
+| [publicarOfertaDeEmpleo](./publicarOfertaDeEmpleo/README.md) | Sí | Sí |
+| [retirarOfertaDeEmpleo](./retirarOfertaDeEmpleo/README.md) | Sí | Sí |
+| [revisarOfertaDeEmpleo](./revisarOfertaDeEmpleo/README.md) | Sí | Sí |
+| [revisarPropuestaDeEvento](./revisarPropuestaDeEvento/README.md) | Sí | Sí |
+| [validarEmpresa](./validarEmpresa/README.md) | Sí | Sí |
