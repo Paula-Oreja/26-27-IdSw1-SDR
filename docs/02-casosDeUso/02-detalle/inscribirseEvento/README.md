@@ -15,13 +15,17 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `inscribirseEvento`
+# inscribirseEvento
 
 ## Diagrama de Estados
 
-![Diagrama de Estados inscribirseEvento](./diagramaEstados.svg)
+<div align="center">
 
-- [Código PlantUML](./diagramaEstados.puml)
+![Diagrama de Estados - inscribirseEvento](./diagramaEstado.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
 

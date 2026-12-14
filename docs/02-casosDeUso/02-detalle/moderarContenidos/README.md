@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `moderarContenidos`
+# moderarContenidos
 
 ## Especificación
 
-![Especificación moderarContenidos](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - moderarContenidos](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - moderarContenidos](./diagramaEstado.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
 

@@ -15,19 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `consultarPerfilProfesional`
+# consultarPerfilProfesional
 
 ## Especificación
 
-![Especificación consultarPerfilProfesional](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - consultarPerfilProfesional](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
 
 ## Diagrama de Estados
 
-![Diagrama de Estados consultarPerfilProfesional](./diagramaEstados.svg)
+<div align="center">
 
-- [Código PlantUML](./diagramaEstados.puml)
+![Diagrama de Estados - consultarPerfilProfesional](./diagramaEstados.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
 
 <!-- FOOTER:START -->
 

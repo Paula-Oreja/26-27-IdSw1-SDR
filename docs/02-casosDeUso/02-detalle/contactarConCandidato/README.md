@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `contactarConCandidato`
+# contactarConCandidato
 
 ## Especificación
 
-![Especificación contactarConCandidato](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - contactarConCandidato](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - contactarConCandidato](./DiagramaDeEstadoscontactarConCandidato.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadoscontactarConCandidato.puml)
 
 <!-- FOOTER:START -->
 

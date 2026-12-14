@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `publicarEvento`
+# publicarEvento
 
 ## Especificación
 
-![Especificación publicarEvento](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - publicarEvento](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - publicarEvento](./diagramaEstado.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
 

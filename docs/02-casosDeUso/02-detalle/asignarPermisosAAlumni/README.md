@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `asignarPermisosAAlumni`
+# asignarPermisosAAlumni
 
 ## Especificación
 
-![Especificación asignarPermisosAAlumni](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - asignarPermisosAAlumni](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - asignarPermisosAAlumni](./DiagramaDeEstadosasignarPermisosAAlumni.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosasignarPermisosAAlumni.puml)
 
 <!-- FOOTER:START -->
 

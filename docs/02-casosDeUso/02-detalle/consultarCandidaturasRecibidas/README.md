@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `consultarCandidaturasRecibidas`
+# consultarCandidaturasRecibidas
 
 ## Especificación
 
-![Especificación consultarCandidaturasRecibidas](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - consultarCandidaturasRecibidas](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - consultarCandidaturasRecibidas](./DiagramaDeEstadosconsultarCandidaturasRecibidas.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosconsultarCandidaturasRecibidas.puml)
 
 <!-- FOOTER:START -->
 

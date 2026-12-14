@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `revisarOfertaDeEmpleo`
+# revisarOfertaDeEmpleo
 
 ## Especificación
 
-![Especificación revisarOfertaDeEmpleo](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - revisarOfertaDeEmpleo](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - revisarOfertaDeEmpleo](./diagramaEstado.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
 

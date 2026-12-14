@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `configurarPrivacidad`
+# configurarPrivacidad
 
 ## Especificación
 
-![Especificación configurarPrivacidad](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - configurarPrivacidad](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - configurarPrivacidad](./DiagramaDeEstadosconfigurarPrivacidad.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosconfigurarPrivacidad.puml)
 
 <!-- FOOTER:START -->
 

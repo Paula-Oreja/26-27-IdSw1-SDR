@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `administrarAutorizacionesDeDatos`
+# administrarAutorizacionesDeDatos
 
 ## Especificación
 
-![Especificación administrarAutorizacionesDeDatos](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - administrarAutorizacionesDeDatos](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - administrarAutorizacionesDeDatos](./DiagramaDeEstadosadministrarAutorizacionesDeDatos.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosadministrarAutorizacionesDeDatos.puml)
 
 <!-- FOOTER:START -->
 

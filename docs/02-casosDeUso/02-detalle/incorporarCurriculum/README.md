@@ -15,19 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `incorporarCurriculum`
+# incorporarCurriculum
 
 ## Especificación
 
-![Especificación incorporarCurriculum](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - incorporarCurriculum](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
 
 ## Diagrama de Estados
 
-![Diagrama de Estados incorporarCurriculum](./diagramaEstados.svg)
+<div align="center">
 
-- [Código PlantUML](./diagramaEstados.puml)
+![Diagrama de Estados - incorporarCurriculum](./diagramaEstados.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
 
 <!-- FOOTER:START -->
 

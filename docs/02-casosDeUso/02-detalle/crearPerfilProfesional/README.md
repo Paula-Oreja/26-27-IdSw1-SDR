@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `crearPerfilProfesional`
+# crearPerfilProfesional
 
 ## Especificación
 
-![Especificación crearPerfilProfesional](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - crearPerfilProfesional](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - crearPerfilProfesional](./DiagramaDeEstadoscrearPerfilProfesional.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadoscrearPerfilProfesional.puml)
 
 <!-- FOOTER:START -->
 

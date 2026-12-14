@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `administrarPerfilesAlumni`
+# administrarPerfilesAlumni
 
 ## Especificación
 
-![Especificación administrarPerfilesAlumni](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - administrarPerfilesAlumni](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - administrarPerfilesAlumni](./DiagramaDeEstadosadministrarPerfilesAlumni.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosadministrarPerfilesAlumni.puml)
 
 <!-- FOOTER:START -->
 

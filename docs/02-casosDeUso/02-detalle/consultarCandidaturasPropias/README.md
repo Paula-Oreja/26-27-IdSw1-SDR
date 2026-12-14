@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `consultarCandidaturasPropias`
+# consultarCandidaturasPropias
 
 ## Especificación
 
-![Especificación consultarCandidaturasPropias](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - consultarCandidaturasPropias](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - consultarCandidaturasPropias](./DiagramaDeEstadosconsultarCandidaturasPropias.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosconsultarCandidaturasPropias.puml)
 
 <!-- FOOTER:START -->
 

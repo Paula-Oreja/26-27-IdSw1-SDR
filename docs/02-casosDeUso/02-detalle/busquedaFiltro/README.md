@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `busquedaFiltro`
+# busquedaFiltro
+
+## Especificación
+
+<div align="center">
+
+![Especificación - busquedaFiltro](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
 
 ## Diagrama de Estados
 
-![Diagrama de Estados busquedaFiltro](./diagramaEstados.svg)
+<div align="center">
 
-- [Código PlantUML](./diagramaEstados.puml)
+![Diagrama de Estados - busquedaFiltro](./diagramaEstados.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
 
 <!-- FOOTER:START -->
 

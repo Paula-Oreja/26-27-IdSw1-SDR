@@ -15,13 +15,21 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `revisarPropuestaDeEvento`
+# revisarPropuestaDeEvento
 
 ## Especificación
 
-![Especificación revisarPropuestaDeEvento](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - revisarPropuestaDeEvento](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+- [Código PlantUML de Diagrama de Estados](./diagramaEstado.puml)
 
 <!-- FOOTER:START -->
 

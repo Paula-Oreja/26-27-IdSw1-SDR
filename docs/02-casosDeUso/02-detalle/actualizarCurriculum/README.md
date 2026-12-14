@@ -15,13 +15,27 @@
 ---
 <!-- NAV:END -->
 
-# Caso de Uso: `actualizarCurriculum`
+# actualizarCurriculum
 
 ## Especificación
 
-![Especificación actualizarCurriculum](./especificacion.svg)
+<div align="center">
 
-- [Código PlantUML](./especificacion.puml)
+![Especificación - actualizarCurriculum](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
+## Diagrama de Estados
+
+<div align="center">
+
+![Diagrama de Estados - actualizarCurriculum](./DiagramaDeEstadosactualizarCurriculum.svg)
+
+</div>
+
+- [Código PlantUML de Diagrama de Estados](./DiagramaDeEstadosactualizarCurriculum.puml)
 
 <!-- FOOTER:START -->
 
