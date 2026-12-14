@@ -89,27 +89,27 @@ Especificación individual e iteraciones de cada caso de uso por módulo.
 <details>
 <summary><strong>Módulo de Perfil y Privacidad (7 casos de uso)</strong></summary>
 
-* [`crearPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/crearPerfilProfesional().svg)
-* [`editarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/editarPerfilProfesional().svg)
-* [`consultarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/consultarPerfilProfesional().svg)
-* [`incorporarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/incorporarCurriculum().svg)
-* [`actualizarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/actualizarCurriculum().svg)
-* [`configurarPrivacidad()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/configurarPrivacidad().svg)
-* [`administrarAutorizacionesDeDatos()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/administrarAutorizacionesDeDatos().svg)
+* [`crearPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/crearPerfilProfesional%28%29.svg)
+* [`editarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/editarPerfilProfesional%28%29.svg)
+* [`consultarPerfilProfesional()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/consultarPerfilProfesional%28%29.svg)
+* [`incorporarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/incorporarCurriculum%28%29.svg)
+* [`actualizarCurriculum()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/actualizarCurriculum%28%29.svg)
+* [`configurarPrivacidad()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/configurarPrivacidad%28%29.svg)
+* [`administrarAutorizacionesDeDatos()`](docs/CasosUso-Iteraciones-privacidad/Imagenes-svg/administrarAutorizacionesDeDatos%28%29.svg)
 
 </details>
 
 <details>
 <summary><strong>Módulo Laboral (8 casos de uso)</strong></summary>
 
-* [`publicarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/publicarOfertaDeEmpleo().svg)
-* [`editarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/editarOfertaDeEmpleo().svg)
-* [`retirarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/retirarOfertaDeEmpleo().svg)
-* [`presentarCandidatura()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/presentarCandidatura().svg)
-* [`consultarCandidaturasPropias()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasPropias().svg)
-* [`consultarCandidaturasRecibidas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasRecibidas().svg)
-* [`evaluarCandidaturas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/evaluarCandidaturas().svg)
-* [`contactarConCandidato()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/contactarConCandidato().svg)
+* [`publicarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/publicarOfertaDeEmpleo%28%29.svg)
+* [`editarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/editarOfertaDeEmpleo%28%29.svg)
+* [`retirarOfertaDeEmpleo()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/retirarOfertaDeEmpleo%28%29.svg)
+* [`presentarCandidatura()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/presentarCandidatura%28%29.svg)
+* [`consultarCandidaturasPropias()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasPropias%28%29.svg)
+* [`consultarCandidaturasRecibidas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasRecibidas%28%29.svg)
+* [`evaluarCandidaturas()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/evaluarCandidaturas%28%29.svg)
+* [`contactarConCandidato()`](docs/CasosUso-iteracion-Laboral/Imganes-svg/contactarConCandidato%28%29.svg)
 
 </details>
 
@@ -127,7 +127,6 @@ Especificación individual e iteraciones de cada caso de uso por módulo.
 * [`revisarPropuestaDeEvento()`](docs/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarpropuestaevento.svg)
 
 </details>
-
 ---
 
 ## [Sesiones de Requisitado](docs/sesiones)
