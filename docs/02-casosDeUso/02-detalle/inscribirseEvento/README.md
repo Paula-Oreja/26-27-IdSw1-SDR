@@ -17,6 +17,16 @@
 
 # inscribirseEvento
 
+## Especificación
+
+<div align="center">
+
+![Especificación - inscribirseEvento](./especificacion.svg)
+
+</div>
+
+- [Código PlantUML de Especificación](./especificacion.puml)
+
 ## Diagrama de Estados
 
 <div align="center">
