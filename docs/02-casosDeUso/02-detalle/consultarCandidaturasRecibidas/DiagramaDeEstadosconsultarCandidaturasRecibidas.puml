@@ -1,0 +1,47 @@
+@startuml
+
+title Plataforma Alumni - consultarCandidaturasRecibidas()
+
+top to bottom direction
+
+hide empty description
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam linetype polyline
+skinparam nodesep 120
+skinparam ranksep 100
+skinparam padding 15
+skinparam stateFontSize 15
+skinparam ArrowFontSize 13
+
+state "Esperando selección" as Esperando
+state "Oferta seleccionada" as Oferta
+state "Postulantes listados" as Listados
+state "Candidatos filtrados" as Filtrados
+state "Perfil profesional consultado" as Perfil
+state "Currículum descargado" as Descargado
+
+[*] -down-> Esperando
+
+Esperando -down-> Oferta : seleccionarOfertaDeEmpresa()
+
+Oferta -down-> Listados : listarPostulantesRecibidos()
+
+Listados -down-> Filtrados : filtrarCandidatosPorPerfil()
+
+Listados -right-> Perfil : consultarPerfilProfesionalDeCandidato()
+
+Filtrados -down-> Perfil : consultarPerfilProfesionalDeCandidato()
+
+Perfil -down-> Descargado : descargarCurriculumDeCandidato()\n[acceso permitido]
+
+Perfil -right-> [*] : finalizar consulta
+
+Descargado -down-> [*]
+
+@enduml
