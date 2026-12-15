@@ -10,15 +10,15 @@ skinparam actorStyle awesome
 
 actor Alumni
 
-rectangle "Gestión del perfil y privacidad" {
+rectangle "Perfil y privacidad" {
 
     usecase "Crear perfil profesional" as CU01
-    usecase "Consultar perfil profesional" as CU02
+    usecase "Filtrar perfil profesional" as CU02
     usecase "Editar perfil profesional" as CU03
     usecase "Incorporar currículum" as CU04
     usecase "Actualizar currículum" as CU05
     usecase "Configurar privacidad" as CU06
-    usecase "Gestionar autorizaciones de datos" as CU07
+    usecase "Modificar autorizaciones de datos" as CU07
 
 }
 
