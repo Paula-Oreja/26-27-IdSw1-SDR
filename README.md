@@ -150,3 +150,7 @@ Material de apoyo, cuestionarios de requisitado y bocetos iniciales en pizarra.
 - [Boceto de Casos de Uso](docs/99-recursos/imagenes/casos-de-uso.jpg)
 - [Caso de Uso — Apoyo 1](docs/99-recursos/imagenes/caso-uso-1.png) · [Caso de Uso — Apoyo 2](docs/99-recursos/imagenes/caso-uso-2.png)
 - [Declaración de Uso de IA](IA-Uso.md)
+
+(docs/02-casosDeUso/02-detalle/inscribirseEvento/diagramaEstado.svg)
+- [Diagrama de Secuencia — Publicar y Validar Oferta](docs/02-casosDeUso/03-diagramasSecuencia/publicarYValidarOferta/diagramaSecuencia.svg)
+- [Diagrama de Secuencia — Presentar Candidatura](docs/02-casosDeUso/03-diagramasSecuencia/presentarCandidatura/diagramaSecuencia.svg)

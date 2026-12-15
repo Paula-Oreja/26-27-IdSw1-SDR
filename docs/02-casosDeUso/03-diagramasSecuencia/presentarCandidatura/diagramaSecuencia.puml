@@ -1,0 +1,36 @@
+@startuml
+title Secuencia - Presentar Candidatura a Oferta de Empleo
+
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #555555
+    ActorBorderColor #555555
+    LifeLineBorderColor #777777
+    ParticipantBackgroundColor #FAFAFA
+    ParticipantBorderColor #555555
+}
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+entity OfertaEmpleo
+entity Candidatura
+actor Empresa
+
+Alumni -> Sistema : consultarOfertasDeEmpleo()
+Sistema -> OfertaEmpleo : buscarOfertasActivas()
+OfertaEmpleo --> Sistema : ofertasDisponibles
+Sistema --> Alumni : mostrarOfertas()
+
+Alumni -> Sistema : presentarCandidatura(idAlumni, idOferta, datosPostulacion)
+Sistema -> OfertaEmpleo : verificarDisponibilidad(idOferta)
+OfertaEmpleo --> Sistema : ofertaVigente
+
+alt Oferta vigente y elegible
+    Sistema -> Candidatura : registrarCandidatura(idAlumni, idOferta, datosPostulacion)
+    Candidatura --> Sistema : candidaturaCreada(estado = Enviada / EnProceso)
+    Sistema -> Empresa : notificarNuevaCandidatura(idOferta, idCandidatura)
+    Sistema --> Alumni : confirmarCandidaturaPresentada(idCandidatura)
+else Oferta no disponible o ya postulado
+    Sistema --> Alumni : informarNoDisponible()
+end
+@enduml
