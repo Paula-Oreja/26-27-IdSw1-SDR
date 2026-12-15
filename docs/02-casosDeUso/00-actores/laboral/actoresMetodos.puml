@@ -12,14 +12,14 @@ actor Empresa
 
 rectangle "Módulo laboral" {
 
-    usecase "consultarOfertasDeEmpleo()" as CU16
+    usecase "buscarOfertasDeEmpleo()" as CU16
     usecase "presentarCandidatura()" as CU17
-    usecase "consultarCandidaturasPropias()" as CU18
+    usecase "filtrarCandidaturasPropias()" as CU18
 
     usecase "publicarOfertaDeEmpleo()" as CU19
     usecase "editarOfertaDeEmpleo()" as CU20
     usecase "retirarOfertaDeEmpleo()" as CU21
-    usecase "consultarCandidaturasRecibidas()" as CU22
+    usecase "filtrarCandidaturasRecibidas()" as CU22
     usecase "evaluarCandidaturas()" as CU23
     usecase "contactarConCandidato()" as CU24
 
