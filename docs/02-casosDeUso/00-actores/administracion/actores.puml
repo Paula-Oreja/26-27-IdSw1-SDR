@@ -1,6 +1,5 @@
 @startuml
-
-title Plataforma Alumni - Administración
+title Plataforma Alumni - Control y Moderación
 
 left to right direction
 
@@ -10,17 +9,17 @@ skinparam actorStyle awesome
 
 actor Administrador
 
-rectangle "Administración" {
+rectangle "Módulo de Control y Moderación" {
 
     usecase "Validar empresa" as CU25
     usecase "Revisar oferta de empleo" as CU26
-    usecase "Gestionar perfiles Alumni" as CU27
-    usecase "Gestionar perfiles de empresas" as CU28
+    usecase "Actualizar perfil de Alumni" as CU27
+    usecase "Actualizar perfil de empresa" as CU28
     usecase "Asignar permisos a Alumni" as CU29
     usecase "Revisar propuesta de evento" as CU30
     usecase "Publicar evento" as CU31
     usecase "Moderar contenidos" as CU32
-    usecase "Consultar métricas" as CU33
+    usecase "Visualizar métricas" as CU33
 
 }
 
@@ -33,5 +32,4 @@ Administrador -- CU30
 Administrador -- CU31
 Administrador -- CU32
 Administrador -- CU33
-
 @enduml
