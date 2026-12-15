@@ -12,14 +12,14 @@ actor Administrador
 rectangle "Control y Moderación" {
 
     usecase "validarEmpresa()" as CU25
-    usecase "revisarOfertaDeEmpleo()" as CU26
+    usecase "aprobarOfertaDeEmpleo()" as CU26
     usecase "actualizarPerfilesAlumni()" as CU27
     usecase "actualizarPerfilesDeEmpresas()" as CU28
     usecase "asignarPermisosAAlumni()" as CU29
-    usecase "revisarPropuestaDeEvento()" as CU30
+    usecase "evaluarPropuestaDeEvento()" as CU30
     usecase "publicarEvento()" as CU31
     usecase "moderarContenidos()" as CU32
-    usecase "visualizarMetricas()" as CU33
+    usecase "filtrarMetricas()" as CU33
 
 }
 
