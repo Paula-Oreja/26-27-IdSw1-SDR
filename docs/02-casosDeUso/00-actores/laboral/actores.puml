@@ -13,15 +13,15 @@ actor Empresa
 
 rectangle "Módulo laboral" {
 
-    usecase "Consultar ofertas de empleo" as CU16
+    usecase "Buscar ofertas de empleo" as CU16
     usecase "Presentar candidatura" as CU17
-    usecase "Consultar candidaturas propias" as CU18
+    usecase "Filtrar candidaturas propias" as CU18
 
     usecase "Publicar oferta de empleo" as CU19
     usecase "Editar oferta de empleo" as CU20
     usecase "Retirar oferta de empleo" as CU21
-    usecase "Consultar candidaturas recibidas" as CU22
-    usecase "Gestionar candidaturas" as CU23
+    usecase "Filtrar candidaturas recibidas" as CU22
+    usecase "Evaluar candidaturas" as CU23
     usecase "Contactar con candidato" as CU24
 
 }
