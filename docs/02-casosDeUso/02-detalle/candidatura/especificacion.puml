@@ -1,0 +1,39 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: Candidatura
+left to right direction
+skinparam shadowing false
+
+actor Alumni
+actor Empresa
+
+package Candidatura {
+    usecase abrirCandidaturas as "abrirCandidaturas()"
+    usecase abrirCandidatura as "abrirCandidatura()"
+    usecase presentarCandidatura as "presentarCandidatura()"
+    usecase cancelarBorradorCandidatura as "cancelarBorradorCandidatura()"
+    usecase retirarCandidatura as "retirarCandidatura()"
+    usecase revisarCandidatura as "revisarCandidatura()"
+    usecase preseleccionarCandidato as "preseleccionarCandidato()"
+    usecase aceptarCandidatura as "aceptarCandidatura()"
+    usecase descartarCandidatura as "descartarCandidatura()"
+}
+
+package AutorizacionDatos {
+    usecase otorgarAutorizacion as "otorgarAutorizacion()"
+}
+
+Alumni -- abrirCandidaturas
+Alumni -- abrirCandidatura
+Alumni -- presentarCandidatura
+Alumni -- cancelarBorradorCandidatura
+Alumni -- retirarCandidatura
+
+abrirCandidaturas -- Empresa
+abrirCandidatura -- Empresa
+revisarCandidatura -- Empresa
+preseleccionarCandidato -- Empresa
+aceptarCandidatura -- Empresa
+descartarCandidatura -- Empresa
+
+presentarCandidatura ..> otorgarAutorizacion : <<include>>
+@enduml

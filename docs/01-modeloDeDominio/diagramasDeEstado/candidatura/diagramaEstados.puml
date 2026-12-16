@@ -1,0 +1,35 @@
+@startuml candidatura
+title Detallado de Casos de Uso - Ciclo de Vida de Candidatura
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Borrador : [Crear] Alumni\ninicia postulación
+
+Borrador --> Enviada : [Crear / Actualizar]\nAlumni adjunta CV, acepta consentimiento\ny confirma postulación
+
+' --- ELIMINAR (Baja) ---
+Borrador --> [*] : [Eliminar] Alumni\ncancela el borrador
+
+' --- ACTUALIZAR (Modificación de estado) ---
+Enviada --> EnRevision : [Leer / Actualizar]\nEmpresa visualiza el perfil
+Enviada --> Retirada : [Eliminar] Alumni\ncancela la postulación
+
+EnRevision --> EnEntrevista : [Actualizar] Empresa\npreselecciona al candidato
+EnRevision --> Rechazada : [Actualizar] Empresa\ndescarta al candidato
+EnRevision --> Retirada : [Eliminar] Alumni\nretira el consentimiento
+
+EnEntrevista --> Seleccionada : [Actualizar] Empresa\nemite oferta final
+EnEntrevista --> Rechazada : [Actualizar] Empresa\ndescarta tras entrevista
+EnEntrevista --> Retirada : [Eliminar] Alumni\nabandona el proceso
+
+Seleccionada --> [*]
+Rechazada --> [*]
+Retirada --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni o Empresa consultan el estado o perfil.
+- Una sola candidatura activa por Alumni y oferta.
+- En Retirada: se revoca el acceso de la Empresa a los datos.
+endlegend
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+title Detallado de Casos de Uso - Gestión y Validación de Empresa
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Registrada : [Crear] Empresa\nsolicita alta colaboradora
+
+' --- ACTUALIZAR (Documentación, validación y control) ---
+Registrada --> PendienteValidacion : [Actualizar] Empresa\nenvía documentación
+
+PendienteValidacion --> Validada : [Leer / Actualizar] Administrador\nvalida la empresa
+PendienteValidacion --> Rechazada : [Leer / Actualizar] Administrador\nrechaza con motivo
+
+Rechazada --> PendienteValidacion : [Actualizar] Empresa\ncorrige datos y reenvía
+
+Validada --> Validada : [Actualizar] Empresa\nedita ficha corporativa
+Validada --> Suspendida : [Actualizar] Administrador\nsuspende temporalmente
+Suspendida --> Validada : [Actualizar] Administrador\nreactiva la empresa
+
+' --- ELIMINAR / BAJA ---
+Rechazada --> [*] : [Eliminar] Empresa\ndesiste del alta
+
+Validada --> Inactiva : [Eliminar] Empresa\nsolicita baja
+Suspendida --> Inactiva : [Eliminar] Administrador\nda de baja definitiva
+
+Inactiva --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Empresa, Administrador o Alumni consultan la ficha.
+- Solo en estado Validada la Empresa puede proponer ofertas.
+- En Suspendida: sus ofertas publicadas dejan de ser visibles.
+endlegend
+@enduml

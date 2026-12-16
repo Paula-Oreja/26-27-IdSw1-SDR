@@ -17,11 +17,11 @@
 
 # Casos de Uso
 
-Modelado funcional de la plataforma organizado por nivel de detalle.
+Modelado funcional de la plataforma organizado por actor, contexto operativo, detalle por paquete funcional y secuencia completa.
 
 | Carpeta | Contenido |
 | :--- | :--- |
-| [00 - Actores](./00-actores/README.md) | Diagramas de actores y casos de uso por módulo |
-| [01 - Diagramas de Contexto](./01-diagramasContexto/README.md) | Contexto general y vistas por módulo |
-| [02 - Detalle](./02-detalle/README.md) | Especificación individual de cada caso de uso |
-| [03 - Diagramas de Secuencia](./03-diagramasSecuencia/README.md) | Flujos de interacción entre actores y entidades |
+| [00 - Actores](./00-actores/README.md) | Diagramas de actores y casos de uso por actor (`Alumni`, `Empresa`, `Administrador`) |
+| [01 - Diagramas de Contexto](./01-diagramasContexto/README.md) | Diagramas de contexto operativo por actor |
+| [02 - Detalle](./02-detalle/README.md) | Especificación y diagramas de estado CRUD por paquete funcional (11 paquetes · 69 casos de uso) |
+| [03 - Diagramas de Secuencia](./03-diagramasSecuencia/README.md) | Flujo completo de interacción (ámbito social y empresarial) |

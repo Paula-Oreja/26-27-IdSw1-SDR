@@ -127,14 +127,14 @@ package "Universidad" as pkgUniversidad {
 }
 
 package "Empresarial" as pkgEmpresarial {
-object "emp1 : Empresa" as emp1 {
-nombre = "Empresa Tech S.L."
-cif = "B00000001"
-sector = "Tecnología"
-ubicacion = "Santander, España"
-web = "www.empresatech.es"
-estado = "Validada"
-}
+    object "<u>emp1 : Empresa</u>" as emp1 {
+        nombre = "Empresa Tech S.L."
+        cif = "B00000001"
+        sector = "Tecnología"
+        ubicacion = "Santander, España"
+        web = "www.empresatech.es"
+        estado = "Validada"
+    }
 
 object "<u>oferta1 : OfertaEmpleo</u>" as oferta1 {
     puesto = "Desarrollador Backend"

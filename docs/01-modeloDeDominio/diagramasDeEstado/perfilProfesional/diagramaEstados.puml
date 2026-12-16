@@ -1,0 +1,31 @@
+@startuml perfilProfesional
+title Detallado de Casos de Uso - Ciclo de Vida de PerfilProfesional
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Incompleto : [Crear] Alumni\ninicia su perfil
+
+' --- ACTUALIZAR (Modificación de contenido y estado) ---
+Incompleto --> Completo : [Actualizar] Alumni\ncompleta datos, experiencia y CV
+
+Completo --> Verificado : [Leer / Actualizar] Administrador\nverifica la información
+Completo --> Incompleto : [Leer / Actualizar] Administrador\nsolicita correcciones
+
+Verificado --> Verificado : [Actualizar] Alumni\nactualiza datos o experiencia
+
+' --- ELIMINAR / DESACTIVAR (Baja lógica) ---
+Incompleto --> Inactivo : [Eliminar] Alumni\ndesactiva el perfil
+Verificado --> Inactivo : [Eliminar] Alumni\ndesactiva el perfil
+
+' --- REACTIVAR (Actualización de estado con control de verificación) ---
+Inactivo --> Verificado : [Actualizar] Alumni\nreactiva el perfil [si estaba verificado]
+Inactivo --> Incompleto : [Actualizar] Alumni\nreactiva el perfil [si estaba incompleto]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni, Administrador o Empresa consultan el perfil.
+- La cuenta de Alumni ya está activa desde el sistema previo.
+- En Inactivo: el perfil no es visible para Empresas ni Comunidad.
+- Reactivar un perfil nunca omite la verificación previa del Administrador.
+endlegend
+@enduml

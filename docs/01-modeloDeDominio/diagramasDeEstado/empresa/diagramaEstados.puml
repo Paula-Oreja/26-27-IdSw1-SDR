@@ -1,20 +1,33 @@
-@startuml
-title Diagrama de Estados - Entidad: Empresa
+@startuml empresa
+title Detallado de Casos de Uso - Ciclo de Vida de Empresa
 
-skinparam shadowing false
-skinparam state {
-    BackgroundColor #FAFAFA
-    BorderColor #555555
-}
+left to right direction
 
-[*] --> Registrada : solicitarRegistro()
-Registrada --> PendienteValidacion : enviarDocumentacion()
-PendienteValidacion --> Validada : validarEmpresa()
-PendienteValidacion --> Rechazada : rechazarEmpresa()
-Rechazada --> PendienteValidacion : corregirDatos()
-Validada --> Suspendida : suspenderEmpresa()
-Suspendida --> Validada : reactivarEmpresa()
-Validada --> Inactiva : darDeBaja()
-Suspendida --> Inactiva : darDeBaja()
+' --- CREAR (Alta) ---
+[*] --> Registrada : [Crear] Empresa\nsolicita alta colaboradora
+
+' --- ACTUALIZAR (Modificación de estado y documentación) ---
+Registrada --> PendienteValidacion : [Actualizar] Empresa\nenvía documentación
+
+PendienteValidacion --> Validada : [Leer / Actualizar] Administrador\nvalida la empresa
+PendienteValidacion --> Rechazada : [Leer / Actualizar] Administrador\nrechaza con motivo
+
+Rechazada --> PendienteValidacion : [Actualizar] Empresa\ncorrige datos y reenvía
+
+Validada --> Suspendida : [Actualizar] Administrador\nsuspende temporalmente
+Suspendida --> Validada : [Actualizar] Administrador\nreactiva la empresa
+
+' --- ELIMINAR / BAJA (Baja lógica o definitiva) ---
+Rechazada --> [*] : [Eliminar] Empresa\ndesiste del alta
+
+Validada --> Inactiva : [Eliminar] Empresa\nsolicita baja
+Suspendida --> Inactiva : [Eliminar] Administrador\nda de baja definitiva
+
 Inactiva --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Empresa, Administrador o Alumni consultan la ficha.
+- Solo en estado Validada la Empresa puede proponer ofertas.
+- En Suspendida: sus ofertas publicadas dejan de ser visibles.
+endlegend
 @enduml

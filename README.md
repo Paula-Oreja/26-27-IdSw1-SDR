@@ -21,8 +21,9 @@
 [![Modelo del Dominio](https://img.shields.io/badge/MODELO%20DEL%20DOMINIO-1f2328?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](#modelo-del-dominio)
 [![Actores & Casos de Uso](https://img.shields.io/badge/ACTORES%20%26%20CASOS%20DE%20USO-1f2328?style=for-the-badge&logo=blueprint&logoColor=white)](#actores-y-casos-de-uso)
 
-[![Detalle Casos de Uso](https://img.shields.io/badge/DETALLE%20CASOS%20DE%20USO-1f2328?style=for-the-badge&logo=figma&logoColor=white)](#detalle-de-casos-de-uso)
 [![Diagramas de Contexto](https://img.shields.io/badge/DIAGRAMAS%20DE%20CONTEXTO-1f2328?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](#diagramas-de-contexto)
+[![Detalle Casos de Uso](https://img.shields.io/badge/DETALLE%20CASOS%20DE%20USO-1f2328?style=for-the-badge&logo=figma&logoColor=white)](#detalle-de-casos-de-uso)
+[![Secuencia](https://img.shields.io/badge/SECUENCIA-1f2328?style=for-the-badge&logo=diagramsdotnet&logoColor=white)](#diagrama-de-secuencia)
 [![Sesiones](https://img.shields.io/badge/SESIONES-1f2328?style=for-the-badge&logo=readthedocs&logoColor=white)](#sesiones-de-requisitado)
 [![Evidencias](https://img.shields.io/badge/EVIDENCIAS-1f2328?style=for-the-badge&logo=gitbook&logoColor=white)](#evidencias-y-recursos)
 [![Uso de IA](https://img.shields.io/badge/USO%20DE%20IA-1f2328?style=for-the-badge&logo=probot&logoColor=white)](IA-Uso.md)
@@ -35,100 +36,90 @@
 
 **Alumni** es un proyecto de Ingeniería del Software I desarrollado en la **Universidad Europea del Atlántico** con el objetivo de mantener la **vinculación y el seguimiento de los antiguos alumnos**, integrando:
 
-- **Módulo laboral y de empleabilidad:** perfil profesional, currículum, gestión de empresas, publicación de ofertas de empleo y seguimiento de candidaturas.
-- **Módulo social y comunidad:** eventos universitarios, grupos de interés, foros, publicaciones y red de antiguos alumnos.
-- **Privacidad y administración:** control granular de visibilidad y consentimiento de datos, gestión de perfiles y métricas de actividad para la institución.
-
-## [Modelo del Dominio](docs/01-modeloDeDominio/README.md)
-
-Describe la estructura lógica del negocio, las entidades de datos y los ciclos de vida principales de la plataforma.
-
-- [Modelo de Dominio General](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg)
-- [Diagrama de Objetos](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.svg)
-- [Diagrama de Estados — Aplicar a Candidatura](docs/01-modeloDeDominio/diagramasDeEstado/aplicarCandidatura/diagramaEstados.svg)
-- [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
-- [Diagrama de Estados — Verificación de Perfil](docs/01-modeloDeDominio/diagramasDeEstado/verificacionPerfil/diagramaEstados.svg)
-- [Diagrama de Estados — Empresa](docs/01-modeloDeDominio/diagramasDeEstado/empresa/diagramaEstados.svg)
-- [Diagrama de Estados — Evento](docs/01-modeloDeDominio/diagramasDeEstado/evento/diagramaEstados.svg)
-- [Diagrama de Estados — Publicación](docs/01-modeloDeDominio/diagramasDeEstado/publicacion/diagramaEstados.svg)
-- [Diagrama de Estados — Currículum](docs/01-modeloDeDominio/diagramasDeEstado/curriculum/diagramaEstados.svg)
-- [Diagrama de Estados — Autorización de Datos](docs/01-modeloDeDominio/diagramasDeEstado/autorizacionDatos/diagramaEstados.svg)
-- [Diagrama de Estados — Búsqueda y Filtros](docs/02-casosDeUso/02-detalle/busquedaFiltro/diagramaEstados.svg)
-- [Diagrama de Estados — Cargar CV](docs/02-casosDeUso/02-detalle/incorporarCurriculum/diagramaEstados.svg)
-- [Diagrama de Estados — Consultar Perfil Alumni](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/diagramaEstados.svg)
-- [Diagrama de Estados — Inscribirse a Evento](docs/02-casosDeUso/02-detalle/inscribirseEvento/diagramaEstado.svg)
+- **Ámbito Social (Entorno Universitario — Alumni):** perfil profesional, experiencia laboral, currículum, configuración de privacidad, autorizaciones de datos, comunidades Alumni, publicaciones y eventos.
+- **Ámbito Institucional (Entorno Universitario — Universidad):** supervisión de perfiles, moderación de publicaciones, revisión y publicación de eventos, validación de empresas y revisión de ofertas de empleo.
+- **Ámbito Empresarial:** alta y ficha de empresas colaboradoras, propuesta y gestión de ofertas de empleo, y evaluación de candidaturas.
 
 ---
 
-## [Diagramas de Contexto](docs/02-casosDeUso/01-diagramasContexto/README.md)
+## [Modelo del Dominio](docs/01-modeloDeDominio/README.md)
 
-Muestran la relación entre los estados y el contexto operativo de cada módulo del sistema.
+Describe la estructura conceptual del negocio (15 entidades organizadas en `Entorno Universitario` y `Empresarial`), una instancia completa de objetos y los ciclos de vida de las 8 entidades con estado (en formato CRUD).
 
-- [Contexto General](docs/02-casosDeUso/01-diagramasContexto/contextoGeneral.svg)
-- [Contexto — Administración](docs/02-casosDeUso/01-diagramasContexto/administracion.svg)
-- [Contexto — Módulo Laboral](docs/02-casosDeUso/01-diagramasContexto/laboral.svg)
-- [Contexto — Perfil y Privacidad](docs/02-casosDeUso/01-diagramasContexto/privacidad.svg)
-- [Contexto — Módulo Social](docs/02-casosDeUso/01-diagramasContexto/social.svg)
+- [Modelo del Dominio (Clases)](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg) · [PlantUML](docs/01-modeloDeDominio/recursos/modeloDeDominio.puml)
+- [Diagrama de Objetos](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.svg) · [PlantUML](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.puml)
+- **Diagramas de Estado de Entidades ([Índice](docs/01-modeloDeDominio/diagramasDeEstado/README.md)):**
+  - [Candidatura](docs/01-modeloDeDominio/diagramasDeEstado/candidatura/diagramaEstados.svg)
+  - [Oferta de Empleo](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
+  - [Perfil Profesional](docs/01-modeloDeDominio/diagramasDeEstado/perfilProfesional/diagramaEstados.svg)
+  - [Empresa](docs/01-modeloDeDominio/diagramasDeEstado/empresa/diagramaEstados.svg)
+  - [Autorización de Datos](docs/01-modeloDeDominio/diagramasDeEstado/autorizacionDatos/diagramaEstados.svg)
+  - [Evento](docs/01-modeloDeDominio/diagramasDeEstado/evento/diagramaEstados.svg)
+  - [Publicación](docs/01-modeloDeDominio/diagramasDeEstado/publicacion/diagramaEstados.svg)
+  - [Currículum](docs/01-modeloDeDominio/diagramasDeEstado/curriculum/diagramaEstados.svg)
 
 ---
 
 ## [Actores y Casos de Uso](docs/02-casosDeUso/00-actores/README.md)
 
-Describe las interacciones de los actores con el sistema y los requisitos funcionales organizados por módulos de negocio.
+Catálogo de casos de uso organizado por actor principal junto a `UsuarioNoLogueado`, con relaciones `<<extend>>` (acceso por rol) e `<<include>>` (autorización de datos).
 
-- **Administración:** [Diagrama general](docs/02-casosDeUso/00-actores/administracion/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/administracion/actoresMetodos.svg)
-- **Laboral:** [Diagrama general](docs/02-casosDeUso/00-actores/laboral/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/laboral/actoresMetodos.svg)
-- **Perfil y Privacidad:** [Diagrama general](docs/02-casosDeUso/00-actores/privacidad/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/privacidad/actoresMetodos.svg)
-- **Social:** [Diagrama general](docs/02-casosDeUso/00-actores/social/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/social/actoresMetodos.svg)
+- **Alumni:** [Diagrama SVG](docs/02-casosDeUso/00-actores/alumni/actores.svg) · [PlantUML](docs/02-casosDeUso/00-actores/alumni/actores.puml)
+- **Empresa:** [Diagrama SVG](docs/02-casosDeUso/00-actores/empresa/actores.svg) · [PlantUML](docs/02-casosDeUso/00-actores/empresa/actores.puml)
+- **Administrador:** [Diagrama SVG](docs/02-casosDeUso/00-actores/administrador/actores.svg) · [PlantUML](docs/02-casosDeUso/00-actores/administrador/actores.puml)
+
+---
+
+## [Diagramas de Contexto](docs/02-casosDeUso/01-diagramasContexto/README.md)
+
+Navegación y contexto operativo de cada actor, trazado 1 a 1 con su catálogo de casos de uso.
+
+- **Contexto — Alumni:** [Diagrama SVG](docs/02-casosDeUso/01-diagramasContexto/alumni.svg) · [PlantUML](docs/02-casosDeUso/01-diagramasContexto/alumni.puml)
+- **Contexto — Empresa:** [Diagrama SVG](docs/02-casosDeUso/01-diagramasContexto/empresa.svg) · [PlantUML](docs/02-casosDeUso/01-diagramasContexto/empresa.puml)
+- **Contexto — Administrador:** [Diagrama SVG](docs/02-casosDeUso/01-diagramasContexto/administrador.svg) · [PlantUML](docs/02-casosDeUso/01-diagramasContexto/administrador.puml)
 
 ---
 
 ## [Detalle de Casos de Uso](docs/02-casosDeUso/02-detalle/README.md)
 
-Especificación individual e iteraciones de cada caso de uso por módulo.
+Especificación de casos de uso y diagramas de estado en formato CRUD organizados en los **11 paquetes funcionales** del sistema (69 casos de uso en total).
 
 <details>
-<summary><strong>Módulo de Perfil y Privacidad (7 casos de uso)</strong></summary>
+<summary><strong>Acceso y Privacidad / RGPD (3 paquetes · 12 casos de uso)</strong></summary>
 
-- [`crearPerfilProfesional()`](docs/02-casosDeUso/02-detalle/crearPerfilProfesional/README.md)
-- [`editarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/editarPerfilProfesional/README.md)
-- [`consultarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/README.md)
-- [`incorporarCurriculum()`](docs/02-casosDeUso/02-detalle/incorporarCurriculum/README.md)
-- [`actualizarCurriculum()`](docs/02-casosDeUso/02-detalle/actualizarCurriculum/README.md)
-- [`configurarPrivacidad()`](docs/02-casosDeUso/02-detalle/configurarPrivacidad/README.md)
-- [`administrarAutorizacionesDeDatos()`](docs/02-casosDeUso/02-detalle/administrarAutorizacionesDeDatos/README.md)
+- [Acceso](docs/02-casosDeUso/02-detalle/acceso/README.md) — `iniciarSesion()`, `cerrarSesion()`, `abrirInicio()`, `abrirPanelAdministracion()`, `solicitarAltaEmpresa()`
+- [Privacidad](docs/02-casosDeUso/02-detalle/privacidad/README.md) — `abrirPrivacidad()`, `configurarPrivacidad()`
+- [Autorización de Datos](docs/02-casosDeUso/02-detalle/autorizacionDatos/README.md) — `abrirAutorizaciones()`, `otorgarAutorizacion()`, `denegarAutorizacion()`, `revocarAutorizacion()`, `renovarAutorizacion()`
 
 </details>
 
 <details>
-<summary><strong>Módulo Laboral (9 casos de uso)</strong></summary>
+<summary><strong>Ámbito Social y Perfil Alumni (5 paquetes · 33 casos de uso)</strong></summary>
 
-- [`publicarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/publicarOfertaDeEmpleo/README.md)
-- [`editarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/editarOfertaDeEmpleo/README.md)
-- [`retirarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/retirarOfertaDeEmpleo/README.md)
-- [`consultarOfertasDeEmpleo()`](docs/02-casosDeUso/02-detalle/consultarOfertasDeEmpleo/README.md)
-- [`presentarCandidatura()`](docs/02-casosDeUso/02-detalle/presentarCandidatura/README.md)
-- [`consultarCandidaturasPropias()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasPropias/README.md)
-- [`consultarCandidaturasRecibidas()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasRecibidas/README.md)
-- [`evaluarCandidaturas()`](docs/02-casosDeUso/02-detalle/evaluarCandidaturas/README.md)
-- [`contactarConCandidato()`](docs/02-casosDeUso/02-detalle/contactarConCandidato/README.md)
+- [Perfil Profesional](docs/02-casosDeUso/02-detalle/perfilProfesional/README.md) — `abrirPerfil()`, `editarPerfilPropio()`, `anadirExperiencia()`, `eliminarExperiencia()`, `desactivarPerfil()`, `reactivarPerfil()`, `verificarPerfil()`
+- [Currículum](docs/02-casosDeUso/02-detalle/curriculum/README.md) — `incorporarCurriculum()`, `actualizarCurriculum()`, `eliminarCurriculum()`
+- [Comunidad Alumni](docs/02-casosDeUso/02-detalle/comunidadAlumni/README.md) — `abrirComunidades()`, `abrirComunidad()`, `unirseAComunidad()`, `abandonarComunidad()`
+- [Publicación](docs/02-casosDeUso/02-detalle/publicacion/README.md) — `abrirPublicaciones()`, `crearPublicacion()`, `abrirPublicacion()`, `editarPublicacion()`, `publicar()`, `eliminarPublicacion()`, `reportarContenido()`, `moderarPublicacion()`, `ocultarContenido()`, `restaurarPublicacion()`
+- [Evento](docs/02-casosDeUso/02-detalle/evento/README.md) — `abrirEventos()`, `abrirEvento()`, `proponerEvento()`, `editarPropuestaEvento()`, `inscribirseEnEvento()`, `cancelarInscripcion()`, `aprobarYPublicarEvento()`, `rechazarEvento()`, `cancelarEvento()`
 
 </details>
 
 <details>
-<summary><strong>Módulo de Administración (9 casos de uso)</strong></summary>
+<summary><strong>Ámbito Empresarial (3 paquetes · 24 casos de uso)</strong></summary>
 
-- [`validarEmpresa()`](docs/02-casosDeUso/02-detalle/validarEmpresa/README.md)
-- [`administrarPerfilesAlumni()`](docs/02-casosDeUso/02-detalle/administrarPerfilesAlumni/README.md)
-- [`asignarPermisosAAlumni()`](docs/02-casosDeUso/02-detalle/asignarPermisosAAlumni/README.md)
-- [`consultarMetricas()`](docs/02-casosDeUso/02-detalle/consultarMetricas/README.md)
-- [`mantenerPerfilesDeEmpresas()`](docs/02-casosDeUso/02-detalle/mantenerPerfilesDeEmpresas/README.md)
-- [`moderarContenidos()`](docs/02-casosDeUso/02-detalle/moderarContenidos/README.md)
-- [`publicarEvento()`](docs/02-casosDeUso/02-detalle/publicarEvento/README.md)
-- [`revisarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/revisarOfertaDeEmpleo/README.md)
-- [`revisarPropuestaDeEvento()`](docs/02-casosDeUso/02-detalle/revisarPropuestaDeEvento/README.md)
+- [Empresa](docs/02-casosDeUso/02-detalle/empresa/README.md) — `abrirEmpresas()`, `abrirEmpresa()`, `editarEmpresa()`, `validarEmpresa()`, `rechazarEmpresa()`, `suspenderEmpresa()`, `reactivarEmpresa()`, `darDeBajaEmpresa()`
+- [Oferta de Empleo](docs/02-casosDeUso/02-detalle/ofertaEmpleo/README.md) — `abrirOfertas()`, `abrirOferta()`, `proponerOferta()`, `editarOferta()`, `cerrarOferta()`, `aprobarYPublicarOferta()`, `rechazarOferta()`
+- [Candidatura](docs/02-casosDeUso/02-detalle/candidatura/README.md) — `abrirCandidaturas()`, `abrirCandidatura()`, `presentarCandidatura()`, `cancelarBorradorCandidatura()`, `retirarCandidatura()`, `revisarCandidatura()`, `preseleccionarCandidato()`, `aceptarCandidatura()`, `descartarCandidatura()`
 
 </details>
+
+---
+
+## [Diagrama de Secuencia](docs/02-casosDeUso/03-diagramasSecuencia/README.md)
+
+Flujo completo end-to-end de la plataforma integrando ámbito social, validación de empresas/ofertas y presentación/resolución de candidaturas.
+
+- [Flujo Completo (Ámbito Social y Empresarial)](docs/02-casosDeUso/03-diagramasSecuencia/flujoCompleto/diagramaSecuencia.svg) · [PlantUML](docs/02-casosDeUso/03-diagramasSecuencia/flujoCompleto/diagramaSecuencia.puml)
 
 ---
 
@@ -151,5 +142,3 @@ Material de apoyo, cuestionarios de requisitado y bocetos iniciales en pizarra.
 - [Boceto de Casos de Uso](docs/99-recursos/imagenes/casos-de-uso.jpg)
 - [Caso de Uso — Apoyo 1](docs/99-recursos/imagenes/caso-uso-1.png) · [Caso de Uso — Apoyo 2](docs/99-recursos/imagenes/caso-uso-2.png)
 - [Declaración de Uso de IA](IA-Uso.md)
-- [Diagrama de Secuencia — Publicar y Validar Oferta](docs/02-casosDeUso/03-diagramasSecuencia/publicarYValidarOferta/diagramaSecuencia.svg)
-- [Diagrama de Secuencia — Presentar Candidatura](docs/02-casosDeUso/03-diagramasSecuencia/presentarCandidatura/diagramaSecuencia.svg)

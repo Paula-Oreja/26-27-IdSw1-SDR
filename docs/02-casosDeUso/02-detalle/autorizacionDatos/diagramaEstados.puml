@@ -1,0 +1,29 @@
+@startuml
+title Detallado de Casos de Uso - Gestión de AutorizacionDatos
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Pendiente : [Crear] Sistema\nsolicita consentimiento\npara candidatura o evento
+
+' --- ACTUALIZAR (Concesión, denegación y vigencia) ---
+Pendiente --> Otorgada : [Leer / Actualizar] Alumni\nconcede autorización
+Pendiente --> Rechazada : [Leer / Actualizar] Alumni\ndeniega autorización
+
+Otorgada --> Expirada : [Actualizar] Sistema\nvence la vigencia
+
+Revocada --> Otorgada : [Actualizar] Alumni\nvuelve a conceder autorización
+Expirada --> Otorgada : [Actualizar] Alumni\nrenueva autorización
+
+' --- ELIMINAR / REVOCAR (Baja) ---
+Otorgada --> Revocada : [Eliminar] Alumni\nrevoca autorización
+
+Rechazada --> [*]
+Revocada --> [*]
+Expirada --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni, Sistema o Administrador consultan el consentimiento.
+- Cada autorización es independiente según su finalidad (envío de CV en candidatura o asistencia a evento).
+endlegend
+@enduml

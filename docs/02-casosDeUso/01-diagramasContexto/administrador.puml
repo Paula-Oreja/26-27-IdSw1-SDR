@@ -1,0 +1,71 @@
+@startuml
+title Plataforma Alumni UNEATLANTICO - Diagrama de Contexto (Administrador)
+left to right direction
+skinparam linetype polyline
+
+state SESION_CERRADA
+state SISTEMA_DISPONIBLE
+
+state PERFIL_ABIERTO
+state PUBLICACIONES_ABIERTO
+state PUBLICACION_ABIERTO
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO
+state EMPRESAS_ABIERTO
+state EMPRESA_ABIERTO
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTO
+
+[*] --> SESION_CERRADA
+
+SESION_CERRADA --> SISTEMA_DISPONIBLE : iniciarSesion()
+' credenciales inválidas: permanece sin sesión
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+SISTEMA_DISPONIBLE --> SESION_CERRADA : cerrarSesion()
+
+' Acceso a áreas desde el panel de administración
+SISTEMA_DISPONIBLE --> PERFIL_ABIERTO : abrirPerfil()
+SISTEMA_DISPONIBLE --> PUBLICACIONES_ABIERTO : abrirPublicaciones()
+SISTEMA_DISPONIBLE --> EVENTOS_ABIERTO : abrirEventos()
+SISTEMA_DISPONIBLE --> EMPRESAS_ABIERTO : abrirEmpresas()
+SISTEMA_DISPONIBLE --> OFERTAS_ABIERTO : abrirOfertas()
+
+' Verificación de Perfil Profesional
+PERFIL_ABIERTO --> PERFIL_ABIERTO : verificarPerfil()
+PERFIL_ABIERTO --> SISTEMA_DISPONIBLE : abrirPanelAdministracion()
+
+' Moderación de Publicaciones
+PUBLICACIONES_ABIERTO --> PUBLICACION_ABIERTO : abrirPublicacion()
+PUBLICACIONES_ABIERTO --> PUBLICACIONES_ABIERTO : eliminarPublicacion()
+PUBLICACIONES_ABIERTO --> SISTEMA_DISPONIBLE : abrirPanelAdministracion()
+PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : moderarPublicacion()
+PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : ocultarContenido()
+PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : restaurarPublicacion()
+PUBLICACION_ABIERTO --> PUBLICACIONES_ABIERTO : eliminarPublicacion()
+PUBLICACION_ABIERTO --> PUBLICACIONES_ABIERTO : abrirPublicaciones()
+
+' Revisión de Eventos
+EVENTOS_ABIERTO --> EVENTO_ABIERTO : abrirEvento()
+EVENTOS_ABIERTO --> SISTEMA_DISPONIBLE : abrirPanelAdministracion()
+EVENTO_ABIERTO --> EVENTOS_ABIERTO : aprobarYPublicarEvento()
+EVENTO_ABIERTO --> EVENTOS_ABIERTO : rechazarEvento()
+EVENTO_ABIERTO --> EVENTOS_ABIERTO : cancelarEvento()
+EVENTO_ABIERTO --> EVENTOS_ABIERTO : abrirEventos()
+
+' Validación y control de Empresas
+EMPRESAS_ABIERTO --> EMPRESA_ABIERTO : abrirEmpresa()
+EMPRESAS_ABIERTO --> SISTEMA_DISPONIBLE : abrirPanelAdministracion()
+EMPRESA_ABIERTO --> EMPRESAS_ABIERTO : validarEmpresa()
+EMPRESA_ABIERTO --> EMPRESAS_ABIERTO : rechazarEmpresa()
+EMPRESA_ABIERTO --> EMPRESA_ABIERTO : suspenderEmpresa()
+EMPRESA_ABIERTO --> EMPRESA_ABIERTO : reactivarEmpresa()
+EMPRESA_ABIERTO --> EMPRESAS_ABIERTO : darDeBajaEmpresa()
+EMPRESA_ABIERTO --> EMPRESAS_ABIERTO : abrirEmpresas()
+
+' Revisión de Ofertas de Empleo
+OFERTAS_ABIERTO --> OFERTA_ABIERTO : abrirOferta()
+OFERTAS_ABIERTO --> SISTEMA_DISPONIBLE : abrirPanelAdministracion()
+OFERTA_ABIERTO --> OFERTAS_ABIERTO : aprobarYPublicarOferta()
+OFERTA_ABIERTO --> OFERTAS_ABIERTO : rechazarOferta()
+OFERTA_ABIERTO --> OFERTAS_ABIERTO : abrirOfertas()
+@enduml

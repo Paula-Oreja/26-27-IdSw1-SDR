@@ -1,0 +1,19 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: ComunidadAlumni
+left to right direction
+skinparam shadowing false
+
+actor Alumni
+
+package ComunidadAlumni {
+    usecase abrirComunidades as "abrirComunidades()"
+    usecase abrirComunidad as "abrirComunidad()"
+    usecase unirseAComunidad as "unirseAComunidad()"
+    usecase abandonarComunidad as "abandonarComunidad()"
+}
+
+Alumni -- abrirComunidades
+Alumni -- abrirComunidad
+Alumni -- unirseAComunidad
+Alumni -- abandonarComunidad
+@enduml

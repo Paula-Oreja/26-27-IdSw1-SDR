@@ -17,23 +17,27 @@
 
 # Diagramas de Estado de Entidades
 
-Ciclo de vida de las entidades principales del Modelo del Dominio.
+Ciclo de vida de las 8 entidades con estado del Modelo del Dominio, siguiendo el formato CRUD (`[Crear]`, `[Leer]`, `[Actualizar]`, `[Eliminar]`).
 
-## Aplicar Candidatura (Candidatura)
-![Diagrama de Estados - Candidatura](./aplicarCandidatura/diagramaEstados.svg)
-- [Código PlantUML](./aplicarCandidatura/diagramaEstados.puml)
+## Candidatura
+![Diagrama de Estados - Candidatura](./candidatura/diagramaEstados.svg)
+- [Código PlantUML](./candidatura/diagramaEstados.puml)
 
 ## Oferta de Empleo
 ![Diagrama de Estados - Oferta de Empleo](./ofertaEmpleo/diagramaEstados.svg)
 - [Código PlantUML](./ofertaEmpleo/diagramaEstados.puml)
 
-## Verificación de Perfil (PerfilProfesional / Alumni)
-![Diagrama de Estados - Verificación de Perfil](./verificacionPerfil/diagramaEstados.svg)
-- [Código PlantUML](./verificacionPerfil/diagramaEstados.puml)
+## Perfil Profesional
+![Diagrama de Estados - Perfil Profesional](./perfilProfesional/diagramaEstados.svg)
+- [Código PlantUML](./perfilProfesional/diagramaEstados.puml)
 
 ## Empresa
 ![Diagrama de Estados - Empresa](./empresa/diagramaEstados.svg)
 - [Código PlantUML](./empresa/diagramaEstados.puml)
+
+## Autorización de Datos
+![Diagrama de Estados - Autorización de Datos](./autorizacionDatos/diagramaEstados.svg)
+- [Código PlantUML](./autorizacionDatos/diagramaEstados.puml)
 
 ## Evento
 ![Diagrama de Estados - Evento](./evento/diagramaEstados.svg)
@@ -46,7 +50,3 @@ Ciclo de vida de las entidades principales del Modelo del Dominio.
 ## Currículum
 ![Diagrama de Estados - Currículum](./curriculum/diagramaEstados.svg)
 - [Código PlantUML](./curriculum/diagramaEstados.puml)
-
-## Autorización de Datos
-![Diagrama de Estados - Autorización de Datos](./autorizacionDatos/diagramaEstados.svg)
-- [Código PlantUML](./autorizacionDatos/diagramaEstados.puml)

@@ -1,0 +1,35 @@
+@startuml
+title Detallado de Casos de Uso - Presentación y Evaluación de Candidatura
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Borrador : [Crear] Alumni\ninicia postulación
+
+Borrador --> Enviada : [Crear / Actualizar]\nAlumni adjunta CV, acepta consentimiento\ny confirma postulación
+
+' --- ELIMINAR (Baja) ---
+Borrador --> [*] : [Eliminar] Alumni\ncancela el borrador
+
+' --- ACTUALIZAR (Evaluación y seguimiento) ---
+Enviada --> EnRevision : [Leer / Actualizar]\nEmpresa revisa la candidatura
+Enviada --> Retirada : [Eliminar] Alumni\nretira la candidatura
+
+EnRevision --> EnEntrevista : [Actualizar] Empresa\npreselecciona al candidato
+EnRevision --> Rechazada : [Actualizar] Empresa\ndescarta al candidato
+EnRevision --> Retirada : [Eliminar] Alumni\nretira el consentimiento
+
+EnEntrevista --> Seleccionada : [Actualizar] Empresa\nacepta candidatura
+EnEntrevista --> Rechazada : [Actualizar] Empresa\ndescarta tras entrevista
+EnEntrevista --> Retirada : [Eliminar] Alumni\nabandona el proceso
+
+Seleccionada --> [*]
+Rechazada --> [*]
+Retirada --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni o Empresa consultan el estado o perfil.
+- Una sola candidatura activa por Alumni y oferta.
+- En Retirada: se revoca el acceso de la Empresa a los datos.
+endlegend
+@enduml

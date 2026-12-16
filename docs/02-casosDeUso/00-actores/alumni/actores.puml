@@ -1,0 +1,140 @@
+@startuml
+title Plataforma Alumni UNEATLANTICO - Actores y Casos de Uso (Alumni)
+left to right direction
+
+actor Alumni
+actor UsuarioNoLogueado
+
+package Acceso {
+    usecase iniciarSesion as "iniciarSesion()"
+    usecase cerrarSesion as "cerrarSesion()"
+    usecase abrirInicio as "abrirInicio()"
+}
+
+UsuarioNoLogueado -- iniciarSesion
+Alumni -- cerrarSesion
+Alumni -- abrirInicio
+abrirInicio ..> iniciarSesion : <<extend>>\n(condición: rol == Alumni)\n(punto: tras validación exitosa)
+
+package PerfilProfesional {
+    usecase abrirPerfil as "abrirPerfil()"
+    usecase editarPerfilPropio as "editarPerfilPropio()"
+    usecase anadirExperiencia as "anadirExperiencia()"
+    usecase eliminarExperiencia as "eliminarExperiencia()"
+    usecase desactivarPerfil as "desactivarPerfil()"
+    usecase reactivarPerfil as "reactivarPerfil()"
+}
+
+package Curriculum {
+    usecase incorporarCurriculum as "incorporarCurriculum()"
+    usecase actualizarCurriculum as "actualizarCurriculum()"
+    usecase eliminarCurriculum as "eliminarCurriculum()"
+}
+
+package Privacidad {
+    usecase abrirPrivacidad as "abrirPrivacidad()"
+    usecase configurarPrivacidad as "configurarPrivacidad()"
+}
+
+package AutorizacionDatos {
+    usecase abrirAutorizaciones as "abrirAutorizaciones()"
+    usecase otorgarAutorizacion as "otorgarAutorizacion()"
+    usecase denegarAutorizacion as "denegarAutorizacion()"
+    usecase revocarAutorizacion as "revocarAutorizacion()"
+    usecase renovarAutorizacion as "renovarAutorizacion()"
+}
+
+package ComunidadAlumni {
+    usecase abrirComunidades as "abrirComunidades()"
+    usecase abrirComunidad as "abrirComunidad()"
+    usecase unirseAComunidad as "unirseAComunidad()"
+    usecase abandonarComunidad as "abandonarComunidad()"
+}
+
+package Publicacion {
+    usecase abrirPublicaciones as "abrirPublicaciones()"
+    usecase crearPublicacion as "crearPublicacion()"
+    usecase abrirPublicacion as "abrirPublicacion()"
+    usecase editarPublicacion as "editarPublicacion()"
+    usecase publicar as "publicar()"
+    usecase eliminarPublicacion as "eliminarPublicacion()"
+    usecase reportarContenido as "reportarContenido()"
+}
+
+package Evento {
+    usecase abrirEventos as "abrirEventos()"
+    usecase abrirEvento as "abrirEvento()"
+    usecase proponerEvento as "proponerEvento()"
+    usecase editarPropuestaEvento as "editarPropuestaEvento()"
+    usecase inscribirseEnEvento as "inscribirseEnEvento()"
+    usecase cancelarInscripcion as "cancelarInscripcion()"
+}
+
+package OfertaEmpleo {
+    usecase abrirOfertas as "abrirOfertas()"
+    usecase abrirOferta as "abrirOferta()"
+}
+
+package Candidatura {
+    usecase abrirCandidaturas as "abrirCandidaturas()"
+    usecase abrirCandidatura as "abrirCandidatura()"
+    usecase presentarCandidatura as "presentarCandidatura()"
+    usecase cancelarBorradorCandidatura as "cancelarBorradorCandidatura()"
+    usecase retirarCandidatura as "retirarCandidatura()"
+}
+
+' Lado izquierdo del actor (Perfil, CV, Privacidad, Autorizaciones)
+abrirPerfil -- Alumni
+editarPerfilPropio -- Alumni
+anadirExperiencia -- Alumni
+eliminarExperiencia -- Alumni
+desactivarPerfil -- Alumni
+reactivarPerfil -- Alumni
+
+incorporarCurriculum -- Alumni
+actualizarCurriculum -- Alumni
+eliminarCurriculum -- Alumni
+
+abrirPrivacidad -- Alumni
+configurarPrivacidad -- Alumni
+
+abrirAutorizaciones -- Alumni
+otorgarAutorizacion -- Alumni
+denegarAutorizacion -- Alumni
+revocarAutorizacion -- Alumni
+renovarAutorizacion -- Alumni
+
+' Lado derecho del actor (Comunidad, Publicaciones, Eventos, Empleo)
+Alumni -- abrirComunidades
+Alumni -- abrirComunidad
+Alumni -- unirseAComunidad
+Alumni -- abandonarComunidad
+
+Alumni -- abrirPublicaciones
+Alumni -- crearPublicacion
+Alumni -- abrirPublicacion
+Alumni -- editarPublicacion
+Alumni -- publicar
+Alumni -- eliminarPublicacion
+Alumni -- reportarContenido
+
+Alumni -- abrirEventos
+Alumni -- abrirEvento
+Alumni -- proponerEvento
+Alumni -- editarPropuestaEvento
+Alumni -- inscribirseEnEvento
+Alumni -- cancelarInscripcion
+
+Alumni -- abrirOfertas
+Alumni -- abrirOferta
+
+Alumni -- abrirCandidaturas
+Alumni -- abrirCandidatura
+Alumni -- presentarCandidatura
+Alumni -- cancelarBorradorCandidatura
+Alumni -- retirarCandidatura
+
+' Relaciones cruzadas entre packages
+presentarCandidatura ..> otorgarAutorizacion : <<include>>
+inscribirseEnEvento ..> otorgarAutorizacion : <<include>>
+@enduml

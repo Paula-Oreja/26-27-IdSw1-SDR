@@ -1,0 +1,28 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: PerfilProfesional
+left to right direction
+skinparam shadowing false
+
+actor Alumni
+actor Administrador
+
+package PerfilProfesional {
+    usecase abrirPerfil as "abrirPerfil()"
+    usecase editarPerfilPropio as "editarPerfilPropio()"
+    usecase anadirExperiencia as "anadirExperiencia()"
+    usecase eliminarExperiencia as "eliminarExperiencia()"
+    usecase desactivarPerfil as "desactivarPerfil()"
+    usecase reactivarPerfil as "reactivarPerfil()"
+    usecase verificarPerfil as "verificarPerfil()"
+}
+
+Alumni -- abrirPerfil
+Alumni -- editarPerfilPropio
+Alumni -- anadirExperiencia
+Alumni -- eliminarExperiencia
+Alumni -- desactivarPerfil
+Alumni -- reactivarPerfil
+
+abrirPerfil -- Administrador
+verificarPerfil -- Administrador
+@enduml

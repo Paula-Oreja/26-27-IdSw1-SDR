@@ -1,0 +1,21 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: AutorizacionDatos
+left to right direction
+skinparam shadowing false
+
+actor Alumni
+
+package AutorizacionDatos {
+    usecase abrirAutorizaciones as "abrirAutorizaciones()"
+    usecase otorgarAutorizacion as "otorgarAutorizacion()"
+    usecase denegarAutorizacion as "denegarAutorizacion()"
+    usecase revocarAutorizacion as "revocarAutorizacion()"
+    usecase renovarAutorizacion as "renovarAutorizacion()"
+}
+
+Alumni -- abrirAutorizaciones
+Alumni -- otorgarAutorizacion
+Alumni -- denegarAutorizacion
+Alumni -- revocarAutorizacion
+Alumni -- renovarAutorizacion
+@enduml

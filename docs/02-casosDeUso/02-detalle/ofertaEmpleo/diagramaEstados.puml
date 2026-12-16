@@ -1,0 +1,30 @@
+@startuml
+title Detallado de Casos de Uso - Gestión y Revisión de OfertaEmpleo
+
+left to right direction
+
+' --- CREAR (Alta) ---
+[*] --> Propuesta : [Crear] Empresa\npropone nueva oferta
+
+' --- ACTUALIZAR (Edición y revisión) ---
+Propuesta --> PendienteRevision : [Actualizar] Empresa\nenvía a revisión
+
+PendienteRevision --> Publicada : [Leer / Actualizar] Administrador\naprueba y publica
+PendienteRevision --> Rechazada : [Leer / Actualizar] Administrador\nrechaza con motivo
+
+Rechazada --> Propuesta : [Actualizar] Empresa\ncorrige la oferta
+
+' --- ELIMINAR / CERRAR ---
+Rechazada --> [*] : [Eliminar] Empresa\ndescarta la propuesta
+
+Publicada --> Cerrada : [Eliminar / Actualizar] Empresa\ncierra la oferta
+Publicada --> Cerrada : [Actualizar] Sistema\nvence el plazo
+
+Cerrada --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Empresa, Administrador o Alumni consultan la oferta.
+- Solo las ofertas en estado Publicada admiten candidaturas.
+- En PendienteRevision y Cerrada: sin edición de la Empresa.
+endlegend
+@enduml

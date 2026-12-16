@@ -15,34 +15,37 @@
 ---
 <!-- NAV:END -->
 
-# Diagramas de Contexto
+# Diagramas de Contexto de los Actores
 
+Diagramas de estados de navegación y contexto operativo para cada actor del sistema, alineados 1 a 1 con su catálogo de casos de uso.
 
-## Contexto General
+## Contexto — Alumni
 <div align="center">
 
-![Diagrama de Contexto General](./contextoGeneral.svg)
+![Diagrama de Contexto - Alumni](./alumni.svg)
 
 </div>
 
-- [Código PlantUML](./contextoGeneral.puml)
+- [Código PlantUML — Alumni](./alumni.puml)
 
 ---
 
-## Contexto por Módulo
+## Contexto — Empresa
+<div align="center">
 
-### Administración
-![Contexto Administración](./administracion.svg)
-- [PlantUML](./administracion.puml)
+![Diagrama de Contexto - Empresa](./empresa.svg)
 
-### Laboral
-![Contexto Laboral](./laboral.svg)
-- [PlantUML](./laboral.puml)
+</div>
 
-### Privacidad y Perfil
-![Contexto Privacidad](./privacidad.svg)
-- [PlantUML](./privacidad.puml)
+- [Código PlantUML — Empresa](./empresa.puml)
 
-### Social
-![Contexto Social](./social.svg)
-- [PlantUML](./social.puml)
+---
+
+## Contexto — Administrador
+<div align="center">
+
+![Diagrama de Contexto - Administrador](./administrador.svg)
+
+</div>
+
+- [Código PlantUML — Administrador](./administrador.puml)

@@ -15,46 +15,37 @@
 ---
 <!-- NAV:END -->
 
-# Actores y Casos de Uso por Módulo
+# Actores y Casos de Uso
 
-## Administración
-### Vista general
-![Actores Administración](./administracion/actores.svg)
-- [PlantUML](./administracion/actores.puml)
+Diagramas de casos de uso organizados por actor principal (`Alumni`, `Empresa` y `Administrador`) junto al actor `UsuarioNoLogueado`.
 
-### Vista con métodos
-![Actores Administración Métodos](./administracion/actoresMetodos.svg)
-- [PlantUML](./administracion/actoresMetodos.puml)
+## Actor: Alumni
+<div align="center">
 
----
+![Actores y Casos de Uso - Alumni](./alumni/actores.svg)
 
-## Laboral
-### Vista general
-![Actores Laboral](./laboral/actores.svg)
-- [PlantUML](./laboral/actores.puml)
+</div>
 
-### Vista con métodos
-![Actores Laboral Métodos](./laboral/actoresMetodos.svg)
-- [PlantUML](./laboral/actoresMetodos.puml)
+- [Código PlantUML — Alumni](./alumni/actores.puml)
 
 ---
 
-## Privacidad y Perfil
-### Vista general
-![Actores Privacidad](./privacidad/actores.svg)
-- [PlantUML](./privacidad/actores.puml)
+## Actor: Empresa
+<div align="center">
 
-### Vista con métodos
-![Actores Privacidad Métodos](./privacidad/actoresMetodos.svg)
-- [PlantUML](./privacidad/actoresMetodos.puml)
+![Actores y Casos de Uso - Empresa](./empresa/actores.svg)
+
+</div>
+
+- [Código PlantUML — Empresa](./empresa/actores.puml)
 
 ---
 
-## Social
-### Vista general
-![Actores Social](./social/actores.svg)
-- [PlantUML](./social/actores.puml)
+## Actor: Administrador
+<div align="center">
 
-### Vista con métodos
-![Actores Social Métodos](./social/actoresMetodos.svg)
-- [PlantUML](./social/actoresMetodos.puml)
+![Actores y Casos de Uso - Administrador](./administrador/actores.svg)
+
+</div>
+
+- [Código PlantUML — Administrador](./administrador/actores.puml)

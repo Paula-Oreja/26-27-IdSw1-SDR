@@ -21,6 +21,7 @@ function Get-FriendlyName {
         "00-actores" { return "Actores" }
         "01-diagramasContexto" { return "Diagramas de Contexto" }
         "02-detalle" { return "Detalle" }
+        "03-diagramasSecuencia" { return "Diagramas de Secuencia" }
         "99-recursos" { return "Recursos" }
         default { return $Segment }
     }
@@ -75,6 +76,9 @@ function Build-FooterNav {
     param([string]$FilePath)
     $parentDir = Split-Path $FilePath -Parent
     $grandParent = Split-Path $parentDir -Parent
+    if ($grandParent.Length -le $rootPath.Length) {
+        return ""
+    }
     $grandParentRel = $grandParent.Substring($rootPath.Length + 1).Replace('\', '/')
 
     # Solo agregar Anterior / Siguiente en sesiones y detalle de casos de uso

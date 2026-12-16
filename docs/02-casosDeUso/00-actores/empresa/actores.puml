@@ -1,0 +1,62 @@
+@startuml
+title Plataforma Alumni UNEATLANTICO - Actores y Casos de Uso (Empresa)
+left to right direction
+
+actor Empresa
+actor UsuarioNoLogueado
+
+package Acceso {
+    usecase iniciarSesion as "iniciarSesion()"
+    usecase cerrarSesion as "cerrarSesion()"
+    usecase abrirInicio as "abrirInicio()"
+    usecase solicitarAltaEmpresa as "solicitarAltaEmpresa()"
+}
+
+UsuarioNoLogueado -- iniciarSesion
+UsuarioNoLogueado -- solicitarAltaEmpresa
+Empresa -- cerrarSesion
+Empresa -- abrirInicio
+abrirInicio ..> iniciarSesion : <<extend>>\n(condición: rol == Empresa)\n(punto: tras validación exitosa)
+
+package "Empresa" as pkgEmpresa {
+    usecase abrirEmpresa as "abrirEmpresa()"
+    usecase editarEmpresa as "editarEmpresa()"
+    usecase darDeBajaEmpresa as "darDeBajaEmpresa()"
+}
+
+package OfertaEmpleo {
+    usecase abrirOfertas as "abrirOfertas()"
+    usecase proponerOferta as "proponerOferta()"
+    usecase abrirOferta as "abrirOferta()"
+    usecase editarOferta as "editarOferta()"
+    usecase cerrarOferta as "cerrarOferta()"
+}
+
+package Candidatura {
+    usecase abrirCandidaturas as "abrirCandidaturas()"
+    usecase abrirCandidatura as "abrirCandidatura()"
+    usecase revisarCandidatura as "revisarCandidatura()"
+    usecase preseleccionarCandidato as "preseleccionarCandidato()"
+    usecase aceptarCandidatura as "aceptarCandidatura()"
+    usecase descartarCandidatura as "descartarCandidatura()"
+}
+
+' Lado izquierdo del actor
+abrirEmpresa -- Empresa
+editarEmpresa -- Empresa
+darDeBajaEmpresa -- Empresa
+
+' Lado derecho del actor
+Empresa -- abrirOfertas
+Empresa -- proponerOferta
+Empresa -- abrirOferta
+Empresa -- editarOferta
+Empresa -- cerrarOferta
+
+Empresa -- abrirCandidaturas
+Empresa -- abrirCandidatura
+Empresa -- revisarCandidatura
+Empresa -- preseleccionarCandidato
+Empresa -- aceptarCandidatura
+Empresa -- descartarCandidatura
+@enduml

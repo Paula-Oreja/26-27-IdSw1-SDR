@@ -1,18 +1,26 @@
-@startuml
-title Diagrama de Estados - Entidad: Curriculum
+@startuml curriculum
+title Detallado de Casos de Uso - Ciclo de Vida de Curriculum
 
-skinparam shadowing false
-skinparam state {
-    BackgroundColor #FAFAFA
-    BorderColor #555555
-}
+left to right direction
 
-[*] --> Vacio : crearPerfil()
-Vacio --> Cargado : incorporarCurriculum()
-Cargado --> Actualizado : actualizarCurriculum()
-Actualizado --> Actualizado : actualizarCurriculum()
-Cargado --> Eliminado : eliminarCurriculum()
-Actualizado --> Eliminado : eliminarCurriculum()
-Eliminado --> Cargado : incorporarCurriculum()
-Eliminado --> [*]
+' --- CREAR (Alta) ---
+[*] --> Vacio : [Crear] Sistema\nal iniciar perfil profesional
+
+Vacio --> Cargado : [Crear / Actualizar] Alumni\nincorpora archivo de currículum
+
+' --- ACTUALIZAR (Modificación de versión) ---
+Cargado --> Actualizado : [Actualizar] Alumni\nsustituye por nueva versión
+Actualizado --> Actualizado : [Actualizar] Alumni\nsube nueva versión
+
+' --- ELIMINAR (Baja) ---
+Cargado --> Eliminado : [Eliminar] Alumni\nelimina el archivo
+Actualizado --> Eliminado : [Eliminar] Alumni\nelimina el archivo
+
+' --- RECARGAR (Alta tras baja) ---
+Eliminado --> Cargado : [Crear / Actualizar] Alumni\nincorpora nuevo currículum
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni, Empresa o Administrador visualizan o descargan el CV.
+- Debe estar Cargado o Actualizado para adjuntarse en una candidatura.
+endlegend
 @enduml

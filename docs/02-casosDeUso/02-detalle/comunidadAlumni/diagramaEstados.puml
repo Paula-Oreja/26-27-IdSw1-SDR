@@ -1,0 +1,30 @@
+@startuml
+title Detallado de Casos de Uso - Membresía en ComunidadAlumni
+
+left to right direction
+
+' --- LEER (Exploración) ---
+[*] --> ComunidadConsultada : [Leer] Alumni\nexplora y abre una comunidad
+
+' --- CREAR (Adhesión) ---
+ComunidadConsultada --> MiembroActivo : [Crear] Alumni\nse une a la comunidad
+
+' --- ACTUALIZAR / LEER (Participación) ---
+MiembroActivo --> MiembroActivo : [Leer] Alumni\naccede a publicaciones y eventos\nde la comunidad
+
+' --- ELIMINAR (Baja de membresía) ---
+MiembroActivo --> BajaComunidad : [Eliminar] Alumni\nabandona la comunidad
+
+' --- REINGRESO ---
+BajaComunidad --> MiembroActivo : [Crear] Alumni\nvuelve a unirse a la comunidad
+
+' --- FIN DE FLUJO ---
+ComunidadConsultada --> [*]
+MiembroActivo --> [*]
+BajaComunidad --> [*]
+
+legend bottom
+- [Leer] ocurre al listar comunidades, consultar detalles o navegar hacia sus publicaciones y eventos.
+- Un Alumni puede pertenecer simultáneamente a varias comunidades.
+endlegend
+@enduml

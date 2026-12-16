@@ -1,19 +1,29 @@
-@startuml
-title Diagrama de Estados - Entidad: AutorizacionDatos
+@startuml autorizacionDatos
+title Detallado de Casos de Uso - Ciclo de Vida de AutorizacionDatos
 
-skinparam shadowing false
-skinparam state {
-    BackgroundColor #FAFAFA
-    BorderColor #555555
-}
+left to right direction
 
-[*] --> Pendiente : solicitarConsentimiento()
-Pendiente --> Otorgada : concederAutorizacion()
-Pendiente --> Rechazada : denegarAutorizacion()
-Otorgada --> Revocada : revocarAutorizacion()
-Otorgada --> Expirada : vencerVigencia()
-Revocada --> Otorgada : concederAutorizacion()
-Expirada --> Otorgada : renovarAutorizacion()
+' --- CREAR (Alta) ---
+[*] --> Pendiente : [Crear] Sistema\nsolicita consentimiento\npara candidatura o evento
+
+' --- ACTUALIZAR (Modificación de estado y vigencia) ---
+Pendiente --> Otorgada : [Leer / Actualizar] Alumni\nconcede autorización
+Pendiente --> Rechazada : [Leer / Actualizar] Alumni\ndeniega autorización
+
+Otorgada --> Expirada : [Actualizar] Sistema\nvence la vigencia
+
+Revocada --> Otorgada : [Actualizar] Alumni\nvuelve a conceder autorización
+Expirada --> Otorgada : [Actualizar] Alumni\nrenueva autorización
+
+' --- ELIMINAR / REVOCAR (Baja) ---
+Otorgada --> Revocada : [Eliminar] Alumni\nrevoca autorización
+
 Rechazada --> [*]
 Revocada --> [*]
+Expirada --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni, Sistema o Administrador consultan el estado del consentimiento.
+- Cada autorización es independiente según su finalidad (envío de CV en candidatura o asistencia a evento).
+endlegend
 @enduml

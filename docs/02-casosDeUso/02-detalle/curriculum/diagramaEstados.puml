@@ -1,0 +1,35 @@
+@startuml
+title Detallado de Casos de Uso - Carga y Gestión de Curriculum
+
+left to right direction
+
+' --- CREAR (Acceso inicial) ---
+[*] --> SinCV : [Crear / Leer] Alumni\naccede a la sección de currículum
+
+' --- CREAR / ACTUALIZAR (Selección, validación y privacidad) ---
+SinCV --> SeleccionandoArchivo : [Crear] Alumni\nsolicita incorporar CV
+
+SeleccionandoArchivo --> SeleccionandoArchivo : [Actualizar] Sistema\narchivo inválido (formato o tamaño)
+SeleccionandoArchivo --> ConfigurandoPrivacidad : [Crear / Actualizar] Alumni sube archivo\ny Sistema valida (PDF/DOCX)
+
+ConfigurandoPrivacidad --> CVCargado : [Crear / Actualizar] Alumni define privacidad\ny Sistema guarda el CV en el perfil
+
+' --- ACTUALIZAR (Reemplazo de versión) ---
+CVCargado --> SeleccionandoArchivo : [Actualizar] Alumni\nsolicita actualizar CV
+
+' --- ELIMINAR (Baja y revocación de acceso) ---
+CVCargado --> CVEliminado : [Eliminar] Alumni elimina su CV\ny Sistema revoca acceso a empresas
+
+' --- RECARGAR TRAS ELIMINACIÓN ---
+CVEliminado --> SeleccionandoArchivo : [Crear] Alumni\nsolicita cargar nuevo CV
+
+' --- FIN DE FLUJO ---
+CVCargado --> [*]
+CVEliminado --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni, Empresa (si tiene permiso) o Administrador consultan el CV.
+- Formatos permitidos: PDF o DOCX dentro del tamaño máximo establecido.
+- Debe estar Cargado o Actualizado para adjuntarse en una candidatura.
+endlegend
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: OfertaEmpleo
+left to right direction
+skinparam shadowing false
+
+actor Alumni
+actor Empresa
+actor Administrador
+
+package OfertaEmpleo {
+    usecase abrirOfertas as "abrirOfertas()"
+    usecase abrirOferta as "abrirOferta()"
+    usecase proponerOferta as "proponerOferta()"
+    usecase editarOferta as "editarOferta()"
+    usecase cerrarOferta as "cerrarOferta()"
+    usecase aprobarYPublicarOferta as "aprobarYPublicarOferta()"
+    usecase rechazarOferta as "rechazarOferta()"
+}
+
+Alumni -- abrirOfertas
+Alumni -- abrirOferta
+
+Empresa -- abrirOfertas
+Empresa -- abrirOferta
+Empresa -- proponerOferta
+Empresa -- editarOferta
+Empresa -- cerrarOferta
+
+abrirOfertas -- Administrador
+abrirOferta -- Administrador
+aprobarYPublicarOferta -- Administrador
+rechazarOferta -- Administrador
+@enduml

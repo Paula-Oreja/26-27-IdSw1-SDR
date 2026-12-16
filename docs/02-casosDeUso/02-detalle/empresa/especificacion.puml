@@ -1,0 +1,31 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: Empresa
+left to right direction
+skinparam shadowing false
+
+actor Empresa
+actor Administrador
+
+package "Empresa" as pkgEmpresa {
+    usecase abrirEmpresas as "abrirEmpresas()"
+    usecase abrirEmpresa as "abrirEmpresa()"
+    usecase editarEmpresa as "editarEmpresa()"
+    usecase validarEmpresa as "validarEmpresa()"
+    usecase rechazarEmpresa as "rechazarEmpresa()"
+    usecase suspenderEmpresa as "suspenderEmpresa()"
+    usecase reactivarEmpresa as "reactivarEmpresa()"
+    usecase darDeBajaEmpresa as "darDeBajaEmpresa()"
+}
+
+Empresa -- abrirEmpresa
+Empresa -- editarEmpresa
+Empresa -- darDeBajaEmpresa
+
+abrirEmpresas -- Administrador
+abrirEmpresa -- Administrador
+validarEmpresa -- Administrador
+rechazarEmpresa -- Administrador
+suspenderEmpresa -- Administrador
+reactivarEmpresa -- Administrador
+darDeBajaEmpresa -- Administrador
+@enduml

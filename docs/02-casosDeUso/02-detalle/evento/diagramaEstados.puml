@@ -1,0 +1,30 @@
+@startuml
+title Detallado de Casos de Uso - Inscripción a Evento (inscribirseEnEvento)
+
+left to right direction
+
+' --- CREAR / LEER (Consulta inicial del evento) ---
+[*] --> EventoDisponible : [Crear / Leer] Sistema\npublica evento disponible
+
+EventoDisponible --> EventoConsultado : [Leer] Alumni\nconsulta detalle del evento
+
+' --- CREAR (Solicitud y validación de aforo) ---
+EventoConsultado --> InscripcionSolicitada : [Crear] Alumni\nacepta autorización de datos\ny solicita inscripción
+
+InscripcionSolicitada --> InscripcionConfirmada : [Crear / Actualizar] Sistema\nverifica plaza disponible y registra alta
+InscripcionSolicitada --> SinPlazasDisponibles : [Leer / Actualizar] Sistema\ninforma aforo completo
+
+' --- ELIMINAR / CANCELAR (Baja de inscripción) ---
+InscripcionConfirmada --> InscripcionCancelada : [Eliminar] Alumni\ncancela su inscripción
+
+' --- FIN DE FLUJO ---
+InscripcionConfirmada --> [*]
+SinPlazasDisponibles --> [*]
+InscripcionCancelada --> [*]
+
+legend bottom
+- [Leer] ocurre al consultar el detalle del evento y al verificar el estado de la inscripción.
+- Requiere autorización de datos activa del Alumni para confirmar la plaza.
+- En InscripcionCancelada: se libera la plaza y se revoca el acceso de datos asociado al evento.
+endlegend
+@enduml

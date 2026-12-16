@@ -1,21 +1,33 @@
-@startuml
-title Diagrama de Estados - Entidad: Evento
+@startuml evento
+title Detallado de Casos de Uso - Ciclo de Vida de Evento
 
-skinparam shadowing false
-skinparam state {
-    BackgroundColor #FAFAFA
-    BorderColor #555555
-}
+left to right direction
 
-[*] --> Propuesto : proponerEvento()
-Propuesto --> EnRevision : enviarARevision()
-EnRevision --> Publicado : aprobarYPublicar()
-EnRevision --> Rechazado : rechazarPropuesta()
-Rechazado --> Propuesto : modificarPropuesta()
-Publicado --> Cerrado : alcanzarAforoOCierre()
-Publicado --> Cancelado : cancelarEvento()
-Cerrado --> Finalizado : concluirEvento()
-Cerrado --> Cancelado : cancelarEvento()
+' --- CREAR (Alta) ---
+[*] --> Propuesto : [Crear] Alumni\npropone un evento
+
+' --- ACTUALIZAR (Modificación de estado y contenido) ---
+Propuesto --> EnRevision : [Actualizar] Alumni\nenvía a revisión
+
+EnRevision --> Publicado : [Leer / Actualizar] Administrador\naprueba y publica
+EnRevision --> Rechazado : [Leer / Actualizar] Administrador\nrechaza propuesta
+
+Rechazado --> Propuesto : [Actualizar] Alumni\nmodifica la propuesta
+
+Publicado --> Cerrado : [Actualizar] Sistema\nse completa el aforo\no cierra inscripción
+
+Cerrado --> Finalizado : [Actualizar] Sistema\nconcluye la fecha del evento
+
+' --- ELIMINAR / CANCELAR (Baja) ---
+Publicado --> Cancelado : [Eliminar] Administrador\ncancela el evento
+Cerrado --> Cancelado : [Eliminar] Administrador\ncancela el evento
+
 Finalizado --> [*]
 Cancelado --> [*]
+
+legend bottom
+- [Leer] ocurre de forma transversal cuando Alumni o Administrador consultan el evento en su ComunidadAlumni.
+- Solo en estado Publicado los Alumni pueden inscribirse.
+- Requiere autorización de datos al confirmar asistencia.
+endlegend
 @enduml

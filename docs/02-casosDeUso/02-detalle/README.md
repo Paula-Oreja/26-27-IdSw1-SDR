@@ -17,34 +17,18 @@
 
 # Detalle de Casos de Uso
 
-Índice de especificaciones y diagramas de estado individuales.
+Especificación detallada y diagramas de estado en formato CRUD organizados por los **11 paquetes funcionales** del catálogo de casos de uso (**69 casos de uso** en total).
 
-| Caso de Uso | Especificación | Diagrama de Estados |
-| :--- | :---: | :---: |
-| [actualizarCurriculum](./actualizarCurriculum/README.md) | Sí | Sí |
-| [administrarAutorizacionesDeDatos](./administrarAutorizacionesDeDatos/README.md) | Sí | Sí |
-| [administrarPerfilesAlumni](./administrarPerfilesAlumni/README.md) | Sí | Sí |
-| [asignarPermisosAAlumni](./asignarPermisosAAlumni/README.md) | Sí |Sí |
-| [busquedaFiltro](./busquedaFiltro/README.md) | Sí | Sí |
-| [configurarPrivacidad](./configurarPrivacidad/README.md) | Sí | Sí |
-| [consultarCandidaturasPropias](./consultarCandidaturasPropias/README.md) | Sí |Sí |
-| [consultarCandidaturasRecibidas](./consultarCandidaturasRecibidas/README.md) | Sí | Sí |
-| [consultarMetricas](./consultarMetricas/README.md) | Sí | Sí |
-| [consultarOfertasDeEmpleo](./consultarOfertasDeEmpleo/README.md) | Sí | Sí |
-| [consultarPerfilProfesional](./consultarPerfilProfesional/README.md) | Sí | Sí |
-| [contactarConCandidato](./contactarConCandidato/README.md) | Sí | Sí |
-| [crearPerfilProfesional](./crearPerfilProfesional/README.md) | Sí | Sí |
-| [editarOfertaDeEmpleo](./editarOfertaDeEmpleo/README.md) | Sí | Sí |
-| [editarPerfilProfesional](./editarPerfilProfesional/README.md) | Sí | Sí |
-| [evaluarCandidaturas](./evaluarCandidaturas/README.md) | Sí | Sí |
-| [incorporarCurriculum](./incorporarCurriculum/README.md) | Sí | Sí |
-| [inscribirseEvento](./inscribirseEvento/README.md) | Sí | Sí |
-| [mantenerPerfilesDeEmpresas](./mantenerPerfilesDeEmpresas/README.md) | Sí | Sí |
-| [moderarContenidos](./moderarContenidos/README.md) | Sí | Sí |
-| [presentarCandidatura](./presentarCandidatura/README.md) | Sí | Sí |
-| [publicarEvento](./publicarEvento/README.md) | Sí | Sí |
-| [publicarOfertaDeEmpleo](./publicarOfertaDeEmpleo/README.md) | Sí | Sí |
-| [retirarOfertaDeEmpleo](./retirarOfertaDeEmpleo/README.md) | Sí | Sí |
-| [revisarOfertaDeEmpleo](./revisarOfertaDeEmpleo/README.md) | Sí | Sí |
-| [revisarPropuestaDeEvento](./revisarPropuestaDeEvento/README.md) | Sí | Sí |
-| [validarEmpresa](./validarEmpresa/README.md) | Sí | Sí |
+| Paquete | Ámbito | Casos de Uso | Especificación | Diagrama de Estados |
+| :--- | :--- | :---: | :---: | :---: |
+| [Acceso](./acceso/README.md) | Transversal | 5 | Sí | Sí |
+| [Autorización de Datos](./autorizacionDatos/README.md) | Transversal (RGPD) | 5 | Sí | Sí |
+| [Candidatura](./candidatura/README.md) | Ámbito Empresarial | 9 | Sí | Sí |
+| [Comunidad Alumni](./comunidadAlumni/README.md) | Ámbito Social | 4 | Sí | Sí |
+| [Currículum](./curriculum/README.md) | Ámbito Social / Laboral | 3 | Sí | Sí |
+| [Empresa](./empresa/README.md) | Ámbito Empresarial | 8 | Sí | Sí |
+| [Evento](./evento/README.md) | Ámbito Social | 9 | Sí | Sí |
+| [Oferta de Empleo](./ofertaEmpleo/README.md) | Ámbito Empresarial | 7 | Sí | Sí |
+| [Perfil Profesional](./perfilProfesional/README.md) | Ámbito Social | 7 | Sí | Sí |
+| [Privacidad](./privacidad/README.md) | Ámbito Social | 2 | Sí | Sí |
+| [Publicación](./publicacion/README.md) | Ámbito Social | 10 | Sí | Sí |

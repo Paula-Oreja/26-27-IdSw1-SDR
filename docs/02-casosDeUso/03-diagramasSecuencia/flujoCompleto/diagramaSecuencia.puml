@@ -1,0 +1,68 @@
+@startuml
+title Plataforma Alumni UNEATLANTICO - Flujo Completo (Ámbito Social y Empresarial)
+
+autonumber
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor Alumni
+actor Empresa
+actor Administrador
+participant "Plataforma Alumni" as Sistema
+
+== 1. Ámbito Social: Perfil, Privacidad y Comunidad ==
+
+Alumni -> Sistema : Completar perfil profesional, experiencia y currículum
+Alumni -> Sistema : Establecer configuración de privacidad
+
+opt Participación en comunidad y eventos
+    Alumni -> Sistema : Unirse a comunidad y crear publicación
+    Administrador -> Sistema : Moderar publicación
+    Administrador -> Sistema : Revisar y publicar evento de comunidad
+    Alumni -> Sistema : Inscribirse en evento otorgando autorización de datos
+    Sistema --> Alumni : Confirmar inscripción al evento
+end
+
+== 2. Ámbito Empresarial: Empresa y Oferta de Empleo ==
+
+Empresa -> Sistema : Solicitar alta de empresa colaboradora
+Sistema -> Administrador : Notificar empresa pendiente de validación
+Administrador -> Sistema : Validar empresa
+Sistema --> Empresa : Confirmar empresa validada
+
+Empresa -> Sistema : Proponer nueva oferta de empleo
+Sistema -> Administrador : Enviar oferta a revisión
+
+alt Oferta aprobada
+    Administrador -> Sistema : Aprobar y publicar oferta de empleo
+    Sistema --> Empresa : Notificar oferta publicada
+    Sistema --> Alumni : Mostrar oferta disponible
+else Oferta rechazada
+    Administrador -> Sistema : Rechazar oferta indicando motivo
+    Sistema --> Empresa : Notificar rechazo para corrección
+end
+
+== 3. Ámbito Empresarial: Presentación y Resolución de Candidatura ==
+
+Alumni -> Sistema : Consultar ofertas publicadas
+Alumni -> Sistema : Presentar candidatura adjuntando CV y autorización de datos
+Sistema -> Empresa : Notificar nueva candidatura recibida
+
+Empresa -> Sistema : Revisar candidatura (EnRevision)
+
+alt Candidato preseleccionado
+    Empresa -> Sistema : Preseleccionar candidato (EnEntrevista)
+    Sistema --> Alumni : Notificar convocatoria a entrevista
+
+    alt Candidatura seleccionada
+        Empresa -> Sistema : Aceptar candidatura (Seleccionada)
+        Sistema --> Alumni : Notificar selección en el proceso
+    else Candidatura descartada tras entrevista
+        Empresa -> Sistema : Descartar candidatura (Rechazada)
+        Sistema --> Alumni : Notificar candidatura descartada
+    end
+else Candidatura descartada en revisión
+    Empresa -> Sistema : Descartar candidatura (Rechazada)
+    Sistema --> Alumni : Notificar candidatura descartada
+end
+@enduml

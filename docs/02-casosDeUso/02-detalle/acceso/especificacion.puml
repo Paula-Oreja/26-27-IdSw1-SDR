@@ -1,0 +1,33 @@
+@startuml
+title Detalle de Casos de Uso - Paquete: Acceso
+left to right direction
+skinparam shadowing false
+
+actor UsuarioNoLogueado
+actor Alumni
+actor Empresa
+actor Administrador
+
+package Acceso {
+    usecase iniciarSesion as "iniciarSesion()"
+    usecase cerrarSesion as "cerrarSesion()"
+    usecase abrirInicio as "abrirInicio()"
+    usecase abrirPanelAdministracion as "abrirPanelAdministracion()"
+    usecase solicitarAltaEmpresa as "solicitarAltaEmpresa()"
+}
+
+UsuarioNoLogueado -- iniciarSesion
+UsuarioNoLogueado -- solicitarAltaEmpresa
+
+Alumni -- cerrarSesion
+Alumni -- abrirInicio
+
+Empresa -- cerrarSesion
+Empresa -- abrirInicio
+
+Administrador -- cerrarSesion
+Administrador -- abrirPanelAdministracion
+
+abrirInicio ..> iniciarSesion : <<extend>>\n(condición: rol == Alumni || rol == Empresa)\n(punto: tras validación exitosa)
+abrirPanelAdministracion ..> iniciarSesion : <<extend>>\n(condición: rol == Administrador)\n(punto: tras validación exitosa)
+@enduml

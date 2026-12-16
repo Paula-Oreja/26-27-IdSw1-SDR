@@ -1,0 +1,88 @@
+@startuml
+title Plataforma Alumni UNEATLANTICO - Actores y Casos de Uso (Administrador)
+left to right direction
+
+actor Administrador
+actor UsuarioNoLogueado
+
+package Acceso {
+    usecase iniciarSesion as "iniciarSesion()"
+    usecase cerrarSesion as "cerrarSesion()"
+    usecase abrirPanelAdministracion as "abrirPanelAdministracion()"
+}
+
+UsuarioNoLogueado -- iniciarSesion
+Administrador -- cerrarSesion
+Administrador -- abrirPanelAdministracion
+abrirPanelAdministracion ..> iniciarSesion : <<extend>>\n(condición: rol == Administrador)\n(punto: tras validación exitosa)
+
+package PerfilProfesional {
+    usecase abrirPerfil as "abrirPerfil()"
+    usecase verificarPerfil as "verificarPerfil()"
+}
+
+package Publicacion {
+    usecase abrirPublicaciones as "abrirPublicaciones()"
+    usecase abrirPublicacion as "abrirPublicacion()"
+    usecase moderarPublicacion as "moderarPublicacion()"
+    usecase ocultarContenido as "ocultarContenido()"
+    usecase restaurarPublicacion as "restaurarPublicacion()"
+    usecase eliminarPublicacion as "eliminarPublicacion()"
+}
+
+package Evento {
+    usecase abrirEventos as "abrirEventos()"
+    usecase abrirEvento as "abrirEvento()"
+    usecase aprobarYPublicarEvento as "aprobarYPublicarEvento()"
+    usecase rechazarEvento as "rechazarEvento()"
+    usecase cancelarEvento as "cancelarEvento()"
+}
+
+package Empresa {
+    usecase abrirEmpresas as "abrirEmpresas()"
+    usecase abrirEmpresa as "abrirEmpresa()"
+    usecase validarEmpresa as "validarEmpresa()"
+    usecase rechazarEmpresa as "rechazarEmpresa()"
+    usecase suspenderEmpresa as "suspenderEmpresa()"
+    usecase reactivarEmpresa as "reactivarEmpresa()"
+    usecase darDeBajaEmpresa as "darDeBajaEmpresa()"
+}
+
+package OfertaEmpleo {
+    usecase abrirOfertas as "abrirOfertas()"
+    usecase abrirOferta as "abrirOferta()"
+    usecase aprobarYPublicarOferta as "aprobarYPublicarOferta()"
+    usecase rechazarOferta as "rechazarOferta()"
+}
+
+' Lado izquierdo del actor (Ámbito Social)
+abrirPerfil -- Administrador
+verificarPerfil -- Administrador
+
+abrirPublicaciones -- Administrador
+abrirPublicacion -- Administrador
+moderarPublicacion -- Administrador
+ocultarContenido -- Administrador
+restaurarPublicacion -- Administrador
+eliminarPublicacion -- Administrador
+
+abrirEventos -- Administrador
+abrirEvento -- Administrador
+aprobarYPublicarEvento -- Administrador
+rechazarEvento -- Administrador
+cancelarEvento -- Administrador
+
+' Lado derecho del actor (Ámbito Empresarial)
+Administrador -- abrirEmpresas
+Administrador -- abrirEmpresa
+Administrador -- validarEmpresa
+Administrador -- rechazarEmpresa
+Administrador -- suspenderEmpresa
+Administrador -- reactivarEmpresa
+Administrador -- darDeBajaEmpresa
+
+Administrador -- abrirOfertas
+Administrador -- abrirOferta
+Administrador -- aprobarYPublicarOferta
+Administrador -- rechazarOferta
+@enduml
