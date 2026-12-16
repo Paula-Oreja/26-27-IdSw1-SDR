@@ -1,0 +1,35 @@
+@startuml
+title Plataforma Alumni - Control y Moderación
+
+left to right direction
+
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor Administrador
+
+rectangle "Módulo de Control y Moderación" {
+
+    usecase "Validar empresa" as CU25
+    usecase "Aprobar oferta de empleo" as CU26
+    usecase "Actualizar perfil de Alumni" as CU27
+    usecase "Actualizar perfil de empresa" as CU28
+    usecase "Asignar permisos a Alumni" as CU29
+    usecase "Evaluar propuesta de evento" as CU30
+    usecase "Publicar evento" as CU31
+    usecase "Moderar contenidos" as CU32
+    usecase "Filtrar métricas" as CU33
+
+}
+
+Administrador -- CU25
+Administrador -- CU26
+Administrador -- CU27
+Administrador -- CU28
+Administrador -- CU29
+Administrador -- CU30
+Administrador -- CU31
+Administrador -- CU32
+Administrador -- CU33
+@enduml

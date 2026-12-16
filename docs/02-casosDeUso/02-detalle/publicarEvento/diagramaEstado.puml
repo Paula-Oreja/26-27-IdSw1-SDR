@@ -1,0 +1,30 @@
+@startuml
+title Diagrama de estados propuesto - publicarEvento()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Evento pendiente de publicación" as Pendiente
+state "En configuración" as Configuracion
+state "Inscripciones activadas" as Inscripciones
+state "Evento publicado" as Publicado
+state "Publicación cancelada" as Cancelada
+
+[*] --> Pendiente
+
+Pendiente --> Configuracion : Configurar visibilidad del evento
+
+Configuracion --> Configuracion : Definir aforo y plazos
+Configuracion --> Inscripciones : Activar inscripciones
+
+Inscripciones --> Publicado : Difundir evento en plataforma
+
+Pendiente --> Cancelada : Cancelar publicación
+Configuracion --> Cancelada : Cancelar publicación
+Inscripciones --> Cancelada : Cancelar publicación
+
+Publicado --> [*]
+Cancelada --> [*]
+
+@enduml

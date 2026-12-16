@@ -1,0 +1,45 @@
+@startuml
+
+title Plataforma Alumni - Diagrama de estados - administrarAutorizacionesDeDatos()
+
+top to bottom direction
+
+hide empty description
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam nodesep 25
+skinparam ranksep 40
+
+state "Autorizaciones disponibles" as Disponible
+state "Consentimientos consultados" as Consultados
+state "Cesión de datos autorizada" as Autorizada
+state "Autorización revocada" as Revocada
+state "Historial actualizado" as Historial
+state "Copia de datos descargada" as Descargada
+
+[*] -down-> Disponible
+
+Disponible -down-> Consultados : consultarConsentimientosActivos()
+
+Consultados -down-> Autorizada : autorizarCesionDeDatosAEmpresas()
+
+Consultados -down-> Revocada : revocarAutorizacionDeDatos()\n[autorización activa]
+
+Autorizada -down-> Historial : registrarHistorialDeConsentimientos()
+
+Revocada -down-> Historial : registrarHistorialDeConsentimientos()
+
+Consultados -down-> Descargada : descargarCopiaDeDatosPersonales()
+
+Historial --> Disponible
+
+Descargada --> Disponible
+
+Disponible --> [*] : finalizarGestion()
+
+@enduml

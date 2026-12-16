@@ -1,0 +1,55 @@
+@startuml
+
+title Plataforma Alumni - administrarPerfilesAlumni()
+
+top to bottom direction
+
+hide empty description
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+
+skinparam nodesep 120
+skinparam ranksep 100
+skinparam padding 15
+skinparam stateFontSize 15
+skinparam ArrowFontSize 13
+skinparam linetype polyline
+
+state "Esperando búsqueda" as Busqueda
+state "Perfil encontrado" as Encontrado
+state "Perfil consultado" as Consultado
+state "Datos modificados" as Modificado
+state "Cuenta activa" as Activa
+state "Cuenta suspendida" as Suspendida
+state "Perfil eliminado" as Eliminado
+
+[*] -down-> Busqueda
+
+Busqueda -down-> Encontrado : buscarPerfilAlumni()
+
+Encontrado -down-> Consultado : consultarDetalleDePerfil()
+
+Consultado -left-> Modificado : editarDatosDeAlumni()
+
+Consultado -down-> Activa : [cuenta activa]
+
+Consultado -right-> Suspendida : [cuenta suspendida]
+
+Activa -right-> Suspendida : suspender\nCuentaAlumni()
+
+Suspendida -left-> Activa : reactivar\nCuentaAlumni()
+
+Activa -down-> Eliminado : eliminar\nPerfilAlumni()
+
+Suspendida -down-> Eliminado : eliminar\nPerfilAlumni()
+
+Modificado -down-> [*]
+
+Eliminado -down-> [*]
+
+@enduml

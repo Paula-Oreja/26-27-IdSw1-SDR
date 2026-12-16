@@ -1,0 +1,23 @@
+@startuml
+title Diagrama de estados propuesto - retirarOfertaDeEmpleo()
+
+skinparam backgroundColor white
+skinparam monochrome true
+skinparam shadowing false
+
+state "Oferta activa" as Activa
+state "Oferta seleccionada" as Seleccionada
+state "Pendiente de cierre" as Pendiente
+state "Oferta cerrada" as Cerrada
+state "Cierre notificado" as Notificada
+
+[*] --> Activa
+
+Activa --> Seleccionada : Seleccionar oferta activa
+Seleccionada --> Pendiente : Indicar motivo de retiro
+Pendiente --> Cerrada : Confirmar cierre de oferta
+Cerrada --> Notificada : Notificar cierre a candidatos
+
+Notificada --> [*]
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+
+title Plataforma Alumni - consultarMetricas()
+
+top to bottom direction
+
+hide empty description
+
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam stateBackgroundColor #F8F8F8
+skinparam stateBorderColor #555555
+skinparam stateFontColor black
+skinparam ArrowColor #333333
+skinparam linetype polyline
+skinparam nodesep 120
+skinparam ranksep 100
+skinparam padding 15
+skinparam stateFontSize 15
+skinparam ArrowFontSize 13
+
+state "Esperando selección" as Esperando
+state "Rango de fechas seleccionado" as Fechas
+state "Métricas de usuarios" as Usuarios
+state "Métricas de empleo" as Empleo
+state "Métricas de eventos" as Eventos
+state "Informe exportado" as Exportado
+
+[*] -down-> Esperando
+
+Esperando -down-> Fechas : seleccionarRangoDeFechas()
+
+Fechas -down-> Usuarios : consultarMetricasDeUsuarios()
+
+Fechas -down-> Empleo : consultarMetricasDeEmpleo()
+
+Fechas -down-> Eventos : consultarMetricasDeEventos()
+
+Usuarios -down-> Exportado : exportarInformeDeMetricas()
+
+Empleo -down-> Exportado : exportarInformeDeMetricas()
+
+Eventos -down-> Exportado : exportarInformeDeMetricas()
+
+Exportado -down-> [*]
+
+@enduml

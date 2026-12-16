@@ -1,10 +1,13 @@
 <div align="center">
+  <img src="docs/99-recursos/imagenes/logo-alumni.png" alt="Logo Plataforma Alumni UNEATLANTICO" width="220" />
+</div>
+<div align="center">
 
-[![Modelo de Dominio](https://img.shields.io/badge/-Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](docs/modeloDeDominio)
-[![Casos de Uso](https://img.shields.io/badge/-Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](docs/CasosDeUso)
-[![Prototipos](https://img.shields.io/badge/-Prototipos-FFF?style=flat&logo=figma&logoColor=black)](docs/casosDeUso/prototipos/PrimerBorrador.md)
-[![Sesiones de Requisitado](https://img.shields.io/badge/-Sesiones%20de%20Requisitado-FFF?style=flat&logo=readthedocs&logoColor=black)](docs/sesiones)
-[![Recursos Adicionales](https://img.shields.io/badge/-Recursos%20Adicionales-FFF?style=flat&logo=gitbook&logoColor=black)](docs/recursos)
+[![Documentación](https://img.shields.io/badge/-Documentación-FFF?style=flat&logo=gitbook&logoColor=black)](docs/README.md)
+[![Modelo de Dominio](https://img.shields.io/badge/-Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](docs/01-modeloDeDominio/README.md)
+[![Casos de Uso](https://img.shields.io/badge/-Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](docs/02-casosDeUso/README.md)
+[![Sesiones de Requisitado](https://img.shields.io/badge/-Sesiones%20de%20Requisitado-FFF?style=flat&logo=readthedocs&logoColor=black)](docs/00-sesiones/README.md)
+[![Recursos Adicionales](https://img.shields.io/badge/-Recursos%20Adicionales-FFF?style=flat&logo=gitbook&logoColor=black)](docs/99-recursos/README.md)
 [![Uso de IA](https://img.shields.io/badge/-Uso%20de%20IA-FFF?style=flat&logo=probot&logoColor=black)](IA-Uso.md)
 
 # 26-27-IdSw1-SDR · Plataforma Alumni
@@ -32,127 +35,121 @@
 
 **Alumni** es un proyecto de Ingeniería del Software I desarrollado en la **Universidad Europea del Atlántico** con el objetivo de mantener la **vinculación y el seguimiento de los antiguos alumnos**, integrando:
 
-* **Módulo laboral y de empleabilidad:** perfil profesional, currículum, gestión de empresas, publicación de ofertas de empleo y seguimiento de candidaturas.
-* **Módulo social y comunidad:** eventos universitarios, grupos de interés, foros, publicaciones y red de antiguos alumnos.
-* **Privacidad y administración:** control granular de visibilidad y consentimiento de datos, gestión de perfiles y métricas de actividad para la institución.
+- **Módulo laboral y de empleabilidad:** perfil profesional, currículum, gestión de empresas, publicación de ofertas de empleo y seguimiento de candidaturas.
+- **Módulo social y comunidad:** eventos universitarios, grupos de interés, foros, publicaciones y red de antiguos alumnos.
+- **Privacidad y administración:** control granular de visibilidad y consentimiento de datos, gestión de perfiles y métricas de actividad para la institución.
 
-### Equipo de Trabajo
-
-| Integrante | GitHub |
-| :--- | :--- |
-| **Paula Oreja (Coordinadora)** | [@Paula-Oreja](https://github.com/Paula-Oreja) |
-| **Alexis Espino** | [@alexisef23](https://github.com/alexisef23) |
-| **Elhadji Niang** | [@elhadjiniang646](https://github.com/elhadjiniang646) |
-| **José Melgares** | [@fogg928s4](https://github.com/fogg928s4) |
-| **Mario Osorio** | [@Maritoz](https://github.com/Maritoz) |
-| **Miguel Gómez** | [@miguelgomz](https://github.com/miguelgomz) |
-| **Miguel Rojas** | [@MiguelRojas-1](https://github.com/MiguelRojas-1) |
-
----
-
-## [Modelo del Dominio](docs/modeloDeDominio)
+## [Modelo del Dominio](docs/01-modeloDeDominio/README.md)
 
 Describe la estructura lógica del negocio, las entidades de datos y los ciclos de vida principales de la plataforma.
 
-* [Modelo de Dominio General](docs/modeloDeDominio/modelo%20de%20domino.jpg)
-* [Diagrama de Estados — Aplicar a Candidatura](docs/modeloDeDominio/DiagramasDeEstado/Aplicar-Candidatura/Candidatura.svg)
-* [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/modeloDeDominio/DiagramasDeEstado/Oferta-Empleo/DIAGRAMA%20DE%20ESTADOS%20EMPRESA.svg)
-* [Diagrama de Estados — Verificación de Perfil](docs/modeloDeDominio/DiagramasDeEstado/Verificacion-Perfil/Perfil.svg)
-* [Diagrama de Estados — Búsqueda y Filtros](docs/CasosDeUso/Privacidad/Busqueda-Filtro/BusquedaFiltro.svg)
-* [Diagrama de Estados — Cargar CV](docs/CasosDeUso/Laboral/Cargar-CV/CargarCv.svg)
-* [Diagrama de Estados — Consultar Perfil Alumni](docs/CasosDeUso/Privacidad/Consultar-Perfil-Alumni/ConsultarPerfil.svg)
-* [Diagrama de Estados — Inscribirse a Evento](docs/CasosDeUso/Social/Inscribirse-Evento/Inscribirse.svg)
+- [Modelo de Dominio General](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg)
+- [Diagrama de Objetos](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.svg)
+- [Diagrama de Estados — Aplicar a Candidatura](docs/01-modeloDeDominio/diagramasDeEstado/aplicarCandidatura/diagramaEstados.svg)
+- [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
+- [Diagrama de Estados — Verificación de Perfil](docs/01-modeloDeDominio/diagramasDeEstado/verificacionPerfil/diagramaEstados.svg)
+- [Diagrama de Estados — Empresa](docs/01-modeloDeDominio/diagramasDeEstado/empresa/diagramaEstados.svg)
+- [Diagrama de Estados — Evento](docs/01-modeloDeDominio/diagramasDeEstado/evento/diagramaEstados.svg)
+- [Diagrama de Estados — Publicación](docs/01-modeloDeDominio/diagramasDeEstado/publicacion/diagramaEstados.svg)
+- [Diagrama de Estados — Currículum](docs/01-modeloDeDominio/diagramasDeEstado/curriculum/diagramaEstados.svg)
+- [Diagrama de Estados — Autorización de Datos](docs/01-modeloDeDominio/diagramasDeEstado/autorizacionDatos/diagramaEstados.svg)
+- [Diagrama de Estados — Búsqueda y Filtros](docs/02-casosDeUso/02-detalle/busquedaFiltro/diagramaEstados.svg)
+- [Diagrama de Estados — Cargar CV](docs/02-casosDeUso/02-detalle/incorporarCurriculum/diagramaEstados.svg)
+- [Diagrama de Estados — Consultar Perfil Alumni](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/diagramaEstados.svg)
+- [Diagrama de Estados — Inscribirse a Evento](docs/02-casosDeUso/02-detalle/inscribirseEvento/diagramaEstado.svg)
 
 ---
 
-## [Diagramas de Contexto](docs/Diagramas%20contexto-estados/Diagramas%20Contexto-estado)
+## [Diagramas de Contexto](docs/02-casosDeUso/01-diagramasContexto/README.md)
 
 Muestran la relación entre los estados y el contexto operativo de cada módulo del sistema.
 
-* [Contexto — Administración](docs/Diagramas%20contexto-estados/Diagramas%20Contexto-estado/Administrador/Aministracion-contexto.svg)
-* [Contexto — Módulo Laboral](docs/Diagramas%20contexto-estados/Diagramas%20Contexto-estado/Laboral/Laboral-contexto.svg)
-* [Contexto — Perfil y Privacidad](docs/Diagramas%20contexto-estados/Diagramas%20Contexto-estado/Privacidad/Privacidad-contexto.svg)
-* [Contexto — Módulo Social](docs/Diagramas%20contexto-estados/Diagramas%20Contexto-estado/Social/Social-contexto.svg)
+- [Contexto General](docs/02-casosDeUso/01-diagramasContexto/contextoGeneral.svg)
+- [Contexto — Administración](docs/02-casosDeUso/01-diagramasContexto/administracion.svg)
+- [Contexto — Módulo Laboral](docs/02-casosDeUso/01-diagramasContexto/laboral.svg)
+- [Contexto — Perfil y Privacidad](docs/02-casosDeUso/01-diagramasContexto/privacidad.svg)
+- [Contexto — Módulo Social](docs/02-casosDeUso/01-diagramasContexto/social.svg)
 
 ---
 
-## [Actores y Casos de Uso](docs/CasosDeUso)
+## [Actores y Casos de Uso](docs/02-casosDeUso/00-actores/README.md)
 
 Describe las interacciones de los actores con el sistema y los requisitos funcionales organizados por módulos de negocio.
 
-* **Administración:** [Diagrama general](docs/CasosDeUso/Adminitrador/Admin.svg) · [Con métodos](docs/CasosDeUso/Adminitrador/AdministradorMetodo.svg)
-* **Laboral:** [Diagrama general](docs/CasosDeUso/Laboral/Laboral.svg) · [Con métodos](docs/CasosDeUso/Laboral/LaboralMetodo.svg)
-* **Perfil y Privacidad:** [Diagrama general](docs/CasosDeUso/Privacidad/Privacidad.svg) · [Con métodos](docs/CasosDeUso/Privacidad/PrivacidadMetodo.svg)
-* **Social:** [Diagrama general](docs/CasosDeUso/Social/Social.svg) · [Con métodos](docs/CasosDeUso/Social/SocialMetodo.svg)
+- **Administración:** [Diagrama general](docs/02-casosDeUso/00-actores/administracion/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/administracion/actoresMetodos.svg)
+- **Laboral:** [Diagrama general](docs/02-casosDeUso/00-actores/laboral/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/laboral/actoresMetodos.svg)
+- **Perfil y Privacidad:** [Diagrama general](docs/02-casosDeUso/00-actores/privacidad/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/privacidad/actoresMetodos.svg)
+- **Social:** [Diagrama general](docs/02-casosDeUso/00-actores/social/actores.svg) · [Con métodos](docs/02-casosDeUso/00-actores/social/actoresMetodos.svg)
 
 ---
 
-## Detalle de Casos de Uso
+## [Detalle de Casos de Uso](docs/02-casosDeUso/02-detalle/README.md)
 
 Especificación individual e iteraciones de cada caso de uso por módulo.
 
 <details>
 <summary><strong>Módulo de Perfil y Privacidad (7 casos de uso)</strong></summary>
 
-* [`crearPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/crearPerfilProfesional%28%29.svg)
-* [`editarPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/editarPerfilProfesional%28%29.svg)
-* [`consultarPerfilProfesional()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/consultarPerfilProfesional%28%29.svg)
-* [`incorporarCurriculum()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/incorporarCurriculum%28%29.svg)
-* [`actualizarCurriculum()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/actualizarCurriculum%28%29.svg)
-* [`configurarPrivacidad()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/configurarPrivacidad%28%29.svg)
-* [`administrarAutorizacionesDeDatos()`](docs/CasosDeUso/Privacidad/CasosUso-Iteraciones-privacidad/Imagenes-svg/administrarAutorizacionesDeDatos%28%29.svg)
+- [`crearPerfilProfesional()`](docs/02-casosDeUso/02-detalle/crearPerfilProfesional/README.md)
+- [`editarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/editarPerfilProfesional/README.md)
+- [`consultarPerfilProfesional()`](docs/02-casosDeUso/02-detalle/consultarPerfilProfesional/README.md)
+- [`incorporarCurriculum()`](docs/02-casosDeUso/02-detalle/incorporarCurriculum/README.md)
+- [`actualizarCurriculum()`](docs/02-casosDeUso/02-detalle/actualizarCurriculum/README.md)
+- [`configurarPrivacidad()`](docs/02-casosDeUso/02-detalle/configurarPrivacidad/README.md)
+- [`administrarAutorizacionesDeDatos()`](docs/02-casosDeUso/02-detalle/administrarAutorizacionesDeDatos/README.md)
 
 </details>
 
 <details>
-<summary><strong>Módulo Laboral (8 casos de uso)</strong></summary>
+<summary><strong>Módulo Laboral (9 casos de uso)</strong></summary>
 
-* [`publicarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/publicarOfertaDeEmpleo%28%29.svg)
-* [`editarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/editarOfertaDeEmpleo%28%29.svg)
-* [`retirarOfertaDeEmpleo()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/retirarOfertaDeEmpleo%28%29.svg)
-* [`presentarCandidatura()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/presentarCandidatura%28%29.svg)
-* [`consultarCandidaturasPropias()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasPropias%28%29.svg)
-* [`consultarCandidaturasRecibidas()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/consultarCandidaturasRecibidas%28%29.svg)
-* [`evaluarCandidaturas()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/evaluarCandidaturas%28%29.svg)
-* [`contactarConCandidato()`](docs/CasosDeUso/Laboral/CasosUso-iteracion-Laboral/Imganes-svg/contactarConCandidato%28%29.svg)
+- [`publicarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/publicarOfertaDeEmpleo/README.md)
+- [`editarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/editarOfertaDeEmpleo/README.md)
+- [`retirarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/retirarOfertaDeEmpleo/README.md)
+- [`consultarOfertasDeEmpleo()`](docs/02-casosDeUso/02-detalle/consultarOfertasDeEmpleo/README.md)
+- [`presentarCandidatura()`](docs/02-casosDeUso/02-detalle/presentarCandidatura/README.md)
+- [`consultarCandidaturasPropias()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasPropias/README.md)
+- [`consultarCandidaturasRecibidas()`](docs/02-casosDeUso/02-detalle/consultarCandidaturasRecibidas/README.md)
+- [`evaluarCandidaturas()`](docs/02-casosDeUso/02-detalle/evaluarCandidaturas/README.md)
+- [`contactarConCandidato()`](docs/02-casosDeUso/02-detalle/contactarConCandidato/README.md)
 
 </details>
 
 <details>
 <summary><strong>Módulo de Administración (9 casos de uso)</strong></summary>
 
-* [`validarEmpresa()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/ValidarEmpresa.svg)
-* [`administrarPerfilesAlumni()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/administrarperfilesalumni.svg)
-* [`asignarPermisosAAlumni()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/asignarpermisos.svg)
-* [`consultarMetricas()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/consultarMetricas.svg)
-* [`mantenerPerfilesDeEmpresas()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/mantenerPerfiles.svg)
-* [`moderarContenidos()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/moderarContenidos.svg)
-* [`publicarEvento()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/publicarevento.svg)
-* [`revisarOfertaDeEmpleo()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarofertaempleo.svg)
-* [`revisarPropuestaDeEvento()`](docs/CasosDeUso/Adminitrador/CasosUso-iteraciones-administracion/Administracion/Adminstracion-metodos/Adminstracion-metodos1/Imagnes-svg/revisarpropuestaevento.svg)
+- [`validarEmpresa()`](docs/02-casosDeUso/02-detalle/validarEmpresa/README.md)
+- [`administrarPerfilesAlumni()`](docs/02-casosDeUso/02-detalle/administrarPerfilesAlumni/README.md)
+- [`asignarPermisosAAlumni()`](docs/02-casosDeUso/02-detalle/asignarPermisosAAlumni/README.md)
+- [`consultarMetricas()`](docs/02-casosDeUso/02-detalle/consultarMetricas/README.md)
+- [`mantenerPerfilesDeEmpresas()`](docs/02-casosDeUso/02-detalle/mantenerPerfilesDeEmpresas/README.md)
+- [`moderarContenidos()`](docs/02-casosDeUso/02-detalle/moderarContenidos/README.md)
+- [`publicarEvento()`](docs/02-casosDeUso/02-detalle/publicarEvento/README.md)
+- [`revisarOfertaDeEmpleo()`](docs/02-casosDeUso/02-detalle/revisarOfertaDeEmpleo/README.md)
+- [`revisarPropuestaDeEvento()`](docs/02-casosDeUso/02-detalle/revisarPropuestaDeEvento/README.md)
 
 </details>
+
 ---
 
-## [Sesiones de Requisitado](docs/sesiones)
+## [Sesiones de Requisitado](docs/00-sesiones/README.md)
 
 Minutas y acuerdos levantados en las reuniones con el cliente (**Jesús Peña — UNEATLANTICO**).
 
-* [Sesión 001 — Contacto inicial e identificación del problema (04/11/2026)](docs/sesiones/Sesion-001/Minuta-001.md)
-* [Sesión 002 — Definición funcional, perfiles y privacidad (11/11/2026)](docs/sesiones/Sesion-002/Minuta-002.md)
-* [Sesión 003 — Validación de casos de uso, dominio y métricas (18/11/2026)](docs/sesiones/Sesion-003/Minuta-003.md)
+- [Sesión 001 — Contacto inicial e identificación del problema (04/11/2026)](docs/00-sesiones/sesion-001/README.md)
+- [Sesión 002 — Definición funcional, perfiles y privacidad (11/11/2026)](docs/00-sesiones/sesion-002/README.md)
+- [Sesión 003 — Validación de casos de uso, dominio y métricas (18/11/2026)](docs/00-sesiones/sesion-003/README.md)
 
 ---
 
-## [Evidencias y Recursos](docs/recursos)
+## [Evidencias y Recursos](docs/99-recursos/README.md)
 
 Material de apoyo, cuestionarios de requisitado y bocetos iniciales en pizarra.
 
-* [Preguntas de Requisitado](docs/recursos/preguntas/PreguntasRequisitado.md)
-* [Modelo de Dominio en Pizarra](docs/recursos/imagenes/Modelo-Dominio-Pizarra.png)
-* [Boceto de Casos de Uso](docs/recursos/imagenes/Casos%20de%20uso.jpg)
-* [Caso de Uso — Apoyo 1](docs/recursos/imagenes/Casouso1.png) · [Caso de Uso — Apoyo 2](docs/recursos/imagenes/Casouso2.png)
-* [Declaración de Uso de IA](IA-Uso.md)
-
----
-
+- [Preguntas de Requisitado](docs/99-recursos/preguntas/preguntasRequisitado.md)
+- [Modelo de Dominio en Pizarra](docs/99-recursos/imagenes/modelo-dominio-pizarra.png)
+- [Boceto de Casos de Uso](docs/99-recursos/imagenes/casos-de-uso.jpg)
+- [Caso de Uso — Apoyo 1](docs/99-recursos/imagenes/caso-uso-1.png) · [Caso de Uso — Apoyo 2](docs/99-recursos/imagenes/caso-uso-2.png)
+- [Declaración de Uso de IA](IA-Uso.md)
+- [Diagrama de Secuencia — Publicar y Validar Oferta](docs/02-casosDeUso/03-diagramasSecuencia/publicarYValidarOferta/diagramaSecuencia.svg)
+- [Diagrama de Secuencia — Presentar Candidatura](docs/02-casosDeUso/03-diagramasSecuencia/presentarCandidatura/diagramaSecuencia.svg)
