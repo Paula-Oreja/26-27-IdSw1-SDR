@@ -44,6 +44,7 @@
 Describe la estructura lógica del negocio, las entidades de datos y los ciclos de vida principales de la plataforma.
 
 - [Modelo de Dominio General](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg)
+- [Diagrama de Objetos](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.svg)
 - [Diagrama de Estados — Aplicar a Candidatura](docs/01-modeloDeDominio/diagramasDeEstado/aplicarCandidatura/diagramaEstados.svg)
 - [Diagrama de Estados — Oferta de Empleo (Empresa)](docs/01-modeloDeDominio/diagramasDeEstado/ofertaEmpleo/diagramaEstados.svg)
 - [Diagrama de Estados — Verificación de Perfil](docs/01-modeloDeDominio/diagramasDeEstado/verificacionPerfil/diagramaEstados.svg)

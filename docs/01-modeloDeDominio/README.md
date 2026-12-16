@@ -26,3 +26,13 @@
 
 - [Código PlantUML del Modelo de Dominio](./recursos/modeloDeDominio.puml)
 - [Diagramas de Estado de Entidades](./diagramasDeEstado/README.md)
+
+## Diagrama de Objetos
+
+<div align="center">
+
+![Diagrama de Objetos](./recursos/diagramaDeObjetos.svg)
+
+</div>
+
+- [Código PlantUML del Diagrama de Objetos](./recursos/diagramaDeObjetos.puml)
