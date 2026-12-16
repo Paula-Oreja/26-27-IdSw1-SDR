@@ -1,4 +1,5 @@
 @startuml
+allowmixing
 title Plataforma Alumni UNEATLANTICO - Diagrama de Objetos
 
 top to bottom direction
@@ -11,152 +12,152 @@ skinparam ranksep 60
 skinparam roundcorner 8
 
 skinparam object {
-    BackgroundColor #FAFAFA
-    BorderColor #555555
+BackgroundColor #FAFAFA
+BorderColor #555555
 }
 
 package "Entorno Universitario" as EntornoUniversitario {
 
-    package "Alumni" as pkgAlumni {
-        object "<u>**alumni1 : Alumni**</u>" as alumni1 {
-            id = "ALU-001"
-            nombre = "Juan Pérez"
-            correo = "juan.perez@alumni.uneatlantico.es"
-            promocion = "2020-2024"
-            pais = "España"
-            estadoCuenta = "Activa"
-        }
-
-        object "<u>perfil1 : PerfilProfesional</u>" as perfil1 {
-            titular = "Desarrollador de Software"
-            idiomas = "Español, Inglés"
-            intereses = "Desarrollo Web, Cloud"
-            ubicacion = "Santander, España"
-            estado = "PERFIL VERIFICADO"
-        }
-
-        object "<u>exp1 : ExperienciaLaboral</u>" as exp1 {
-            puesto = "Desarrollador Junior"
-            empresa = "Empresa A"
-            periodo = "2024-09 a 2025-11"
-            actual = false
-        }
-
-        object "<u>exp2 : ExperienciaLaboral</u>" as exp2 {
-            puesto = "Desarrollador Backend"
-            empresa = "Empresa B"
-            periodo = "2025-12 a Actualidad"
-            actual = true
-        }
-
-        object "<u>cv1 : Curriculum</u>" as cv1 {
-            archivo = "CV_Juan_Perez.pdf"
-            formato = "PDF"
-            fechaActualizacion = "2026-11-15"
-            estado = "Actualizado"
-        }
-
-        object "<u>priv1 : ConfiguracionPrivacidad</u>" as priv1 {
-            visibilidadPerfil = "Comunidad Alumni"
-            mostrarContacto = false
-            mostrarEnEventos = true
-            compartirConEmpresas = false
-        }
-
-        object "<u>auth1 : AutorizacionDatos</u>" as auth1 {
-            finalidad = "Envío de CV en candidatura"
-            datos = "Perfil profesional y CV"
-            fecha = "2026-11-20"
-            vigencia = "Fin del proceso"
-            estado = "Otorgada"
-        }
-
-        object "<u>auth2 : AutorizacionDatos</u>" as auth2 {
-            finalidad = "Imagen y asistencia en evento"
-            datos = "Nombre y fotografía"
-            fecha = "2026-11-18"
-            vigencia = "1 año"
-            estado = "Otorgada"
-        }
-
-        object "<u>com1 : ComunidadAlumni</u>" as com1 {
-            nombre = "Comunidad Ingeniería Informática"
-            ambito = "Titulación"
-            miembrosActivos = 120
-        }
-
-        object "<u>pub1 : Publicacion</u>" as pub1 {
-            titulo = "Consejos para el primer empleo"
-            fecha = "2026-11-19"
-            tipo = "Artículo"
-            estado = "Publicada"
-        }
-
-        object "<u>evento1 : Evento</u>" as evento1 {
-            titulo = "Encuentro Anual Alumni 2026"
-            modalidad = "Presencial"
-            fecha = "2026-12-10"
-            aforo = 80
-            estado = "Publicado"
-        }
+package "Alumni" as pkgAlumni {
+    object "<u>**alumni1 : Alumni**</u>" as alumni1 {
+        id = "ALU-001"
+        nombre = "Juan Pérez"
+        correo = "juan.perez@alumni.uneatlantico.es"
+        promocion = "2020-2024"
+        pais = "España"
+        estadoCuenta = "Activa"
     }
 
-    package "Universidad" as pkgUniversidad {
-        object "<u>admin1 : Administrador</u>" as admin1 {
-            id = "ADM-001"
-            nombre = "Ana García"
-            cargo = "Administrador General"
-            correo = "admin.alumni@uneatlantico.es"
-        }
-
-        object "<u>uni1 : Universidad</u>" as uni1 {
-            nombre = "Universidad Europea del Atlántico"
-            siglas = "UNEATLANTICO"
-            ciudad = "Santander"
-            pais = "España"
-        }
-
-        object "<u>tit1 : Titulacion</u>" as tit1 {
-            nombre = "Grado en Ingeniería Informática"
-            nivel = "Grado"
-            modalidad = "Presencial"
-            creditosECTS = 240
-        }
+    object "<u>perfil1 : PerfilProfesional</u>" as perfil1 {
+        titular = "Desarrollador de Software"
+        idiomas = "Español, Inglés"
+        intereses = "Desarrollo Web, Cloud"
+        ubicacion = "Santander, España"
+        estado = "Verificado"
     }
+
+    object "<u>exp1 : ExperienciaLaboral</u>" as exp1 {
+        puesto = "Desarrollador Junior"
+        empresa = "Empresa A"
+        periodo = "2024-09 a 2025-11"
+        actual = false
+    }
+
+    object "<u>exp2 : ExperienciaLaboral</u>" as exp2 {
+        puesto = "Desarrollador Backend"
+        empresa = "Empresa B"
+        periodo = "2025-12 a Actualidad"
+        actual = true
+    }
+
+    object "<u>cv1 : Curriculum</u>" as cv1 {
+        archivo = "CV_Juan_Perez.pdf"
+        formato = "PDF"
+        fechaActualizacion = "2026-11-15"
+        estado = "Actualizado"
+    }
+
+    object "<u>priv1 : ConfiguracionPrivacidad</u>" as priv1 {
+        visibilidadPerfil = "Comunidad Alumni"
+        mostrarContacto = false
+        mostrarEnEventos = true
+        compartirConEmpresas = false
+    }
+
+    object "<u>auth1 : AutorizacionDatos</u>" as auth1 {
+        finalidad = "Envío de CV en candidatura"
+        datos = "Perfil profesional y CV"
+        fecha = "2026-11-20"
+        vigencia = "Fin del proceso"
+        estado = "Otorgada"
+    }
+
+    object "<u>auth2 : AutorizacionDatos</u>" as auth2 {
+        finalidad = "Imagen y asistencia en evento"
+        datos = "Nombre y fotografía"
+        fecha = "2026-11-18"
+        vigencia = "1 año"
+        estado = "Otorgada"
+    }
+
+    object "<u>com1 : ComunidadAlumni</u>" as com1 {
+        nombre = "Comunidad Ingeniería Informática"
+        ambito = "Titulación"
+        miembrosActivos = 120
+    }
+
+    object "<u>pub1 : Publicacion</u>" as pub1 {
+        titulo = "Consejos para el primer empleo"
+        fecha = "2026-11-19"
+        tipo = "Artículo"
+        estado = "Publicada"
+    }
+
+    object "<u>evento1 : Evento</u>" as evento1 {
+        titulo = "Encuentro Anual Alumni 2026"
+        modalidad = "Presencial"
+        fecha = "2026-12-10"
+        aforo = 80
+        estado = "Publicado"
+    }
+}
+
+package "Universidad" as pkgUniversidad {
+    object "<u>admin1 : Administrador</u>" as admin1 {
+        id = "ADM-001"
+        nombre = "Ana García"
+        cargo = "Administrador General"
+        correo = "admin.alumni@uneatlantico.es"
+    }
+
+    object "<u>uni1 : Universidad</u>" as uni1 {
+        nombre = "Universidad Europea del Atlántico"
+        siglas = "UNEATLANTICO"
+        ciudad = "Santander"
+        pais = "España"
+    }
+
+    object "<u>tit1 : Titulacion</u>" as tit1 {
+        nombre = "Grado en Ingeniería Informática"
+        nivel = "Grado"
+        modalidad = "Presencial"
+        creditosECTS = 240
+    }
+}
 }
 
 package "Empresarial" as pkgEmpresarial {
-    object "<u>emp1 : Empresa</u>" as emp1 {
-        nombre = "Empresa Tech S.L."
-        cif = "B00000001"
-        sector = "Tecnología"
-        ubicacion = "Santander, España"
-        web = "www.empresatech.es"
-        estado = "Validada"
-    }
-
-    object "<u>oferta1 : OfertaEmpleo</u>" as oferta1 {
-        puesto = "Desarrollador Backend"
-        ubicacion = "Santander, Híbrido"
-        contrato = "Indefinido"
-        rangoSalarial = "28.000 - 32.000 EUR"
-        estado = "PUBLICADA"
-    }
-
-    object "<u>cand1 : Candidatura</u>" as cand1 {
-        id = "CAND-001"
-        fechaPostulacion = "2026-11-20"
-        cvAdjunto = true
-        consentimientoAceptado = true
-        estado = "EnRevision"
-    }
+object "emp1 : Empresa" as emp1 {
+nombre = "Empresa Tech S.L."
+cif = "B00000001"
+sector = "Tecnología"
+ubicacion = "Santander, España"
+web = "www.empresatech.es"
+estado = "Validada"
 }
 
-' Orden horizontal de paquetes: Alumni (izq) -> Universidad (centro) -> Empresarial (der)
+object "<u>oferta1 : OfertaEmpleo</u>" as oferta1 {
+    puesto = "Desarrollador Backend"
+    ubicacion = "Santander, Híbrido"
+    contrato = "Indefinido"
+    rangoSalarial = "28.000 - 32.000 EUR"
+    estado = "Publicada"
+}
+
+object "<u>cand1 : Candidatura</u>" as cand1 {
+    id = "CAND-001"
+    fechaPostulacion = "2026-11-20"
+    cvAdjunto = true
+    consentimientoAceptado = true
+    estado = "EnRevision"
+}
+}
+
+' Orden horizontal de paquetes
 alumni1 -[hidden]right-> admin1
 admin1 -[hidden]right-> emp1
 
-' Orden interno en Alumni para minimizar cruces con Administrador
+' Orden interno en Alumni
 perfil1 -[hidden]right-> cv1
 cv1 -[hidden]right-> priv1
 priv1 -[hidden]right-> auth1
@@ -166,9 +167,9 @@ auth2 -[hidden]right-> com1
 ' Enlaces internos de Alumni
 alumni1 -down-> perfil1 : dispone de
 alumni1 -down-> cv1 : dispone de
-alumni1 -down-> priv1 : configura
-alumni1 -down-> auth1 : administra
-alumni1 -down-> auth2 : administra
+alumni1 -down-> priv1 : maneja
+alumni1 -down-> auth1 : otorga
+alumni1 -down-> auth2 : otorga
 alumni1 -down-> com1 : pertenece a
 alumni1 -down-> pub1 : crea
 alumni1 -down-> evento1 : participa en
@@ -179,11 +180,11 @@ com1 -down-> pub1 : agrupa
 com1 -down-> evento1 : organiza
 
 ' Enlaces de Alumni con Universidad y Empresarial
-alumni1 -right-> admin1 : es controlado por
 alumni1 -right-> tit1 : ha cursado
 alumni1 -right-> cand1 : presenta
 
-' Enlaces de Universidad / Administración
+' Enlaces de Universidad / Administración (voz activa)
+admin1 -left-> alumni1 : supervisa
 admin1 -down-> uni1 : pertenece a
 uni1 -down-> tit1 : ofrece
 admin1 -left-> pub1 : modera
