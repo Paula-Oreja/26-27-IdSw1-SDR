@@ -31,15 +31,57 @@ Gestión de autenticación de usuarios, cierre de sesión, acceso al inicio seg�
 | `abrirPanelAdministracion()` | Administrador | `[Leer]` | Muestra el panel de administración (`SISTEMA_DISPONIBLE`) tras autenticación exitosa (`<<extend>>`). |
 | `solicitarAltaEmpresa()` | UsuarioNoLogueado | `[Crear]` | Registra una nueva solicitud de alta de empresa colaboradora sin requerir sesión previa. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `iniciarSesion()`
 
 <div align="center">
 
-![Especificación - Acceso](./especificacion.svg)
+![Especificación - iniciarSesion()](./especificaciones/iniciarSesion.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `iniciarSesion()`](./especificaciones/iniciarSesion.puml)
+
+### `cerrarSesion()`
+
+<div align="center">
+
+![Especificación - cerrarSesion()](./especificaciones/cerrarSesion.svg)
+
+</div>
+
+- [Código PlantUML — `cerrarSesion()`](./especificaciones/cerrarSesion.puml)
+
+### `abrirInicio()`
+
+<div align="center">
+
+![Especificación - abrirInicio()](./especificaciones/abrirInicio.svg)
+
+</div>
+
+- [Código PlantUML — `abrirInicio()`](./especificaciones/abrirInicio.puml)
+
+### `abrirPanelAdministracion()`
+
+<div align="center">
+
+![Especificación - abrirPanelAdministracion()](./especificaciones/abrirPanelAdministracion.svg)
+
+</div>
+
+- [Código PlantUML — `abrirPanelAdministracion()`](./especificaciones/abrirPanelAdministracion.puml)
+
+### `solicitarAltaEmpresa()`
+
+<div align="center">
+
+![Especificación - solicitarAltaEmpresa()](./especificaciones/solicitarAltaEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `solicitarAltaEmpresa()`](./especificaciones/solicitarAltaEmpresa.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

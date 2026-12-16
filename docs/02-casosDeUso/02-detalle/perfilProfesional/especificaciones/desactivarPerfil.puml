@@ -1,0 +1,57 @@
+@startuml desactivarPerfil
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> desactivarPerfil
+note on link
+<b>Alumni</b> solicita desactivar su perfil profesional
+end note
+
+state desactivarPerfil as "desactivarPerfil()" {
+    state c <<choice>>
+    state " " as ConfirmandoDesactivacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoDesactivacion
+    note on link
+    [PerfilProfesional.estado == Incompleto o Verificado]
+    <b>Sistema</b> advierte que el perfil dejará de ser visible para Empresas y Comunidad
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [PerfilProfesional.estado == Inactivo o Completo en revisión]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando el estado actual del perfil
+    end note
+
+    ConfirmandoDesactivacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma la desactivación
+    <b>Sistema</b> cambia PerfilProfesional a estado Inactivo y registra estado previo
+    end note
+
+    ConfirmandoDesactivacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+desactivarPerfil -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Incompleto/Verificado -> Inactivo; oculto a Empresas y Comunidad
+end note
+
+desactivarPerfil -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+desactivarPerfil -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

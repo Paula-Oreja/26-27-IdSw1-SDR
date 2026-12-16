@@ -1,0 +1,34 @@
+@startuml abrirPanelAdministracion
+skinparam linetype polyline
+
+state PERFILES_ABIERTO
+state PUBLICACIONES_ABIERTO
+state EVENTOS_ABIERTO
+state EMPRESAS_ABIERTO
+state OFERTAS_ABIERTO
+state SISTEMA_DISPONIBLE
+
+PERFILES_ABIERTO -[#green]-> abrirPanelAdministracion
+note on link
+<b>Administrador</b> solicita volver al panel de administración
+end note
+
+PUBLICACIONES_ABIERTO -[#green]-> abrirPanelAdministracion
+EVENTOS_ABIERTO -[#green]-> abrirPanelAdministracion
+EMPRESAS_ABIERTO -[#green]-> abrirPanelAdministracion
+OFERTAS_ABIERTO -[#green]-> abrirPanelAdministracion
+
+state abrirPanelAdministracion as "abrirPanelAdministracion()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra el panel de administración con accesos a
+    verificación de Perfiles, moderación de Publicaciones, revisión de Eventos,
+    validación de Empresas y revisión de Ofertas de Empleo
+    end note
+}
+
+abrirPanelAdministracion -[#green]-> SISTEMA_DISPONIBLE
+note on link
+panel de administración disponible
+end note
+@enduml

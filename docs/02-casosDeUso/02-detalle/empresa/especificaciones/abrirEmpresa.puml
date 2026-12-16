@@ -1,0 +1,42 @@
+@startuml abrirEmpresa
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state EMPRESAS_ABIERTO
+state EMPRESA_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirEmpresa
+note on link
+<b>Empresa</b> solicita abrir su ficha corporativa
+end note
+
+EMPRESAS_ABIERTO -[#green]-> abrirEmpresa
+note on link
+<b>Administrador</b> selecciona una empresa del listado
+end note
+
+state abrirEmpresa as "abrirEmpresa()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra la ficha propia de Empresa (nombre, cif, sector, ubicacion, web, estado)
+    con opciones de editar ficha o solicitar baja
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra ficha completa y documentación de Empresa
+    con acciones administrativas (validar, rechazar, suspender, reactivar o dar de baja)
+    end note
+}
+
+abrirEmpresa -[#green]-> EMPRESA_ABIERTO
+note on link
+ficha de empresa abierta
+end note
+@enduml

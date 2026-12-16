@@ -36,15 +36,107 @@ Creación, edición, publicación, reporte, moderación, ocultación, restauraci
 | `restaurarPublicacion()` | Administrador | `[Actualizar]` | Restaura una publicación oculta para que vuelva a estado `Publicada`. |
 | `eliminarPublicacion()` | Alumni, Administrador | `[Eliminar]` | Elimina un borrador/publicación propia (Alumni) o por infracción (Administrador). |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirPublicaciones()`
 
 <div align="center">
 
-![Especificación - Publicación](./especificacion.svg)
+![Especificación - abrirPublicaciones()](./especificaciones/abrirPublicaciones.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirPublicaciones()`](./especificaciones/abrirPublicaciones.puml)
+
+### `abrirPublicacion()`
+
+<div align="center">
+
+![Especificación - abrirPublicacion()](./especificaciones/abrirPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `abrirPublicacion()`](./especificaciones/abrirPublicacion.puml)
+
+### `crearPublicacion()`
+
+<div align="center">
+
+![Especificación - crearPublicacion()](./especificaciones/crearPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `crearPublicacion()`](./especificaciones/crearPublicacion.puml)
+
+### `editarPublicacion()`
+
+<div align="center">
+
+![Especificación - editarPublicacion()](./especificaciones/editarPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `editarPublicacion()`](./especificaciones/editarPublicacion.puml)
+
+### `publicar()`
+
+<div align="center">
+
+![Especificación - publicar()](./especificaciones/publicar.svg)
+
+</div>
+
+- [Código PlantUML — `publicar()`](./especificaciones/publicar.puml)
+
+### `reportarContenido()`
+
+<div align="center">
+
+![Especificación - reportarContenido()](./especificaciones/reportarContenido.svg)
+
+</div>
+
+- [Código PlantUML — `reportarContenido()`](./especificaciones/reportarContenido.puml)
+
+### `moderarPublicacion()`
+
+<div align="center">
+
+![Especificación - moderarPublicacion()](./especificaciones/moderarPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `moderarPublicacion()`](./especificaciones/moderarPublicacion.puml)
+
+### `ocultarContenido()`
+
+<div align="center">
+
+![Especificación - ocultarContenido()](./especificaciones/ocultarContenido.svg)
+
+</div>
+
+- [Código PlantUML — `ocultarContenido()`](./especificaciones/ocultarContenido.puml)
+
+### `restaurarPublicacion()`
+
+<div align="center">
+
+![Especificación - restaurarPublicacion()](./especificaciones/restaurarPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `restaurarPublicacion()`](./especificaciones/restaurarPublicacion.puml)
+
+### `eliminarPublicacion()`
+
+<div align="center">
+
+![Especificación - eliminarPublicacion()](./especificaciones/eliminarPublicacion.svg)
+
+</div>
+
+- [Código PlantUML — `eliminarPublicacion()`](./especificaciones/eliminarPublicacion.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

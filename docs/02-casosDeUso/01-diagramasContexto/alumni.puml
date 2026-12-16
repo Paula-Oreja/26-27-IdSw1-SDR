@@ -26,6 +26,8 @@ SESION_CERRADA --> INICIO_ABIERTO : iniciarSesion()
 ' credenciales inválidas: permanece sin sesión
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 INICIO_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' si cancela el cierre de sesión
+INICIO_ABIERTO --> INICIO_ABIERTO : cerrarSesion()
 
 ' Acceso a áreas desde INICIO_ABIERTO
 INICIO_ABIERTO --> PERFIL_ABIERTO : abrirPerfil()
@@ -70,6 +72,8 @@ COMUNIDAD_ABIERTO --> COMUNIDADES_ABIERTO : abrirComunidades()
 
 ' Publicaciones
 PUBLICACIONES_ABIERTO --> PUBLICACION_ABIERTO : crearPublicacion()
+' si cancela la creación
+PUBLICACIONES_ABIERTO --> PUBLICACIONES_ABIERTO : crearPublicacion()
 PUBLICACIONES_ABIERTO --> PUBLICACION_ABIERTO : abrirPublicacion()
 PUBLICACIONES_ABIERTO --> PUBLICACIONES_ABIERTO : eliminarPublicacion()
 PUBLICACIONES_ABIERTO --> INICIO_ABIERTO : abrirInicio()
@@ -77,10 +81,14 @@ PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : editarPublicacion()
 PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : publicar()
 PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : reportarContenido()
 PUBLICACION_ABIERTO --> PUBLICACIONES_ABIERTO : eliminarPublicacion()
+' si cancela o bloquea la eliminación
+PUBLICACION_ABIERTO --> PUBLICACION_ABIERTO : eliminarPublicacion()
 PUBLICACION_ABIERTO --> PUBLICACIONES_ABIERTO : abrirPublicaciones()
 
 ' Eventos
 EVENTOS_ABIERTO --> EVENTO_ABIERTO : proponerEvento()
+' si cancela la propuesta
+EVENTOS_ABIERTO --> EVENTOS_ABIERTO : proponerEvento()
 EVENTOS_ABIERTO --> EVENTO_ABIERTO : abrirEvento()
 EVENTOS_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 EVENTO_ABIERTO --> EVENTO_ABIERTO : editarPropuestaEvento()
@@ -92,12 +100,16 @@ EVENTO_ABIERTO --> EVENTOS_ABIERTO : abrirEventos()
 OFERTAS_ABIERTO --> OFERTA_ABIERTO : abrirOferta()
 OFERTAS_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 OFERTA_ABIERTO --> CANDIDATURA_ABIERTO : presentarCandidatura()
+' si cancela o bloquea la postulación
+OFERTA_ABIERTO --> OFERTA_ABIERTO : presentarCandidatura()
 OFERTA_ABIERTO --> OFERTAS_ABIERTO : abrirOfertas()
 
 ' Candidaturas propias
 CANDIDATURAS_ABIERTO --> CANDIDATURA_ABIERTO : abrirCandidatura()
 CANDIDATURAS_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 CANDIDATURA_ABIERTO --> CANDIDATURAS_ABIERTO : cancelarBorradorCandidatura()
+' si cancela o bloquea la cancelación de borrador
+CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : cancelarBorradorCandidatura()
 CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : retirarCandidatura()
 CANDIDATURA_ABIERTO --> CANDIDATURAS_ABIERTO : abrirCandidaturas()
 @enduml

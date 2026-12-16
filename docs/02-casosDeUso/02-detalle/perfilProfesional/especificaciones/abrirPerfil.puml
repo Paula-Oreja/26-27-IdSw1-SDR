@@ -1,0 +1,42 @@
+@startuml abrirPerfil
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state PERFILES_ABIERTO
+state PERFIL_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirPerfil
+note on link
+<b>Alumni</b> solicita abrir su perfil profesional
+end note
+
+PERFILES_ABIERTO -[#green]-> abrirPerfil
+note on link
+<b>Administrador</b> selecciona un perfil profesional del listado
+end note
+
+state abrirPerfil as "abrirPerfil()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra el PerfilProfesional propio (titular, idiomas, intereses, ubicacion, estado),
+    su listado de ExperienciaLaboral y el estado actual de su Curriculum
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra el detalle completo del PerfilProfesional seleccionado,
+    su ExperienciaLaboral, Titulacion y Curriculum asociado para verificación
+    end note
+}
+
+abrirPerfil -[#green]-> PERFIL_ABIERTO
+note on link
+perfil profesional abierto
+end note
+@enduml

@@ -1,0 +1,81 @@
+@startuml editarPerfilPropio
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> editarPerfilPropio
+note on link
+<b>Alumni</b> solicita editar su perfil profesional
+end note
+
+state editarPerfilPropio as "editarPerfilPropio()" {
+    state cPre <<choice>>
+    state " " as EditandoPerfil
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoPerfil
+    note on link
+    [estado != Inactivo]
+    <b>Sistema</b> presenta datos actuales (titular, idiomas, intereses, ubicacion)
+    <b>Sistema</b> permite solicitar guardar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [estado == Inactivo]
+    <b>Sistema</b> informa que debe reactivar el perfil antes de editarlo
+    end note
+
+    EditandoPerfil -[#green]-> cVal
+    note on link
+    <b>Alumni</b> modifica los campos del perfil
+    <b>Alumni</b> solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos y perfil completo con experiencia y CV]
+    <b>Sistema</b> guarda cambios; si estaba Incompleto pasa a Completo, si estaba Verificado permanece Verificado
+    end note
+
+    cVal -[#orange]-> [*]
+    note on link
+    [datos válidos pero faltan campos obligatorios, experiencia o CV]
+    <b>Sistema</b> guarda los cambios parciales manteniendo estado Incompleto
+    end note
+
+    cVal -[#red]-> EditandoPerfil
+    note on link
+    [formato de datos inválido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoPerfil -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+editarPerfilPropio -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Incompleto -> Completo o Verificado -> Verificado
+end note
+
+editarPerfilPropio -[#orange]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional guardado parcialmente (permanece Incompleto)
+end note
+
+editarPerfilPropio -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+editarPerfilPropio -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

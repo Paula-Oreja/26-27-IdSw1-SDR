@@ -1,0 +1,70 @@
+@startuml rechazarEvento
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> rechazarEvento
+note on link
+<b>Administrador</b> solicita rechazar la propuesta de evento
+end note
+
+state rechazarEvento as "rechazarEvento()" {
+    state cPre <<choice>>
+    state " " as IntroduciendoMotivo
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> IntroduciendoMotivo
+    note on link
+    [Evento.estado == EnRevision]
+    <b>Sistema</b> solicita motivo del rechazo para notificar al proponente
+    <b>Sistema</b> permite solicitar confirmar rechazo / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Evento.estado != EnRevision]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se rechazan eventos EnRevision)
+    end note
+
+    IntroduciendoMotivo -[#green]-> cVal
+    note on link
+    <b>Administrador</b> indica motivo y confirma rechazo
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia Evento a Rechazado y notifica el motivo al Alumni proponente
+    end note
+
+    cVal -[#red]-> IntroduciendoMotivo
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    IntroduciendoMotivo -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+rechazarEvento -[#green]-> EVENTOS_ABIERTO
+note on link
+Evento EnRevision -> Rechazado
+end note
+
+rechazarEvento -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+rechazarEvento -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

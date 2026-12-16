@@ -20,6 +20,8 @@ SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 ' solicitud de alta como empresa colaboradora (sin sesión iniciada)
 SESION_CERRADA --> SESION_CERRADA : solicitarAltaEmpresa()
 INICIO_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' si cancela el cierre de sesión
+INICIO_ABIERTO --> INICIO_ABIERTO : cerrarSesion()
 
 ' Acceso a áreas desde INICIO_ABIERTO
 INICIO_ABIERTO --> EMPRESA_ABIERTO : abrirEmpresa()
@@ -29,10 +31,14 @@ INICIO_ABIERTO --> CANDIDATURAS_ABIERTO : abrirCandidaturas()
 ' Ficha propia de Empresa
 EMPRESA_ABIERTO --> EMPRESA_ABIERTO : editarEmpresa()
 EMPRESA_ABIERTO --> SESION_CERRADA : darDeBajaEmpresa()
+' si cancela o bloquea la baja
+EMPRESA_ABIERTO --> EMPRESA_ABIERTO : darDeBajaEmpresa()
 EMPRESA_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 
 ' Ofertas de empleo propias
 OFERTAS_ABIERTO --> OFERTA_ABIERTO : proponerOferta()
+' si cancela o bloquea la propuesta
+OFERTAS_ABIERTO --> OFERTAS_ABIERTO : proponerOferta()
 OFERTAS_ABIERTO --> OFERTA_ABIERTO : abrirOferta()
 OFERTAS_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 OFERTA_ABIERTO --> OFERTA_ABIERTO : editarOferta()
@@ -46,6 +52,10 @@ CANDIDATURAS_ABIERTO --> INICIO_ABIERTO : abrirInicio()
 CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : revisarCandidatura()
 CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : preseleccionarCandidato()
 CANDIDATURA_ABIERTO --> CANDIDATURAS_ABIERTO : aceptarCandidatura()
+' si cancela o bloquea la aceptación
+CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : aceptarCandidatura()
 CANDIDATURA_ABIERTO --> CANDIDATURAS_ABIERTO : descartarCandidatura()
+' si cancela o bloquea el descarte
+CANDIDATURA_ABIERTO --> CANDIDATURA_ABIERTO : descartarCandidatura()
 CANDIDATURA_ABIERTO --> CANDIDATURAS_ABIERTO : abrirCandidaturas()
 @enduml

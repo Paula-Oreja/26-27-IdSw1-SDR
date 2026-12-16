@@ -1,0 +1,69 @@
+@startuml incorporarCurriculum
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> incorporarCurriculum
+note on link
+<b>Alumni</b> solicita incorporar archivo de currículum
+end note
+
+state incorporarCurriculum as "incorporarCurriculum()" {
+    state cPre <<choice>>
+    state " " as SeleccionandoArchivo
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> SeleccionandoArchivo
+    note on link
+    [Curriculum.estado == Vacio o Eliminado]
+    <b>Sistema</b> presenta selector de archivo (formatos permitidos PDF/DOCX)
+    <b>Sistema</b> permite solicitar cargar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Curriculum.estado == Cargado o Actualizado]
+    <b>Sistema</b> informa que ya existe un CV activo (debe usar actualizarCurriculum())
+    end note
+
+    SeleccionandoArchivo -[#green]-> cVal
+    note on link
+    <b>Alumni</b> selecciona archivo y solicita cargar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [formato PDF/DOCX y tamaño válidos]
+    <b>Sistema</b> guarda archivo, formato y fechaActualizacion; Curriculum pasa a Cargado
+    end note
+
+    cVal -[#red]-> SeleccionandoArchivo
+    note on link
+    [formato no permitido o tamaño excedido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    SeleccionandoArchivo -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+incorporarCurriculum -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Curriculum Vacio/Eliminado -> Cargado
+end note
+
+incorporarCurriculum -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+incorporarCurriculum -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

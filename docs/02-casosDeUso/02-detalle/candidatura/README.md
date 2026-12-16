@@ -35,15 +35,97 @@ Presentación y retirada de candidaturas por parte del Alumni (con autorización
 | `aceptarCandidatura()` | Empresa | `[Actualizar]` | Emite resolución favorable y selecciona al candidato (`Seleccionada`). |
 | `descartarCandidatura()` | Empresa | `[Actualizar]` | Descarta al candidato en revisión o tras entrevista (`Rechazada`). |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirCandidaturas()`
 
 <div align="center">
 
-![Especificación - Candidatura](./especificacion.svg)
+![Especificación - abrirCandidaturas()](./especificaciones/abrirCandidaturas.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirCandidaturas()`](./especificaciones/abrirCandidaturas.puml)
+
+### `abrirCandidatura()`
+
+<div align="center">
+
+![Especificación - abrirCandidatura()](./especificaciones/abrirCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `abrirCandidatura()`](./especificaciones/abrirCandidatura.puml)
+
+### `presentarCandidatura()`
+
+<div align="center">
+
+![Especificación - presentarCandidatura()](./especificaciones/presentarCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `presentarCandidatura()`](./especificaciones/presentarCandidatura.puml)
+
+### `cancelarBorradorCandidatura()`
+
+<div align="center">
+
+![Especificación - cancelarBorradorCandidatura()](./especificaciones/cancelarBorradorCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `cancelarBorradorCandidatura()`](./especificaciones/cancelarBorradorCandidatura.puml)
+
+### `retirarCandidatura()`
+
+<div align="center">
+
+![Especificación - retirarCandidatura()](./especificaciones/retirarCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `retirarCandidatura()`](./especificaciones/retirarCandidatura.puml)
+
+### `revisarCandidatura()`
+
+<div align="center">
+
+![Especificación - revisarCandidatura()](./especificaciones/revisarCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `revisarCandidatura()`](./especificaciones/revisarCandidatura.puml)
+
+### `preseleccionarCandidato()`
+
+<div align="center">
+
+![Especificación - preseleccionarCandidato()](./especificaciones/preseleccionarCandidato.svg)
+
+</div>
+
+- [Código PlantUML — `preseleccionarCandidato()`](./especificaciones/preseleccionarCandidato.puml)
+
+### `aceptarCandidatura()`
+
+<div align="center">
+
+![Especificación - aceptarCandidatura()](./especificaciones/aceptarCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `aceptarCandidatura()`](./especificaciones/aceptarCandidatura.puml)
+
+### `descartarCandidatura()`
+
+<div align="center">
+
+![Especificación - descartarCandidatura()](./especificaciones/descartarCandidatura.svg)
+
+</div>
+
+- [Código PlantUML — `descartarCandidatura()`](./especificaciones/descartarCandidatura.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

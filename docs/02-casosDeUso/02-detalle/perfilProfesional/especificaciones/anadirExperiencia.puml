@@ -1,0 +1,56 @@
+@startuml anadirExperiencia
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> anadirExperiencia
+note on link
+<b>Alumni</b> solicita añadir una experiencia laboral
+end note
+
+state anadirExperiencia as "anadirExperiencia()" {
+    state " " as IntroduciendoExperiencia
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoExperiencia
+    note on link
+    <b>Sistema</b> presenta formulario de ExperienciaLaboral (puesto, empresa, periodo, actual)
+    <b>Sistema</b> permite solicitar guardar / cancelar
+    end note
+
+    IntroduciendoExperiencia -[#green]-> c
+    note on link
+    <b>Alumni</b> introduce datos de la experiencia laboral
+    <b>Alumni</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos y periodo coherente]
+    <b>Sistema</b> crea ExperienciaLaboral vinculada al PerfilProfesional
+    <b>Sistema</b> actualiza el historial laboral mostrado
+    end note
+
+    c -[#red]-> IntroduciendoExperiencia
+    note on link
+    [datos incompletos o periodo inválido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    IntroduciendoExperiencia -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+anadirExperiencia -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+ExperienciaLaboral creada; PerfilProfesional actualizado
+end note
+
+anadirExperiencia -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -1,0 +1,70 @@
+@startuml editarPublicacion
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> editarPublicacion
+note on link
+<b>Alumni</b> solicita editar su publicación
+end note
+
+state editarPublicacion as "editarPublicacion()" {
+    state cPre <<choice>>
+    state " " as EditandoPublicacion
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoPublicacion
+    note on link
+    [Alumni es autor y Publicacion.estado == Borrador o Publicada]
+    <b>Sistema</b> presenta datos actuales (titulo, tipo y contenido)
+    <b>Sistema</b> permite solicitar guardar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [no es autor o estado == EnModeracion, Oculta o Eliminada]
+    <b>Sistema</b> presenta mensaje de bloqueo explicando el motivo
+    end note
+
+    EditandoPublicacion -[#green]-> cVal
+    note on link
+    <b>Alumni</b> modifica los campos
+    <b>Alumni</b> solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> guarda los cambios y muestra la Publicacion actualizada
+    end note
+
+    cVal -[#red]-> EditandoPublicacion
+    note on link
+    [datos inválidos o incompletos]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+editarPublicacion -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion actualizada
+end note
+
+editarPublicacion -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+editarPublicacion -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

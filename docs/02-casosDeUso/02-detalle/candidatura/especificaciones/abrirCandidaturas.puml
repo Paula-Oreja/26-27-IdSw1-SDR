@@ -1,0 +1,47 @@
+@startuml abrirCandidaturas
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state OFERTA_ABIERTO
+state CANDIDATURA_ABIERTO
+state CANDIDATURAS_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirCandidaturas
+note on link
+<b>Alumni</b> o <b>Empresa</b> solicita abrir candidaturas
+end note
+
+OFERTA_ABIERTO -[#green]-> abrirCandidaturas
+note on link
+<b>Empresa</b> solicita ver candidaturas recibidas en la oferta
+end note
+
+CANDIDATURA_ABIERTO -[#green]-> abrirCandidaturas
+note on link
+<b>Alumni</b> o <b>Empresa</b> solicita volver al listado de candidaturas
+end note
+
+state abrirCandidaturas as "abrirCandidaturas()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra las Candidatura propias (id, oferta, fechaPostulacion, estado)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra las Candidatura recibidas en sus ofertas (sin borradores)
+    con estado actual y disponibilidad de CV autorizado
+    end note
+}
+
+abrirCandidaturas -[#green]-> CANDIDATURAS_ABIERTO
+note on link
+listado de candidaturas abierto
+end note
+@enduml

@@ -1,0 +1,41 @@
+@startuml abrirOferta
+skinparam linetype polyline
+
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTO
+
+OFERTAS_ABIERTO -[#green]-> abrirOferta
+note on link
+<b>Alumni</b>, <b>Empresa</b> o <b>Administrador</b> selecciona una oferta de empleo
+end note
+
+state abrirOferta as "abrirOferta()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra detalle de OfertaEmpleo (puesto, ubicacion, contrato, rangoSalarial, estado)
+    y empresa ofertante con opción de presentar candidatura
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra detalle de su oferta, motivo de rechazo si aplica y acceso a candidaturas recibidas
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra detalle completo de la oferta y empresa para aprobar/publicar o rechazar
+    end note
+}
+
+abrirOferta -[#green]-> OFERTA_ABIERTO
+note on link
+detalle de oferta abierto
+end note
+@enduml

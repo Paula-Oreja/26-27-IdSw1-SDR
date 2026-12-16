@@ -1,0 +1,57 @@
+@startuml unirseAComunidad
+skinparam linetype polyline
+
+state COMUNIDAD_ABIERTO
+state COMUNIDAD_ABIERTO_SALIDA as "COMUNIDAD_ABIERTO"
+
+COMUNIDAD_ABIERTO -[#green]-> unirseAComunidad
+note on link
+<b>Alumni</b> solicita unirse a la comunidad
+end note
+
+state unirseAComunidad as "unirseAComunidad()" {
+    state c <<choice>>
+    state " " as ConfirmandoUnion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoUnion
+    note on link
+    [Alumni aún no pertenece a ComunidadAlumni]
+    <b>Sistema</b> presenta normas de la comunidad y datos (nombre, ambito)
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Alumni ya es miembro de la comunidad]
+    <b>Sistema</b> informa que ya pertenece a esta comunidad
+    end note
+
+    ConfirmandoUnion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma la adhesión
+    <b>Sistema</b> registra pertenencia y actualiza miembrosActivos
+    end note
+
+    ConfirmandoUnion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+unirseAComunidad -[#green]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+Alumni asociado a ComunidadAlumni; miembrosActivos incrementado
+end note
+
+unirseAComunidad -[#red]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+unirseAComunidad -[#blue]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

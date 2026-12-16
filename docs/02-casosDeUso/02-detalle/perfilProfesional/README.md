@@ -25,6 +25,7 @@ Gestión del perfil profesional propio del Alumni, su historial de experiencia l
 
 | Caso de Uso | Actor(es) | Operación CRUD | Descripción |
 | :--- | :--- | :---: | :--- |
+| `abrirPerfiles()` | Administrador | `[Leer]` | Muestra el listado de perfiles profesionales para supervisión y verificación (`PERFILES_ABIERTO`). |
 | `abrirPerfil()` | Alumni, Administrador | `[Leer]` | Accede a la vista del perfil profesional (`PERFIL_ABIERTO`). |
 | `editarPerfilPropio()` | Alumni | `[Actualizar]` | Actualiza titular, idiomas, intereses y ubicación del perfil profesional propio. |
 | `anadirExperiencia()` | Alumni | `[Crear]` | Registra una nueva `ExperienciaLaboral` asociada al perfil profesional. |
@@ -33,15 +34,87 @@ Gestión del perfil profesional propio del Alumni, su historial de experiencia l
 | `reactivarPerfil()` | Alumni | `[Actualizar]` | Reactiva un perfil inactivo devolviéndolo a su estado previo (`Verificado` o `Incompleto`). |
 | `verificarPerfil()` | Administrador | `[Leer / Actualizar]` | Revisa la información completada por el Alumni y marca el perfil como `Verificado` o solicita correcciones. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirPerfiles()`
 
 <div align="center">
 
-![Especificación - Perfil Profesional](./especificacion.svg)
+![Especificación - abrirPerfiles()](./especificaciones/abrirPerfiles.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirPerfiles()`](./especificaciones/abrirPerfiles.puml)
+
+### `abrirPerfil()`
+
+<div align="center">
+
+![Especificación - abrirPerfil()](./especificaciones/abrirPerfil.svg)
+
+</div>
+
+- [Código PlantUML — `abrirPerfil()`](./especificaciones/abrirPerfil.puml)
+
+### `editarPerfilPropio()`
+
+<div align="center">
+
+![Especificación - editarPerfilPropio()](./especificaciones/editarPerfilPropio.svg)
+
+</div>
+
+- [Código PlantUML — `editarPerfilPropio()`](./especificaciones/editarPerfilPropio.puml)
+
+### `anadirExperiencia()`
+
+<div align="center">
+
+![Especificación - anadirExperiencia()](./especificaciones/anadirExperiencia.svg)
+
+</div>
+
+- [Código PlantUML — `anadirExperiencia()`](./especificaciones/anadirExperiencia.puml)
+
+### `eliminarExperiencia()`
+
+<div align="center">
+
+![Especificación - eliminarExperiencia()](./especificaciones/eliminarExperiencia.svg)
+
+</div>
+
+- [Código PlantUML — `eliminarExperiencia()`](./especificaciones/eliminarExperiencia.puml)
+
+### `desactivarPerfil()`
+
+<div align="center">
+
+![Especificación - desactivarPerfil()](./especificaciones/desactivarPerfil.svg)
+
+</div>
+
+- [Código PlantUML — `desactivarPerfil()`](./especificaciones/desactivarPerfil.puml)
+
+### `reactivarPerfil()`
+
+<div align="center">
+
+![Especificación - reactivarPerfil()](./especificaciones/reactivarPerfil.svg)
+
+</div>
+
+- [Código PlantUML — `reactivarPerfil()`](./especificaciones/reactivarPerfil.puml)
+
+### `verificarPerfil()`
+
+<div align="center">
+
+![Especificación - verificarPerfil()](./especificaciones/verificarPerfil.svg)
+
+</div>
+
+- [Código PlantUML — `verificarPerfil()`](./especificaciones/verificarPerfil.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

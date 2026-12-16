@@ -1,0 +1,69 @@
+@startuml editarPropuestaEvento
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> editarPropuestaEvento
+note on link
+<b>Alumni</b> solicita modificar una propuesta de evento rechazada
+end note
+
+state editarPropuestaEvento as "editarPropuestaEvento()" {
+    state cPre <<choice>>
+    state " " as EditandoPropuesta
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoPropuesta
+    note on link
+    [Alumni es proponente y Evento.estado == Rechazado]
+    <b>Sistema</b> presenta motivo del rechazo y datos actuales (titulo, modalidad, fecha, aforo)
+    <b>Sistema</b> permite solicitar reenviar a revisión / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [no es proponente o Evento.estado != Rechazado]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se editan propuestas en estado Rechazado)
+    end note
+
+    EditandoPropuesta -[#green]-> cVal
+    note on link
+    <b>Alumni</b> corrige la propuesta y solicita reenviar a revisión
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> pasa Evento de Rechazado a Propuesto y luego a EnRevision
+    end note
+
+    cVal -[#red]-> EditandoPropuesta
+    note on link
+    [datos inválidos o fecha incorrecta]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoPropuesta -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+editarPropuestaEvento -[#green]-> EVENTO_ABIERTO_SALIDA
+note on link
+Evento Rechazado -> Propuesto -> EnRevision
+end note
+
+editarPropuestaEvento -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+editarPropuestaEvento -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

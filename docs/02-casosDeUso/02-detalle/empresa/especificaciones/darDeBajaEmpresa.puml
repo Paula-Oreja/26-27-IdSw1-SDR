@@ -1,0 +1,77 @@
+@startuml darDeBajaEmpresa
+skinparam linetype polyline
+
+state EMPRESA_ABIERTO
+state SESION_CERRADA
+state EMPRESAS_ABIERTO
+state EMPRESA_ABIERTO_SALIDA as "EMPRESA_ABIERTO"
+
+EMPRESA_ABIERTO -[#green]-> darDeBajaEmpresa
+note on link
+<b>Empresa</b> o <b>Administrador</b> solicita dar de baja la empresa
+end note
+
+state darDeBajaEmpresa as "darDeBajaEmpresa()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoBaja
+    state cRol <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoBaja
+    note on link
+    [(rol == Empresa y estado == Validada o Rechazada)
+    o (rol == Administrador y estado == Suspendida)]
+    <b>Sistema</b> presenta advertencia de baja definitiva y cierre de ofertas activas
+    <b>Sistema</b> permite solicitar confirmar baja / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [estado no válido para baja según el rol]
+    <b>Sistema</b> presenta mensaje de bloqueo explicando el motivo
+    end note
+
+    ConfirmandoBaja -[#green]-> cRol
+    note on link
+    <b>Actor</b> confirma la baja definitiva
+    end note
+
+    cRol -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> pasa Empresa a Inactiva (o descarta si Rechazada) y cierra sesión activa
+    end note
+
+    cRol -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> pasa Empresa Suspendida a Inactiva y notifica baja definitiva
+    end note
+
+    ConfirmandoBaja -[#blue]-> [*]
+    note on link
+    <b>Actor</b> solicita cancelar baja
+    end note
+}
+
+darDeBajaEmpresa -[#green]-> SESION_CERRADA
+note on link
+Empresa Validada -> Inactiva (baja voluntaria); sesión cerrada
+end note
+
+darDeBajaEmpresa -[#green]-> EMPRESAS_ABIERTO
+note on link
+Empresa Suspendida -> Inactiva (baja definitiva por Administrador)
+end note
+
+darDeBajaEmpresa -[#red]-> EMPRESA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+darDeBajaEmpresa -[#blue]-> EMPRESA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

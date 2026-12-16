@@ -1,0 +1,75 @@
+@startuml inscribirseEnEvento
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> inscribirseEnEvento
+note on link
+<b>Alumni</b> solicita inscribirse en el evento
+end note
+
+state inscribirseEnEvento as "inscribirseEnEvento()" {
+    state cPre <<choice>>
+    state " " as SolicitandoAutorizacion
+    state cAuth <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> SolicitandoAutorizacion
+    note on link
+    [Evento.estado == Publicado, plazas disponibles y Alumni no inscrito]
+    <b>Sistema</b> ejecuta <<include>> otorgarAutorizacion()
+    <b>Sistema</b> solicita consentimiento (finalidad: imagen y asistencia en evento)
+    <b>Sistema</b> permite solicitar aceptar y confirmar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Evento.estado != Publicado, aforo completo o ya inscrito]
+    <b>Sistema</b> presenta mensaje de bloqueo (evento cerrado o sin plazas)
+    end note
+
+    SolicitandoAutorizacion -[#green]-> cAuth
+    note on link
+    <b>Alumni</b> responde a la solicitud de autorización de datos
+    end note
+
+    cAuth -[#green]-> [*]
+    note on link
+    [AutorizacionDatos Pendiente -> Otorgada]
+    <b>Sistema</b> registra participación del Alumni y confirma inscripción al evento
+    end note
+
+    cAuth -[#orange]-> [*]
+    note on link
+    [autorización denegada (Pendiente -> Rechazada)]
+    <b>Sistema</b> cancela inscripción por falta de consentimiento obligatorio
+    end note
+
+    SolicitandoAutorizacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar inscripción
+    end note
+}
+
+inscribirseEnEvento -[#green]-> EVENTO_ABIERTO_SALIDA
+note on link
+AutorizacionDatos -> Otorgada; inscripción confirmada (si se llena aforo: Evento -> Cerrado)
+end note
+
+inscribirseEnEvento -[#orange]-> EVENTO_ABIERTO_SALIDA
+note on link
+autorización denegada; sin inscripción
+end note
+
+inscribirseEnEvento -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+inscribirseEnEvento -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

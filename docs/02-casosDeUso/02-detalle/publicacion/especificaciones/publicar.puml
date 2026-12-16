@@ -1,0 +1,57 @@
+@startuml publicar
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> publicar
+note on link
+<b>Alumni</b> solicita publicar su borrador en la comunidad
+end note
+
+state publicar as "publicar()" {
+    state c <<choice>>
+    state " " as ConfirmandoPublicacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoPublicacion
+    note on link
+    [Alumni es autor y Publicacion.estado == Borrador]
+    <b>Sistema</b> muestra vista previa y advierte que será visible en ComunidadAlumni
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [no es autor o Publicacion.estado != Borrador]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoPublicacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma publicación
+    <b>Sistema</b> actualiza fecha y cambia Publicacion a estado Publicada
+    end note
+
+    ConfirmandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+publicar -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion Borrador -> Publicada; visible en comunidad
+end note
+
+publicar -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+publicar -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

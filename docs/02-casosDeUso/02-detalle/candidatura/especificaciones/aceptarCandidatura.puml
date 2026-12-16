@@ -1,0 +1,58 @@
+@startuml aceptarCandidatura
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURAS_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> aceptarCandidatura
+note on link
+<b>Empresa</b> solicita aceptar la candidatura y emitir oferta final
+end note
+
+state aceptarCandidatura as "aceptarCandidatura()" {
+    state c <<choice>>
+    state " " as ConfirmandoAceptacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoAceptacion
+    note on link
+    [Candidatura.estado == EnEntrevista]
+    <b>Sistema</b> presenta resumen del candidato y solicita confirmación de selección final
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura.estado != EnEntrevista]
+    <b>Sistema</b> presenta mensaje de bloqueo (requiere estado EnEntrevista)
+    end note
+
+    ConfirmandoAceptacion -[#green]-> [*]
+    note on link
+    <b>Empresa</b> confirma aceptación de candidatura
+    <b>Sistema</b> cambia Candidatura a Seleccionada y notifica selección al Alumni
+    end note
+
+    ConfirmandoAceptacion -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+aceptarCandidatura -[#green]-> CANDIDATURAS_ABIERTO
+note on link
+Candidatura EnEntrevista -> Seleccionada
+end note
+
+aceptarCandidatura -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+aceptarCandidatura -[#blue]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

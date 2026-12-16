@@ -1,0 +1,74 @@
+@startuml verificarPerfil
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> verificarPerfil
+note on link
+<b>Administrador</b> solicita verificar un perfil profesional
+end note
+
+state verificarPerfil as "verificarPerfil()" {
+    state cPre <<choice>>
+    state " " as RevisandoPerfil
+    state cDec <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> RevisandoPerfil
+    note on link
+    [PerfilProfesional.estado == Completo]
+    <b>Sistema</b> presenta datos del perfil, ExperienciaLaboral, Titulacion y Curriculum
+    <b>Sistema</b> permite solicitar verificar / solicitar correcciones / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [PerfilProfesional.estado != Completo]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se verifican perfiles en estado Completo)
+    end note
+
+    RevisandoPerfil -[#green]-> cDec
+    note on link
+    <b>Administrador</b> comunica su decisión de verificación
+    end note
+
+    cDec -[#green]-> [*]
+    note on link
+    [información verificada correctamente]
+    <b>Sistema</b> cambia PerfilProfesional a estado Verificado y notifica al Alumni
+    end note
+
+    cDec -[#orange]-> [*]
+    note on link
+    [requiere correcciones con motivo indicado]
+    <b>Sistema</b> devuelve PerfilProfesional a estado Incompleto y notifica correcciones al Alumni
+    end note
+
+    RevisandoPerfil -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar revisión
+    end note
+}
+
+verificarPerfil -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Completo -> Verificado
+end note
+
+verificarPerfil -[#orange]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Completo -> Incompleto (correcciones solicitadas)
+end note
+
+verificarPerfil -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+verificarPerfil -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

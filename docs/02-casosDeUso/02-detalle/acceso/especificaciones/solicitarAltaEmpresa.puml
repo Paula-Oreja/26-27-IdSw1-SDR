@@ -1,0 +1,56 @@
+@startuml solicitarAltaEmpresa
+skinparam linetype polyline
+
+state SESION_CERRADA
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+
+SESION_CERRADA -[#green]-> solicitarAltaEmpresa
+note on link
+<b>UsuarioNoLogueado</b> solicita alta de empresa colaboradora
+end note
+
+state solicitarAltaEmpresa as "solicitarAltaEmpresa()" {
+    state " " as IntroduciendoDatosEmpresa
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoDatosEmpresa
+    note on link
+    <b>Sistema</b> presenta formulario de alta (nombre, cif, sector, ubicacion, web y documentación)
+    <b>Sistema</b> permite solicitar enviar solicitud / cancelar
+    end note
+
+    IntroduciendoDatosEmpresa -[#green]-> c
+    note on link
+    <b>UsuarioNoLogueado</b> introduce datos corporativos y documentación
+    <b>UsuarioNoLogueado</b> solicita enviar solicitud
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos y CIF no registrado]
+    <b>Sistema</b> registra Empresa en estado Registrada y la pasa a PendienteValidacion
+    <b>Sistema</b> notifica al Administrador la nueva empresa pendiente de validación
+    end note
+
+    c -[#red]-> IntroduciendoDatosEmpresa
+    note on link
+    [datos inválidos, incompletos o CIF duplicado]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    IntroduciendoDatosEmpresa -[#blue]-> [*]
+    note on link
+    <b>UsuarioNoLogueado</b> solicita cancelar
+    end note
+}
+
+solicitarAltaEmpresa -[#green]-> SESION_CERRADA_SALIDA
+note on link
+Empresa [*] -> Registrada -> PendienteValidacion; self-loop sin sesión
+end note
+
+solicitarAltaEmpresa -[#blue]-> SESION_CERRADA_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

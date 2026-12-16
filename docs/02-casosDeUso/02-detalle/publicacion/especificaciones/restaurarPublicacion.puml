@@ -1,0 +1,57 @@
+@startuml restaurarPublicacion
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> restaurarPublicacion
+note on link
+<b>Administrador</b> solicita restaurar una publicación oculta
+end note
+
+state restaurarPublicacion as "restaurarPublicacion()" {
+    state c <<choice>>
+    state " " as ConfirmandoRestauracion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoRestauracion
+    note on link
+    [Publicacion.estado == Oculta]
+    <b>Sistema</b> muestra el contenido y advierte que volverá a ser visible en la comunidad
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Publicacion.estado != Oculta]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se restauran publicaciones Oculta)
+    end note
+
+    ConfirmandoRestauracion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma restauración
+    <b>Sistema</b> cambia Publicacion a Publicada y notifica al autor
+    end note
+
+    ConfirmandoRestauracion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+restaurarPublicacion -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion Oculta -> Publicada; visible nuevamente
+end note
+
+restaurarPublicacion -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+restaurarPublicacion -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

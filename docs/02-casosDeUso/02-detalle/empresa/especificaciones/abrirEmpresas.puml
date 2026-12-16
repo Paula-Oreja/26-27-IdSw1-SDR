@@ -1,0 +1,30 @@
+@startuml abrirEmpresas
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state EMPRESA_ABIERTO
+state EMPRESAS_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirEmpresas
+note on link
+<b>Administrador</b> solicita abrir la gestión de empresas
+end note
+
+EMPRESA_ABIERTO -[#green]-> abrirEmpresas
+note on link
+<b>Administrador</b> solicita volver al listado de empresas
+end note
+
+state abrirEmpresas as "abrirEmpresas()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra el listado de Empresa
+    (nombre, cif, sector, ubicacion, web, estado: Registrada, PendienteValidacion, Validada, Rechazada, Suspendida, Inactiva)
+    end note
+}
+
+abrirEmpresas -[#green]-> EMPRESAS_ABIERTO
+note on link
+listado de empresas abierto
+end note
+@enduml

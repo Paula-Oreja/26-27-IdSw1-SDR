@@ -1,0 +1,57 @@
+@startuml renovarAutorizacion
+skinparam linetype polyline
+
+state AUTORIZACIONES_ABIERTO
+state AUTORIZACIONES_ABIERTO_SALIDA as "AUTORIZACIONES_ABIERTO"
+
+AUTORIZACIONES_ABIERTO -[#green]-> renovarAutorizacion
+note on link
+<b>Alumni</b> solicita renovar una autorización expirada
+end note
+
+state renovarAutorizacion as "renovarAutorizacion()" {
+    state c <<choice>>
+    state " " as ConfirmandoRenovacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoRenovacion
+    note on link
+    [AutorizacionDatos.estado == Expirada]
+    <b>Sistema</b> presenta finalidad, datos y nueva vigencia propuesta
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [AutorizacionDatos.estado != Expirada]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se renuevan autorizaciones Expirada)
+    end note
+
+    ConfirmandoRenovacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma renovación
+    <b>Sistema</b> actualiza fecha y vigencia; AutorizacionDatos pasa a Otorgada
+    end note
+
+    ConfirmandoRenovacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+renovarAutorizacion -[#green]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+AutorizacionDatos Expirada -> Otorgada; vigencia renovada
+end note
+
+renovarAutorizacion -[#red]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+renovarAutorizacion -[#blue]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

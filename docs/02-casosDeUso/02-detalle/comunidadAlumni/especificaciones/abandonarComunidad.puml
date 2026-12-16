@@ -1,0 +1,57 @@
+@startuml abandonarComunidad
+skinparam linetype polyline
+
+state COMUNIDAD_ABIERTO
+state COMUNIDAD_ABIERTO_SALIDA as "COMUNIDAD_ABIERTO"
+
+COMUNIDAD_ABIERTO -[#green]-> abandonarComunidad
+note on link
+<b>Alumni</b> solicita abandonar la comunidad
+end note
+
+state abandonarComunidad as "abandonarComunidad()" {
+    state c <<choice>>
+    state " " as ConfirmandoBaja
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoBaja
+    note on link
+    [Alumni pertenece actualmente a ComunidadAlumni]
+    <b>Sistema</b> presenta advertencia de baja de la comunidad
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Alumni no es miembro de la comunidad]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoBaja -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma baja de la comunidad
+    <b>Sistema</b> elimina la pertenencia y actualiza miembrosActivos
+    end note
+
+    ConfirmandoBaja -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+abandonarComunidad -[#green]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+baja de ComunidadAlumni registrada; miembrosActivos decrementado
+end note
+
+abandonarComunidad -[#red]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+abandonarComunidad -[#blue]-> COMUNIDAD_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -1,0 +1,76 @@
+@startuml presentarCandidatura
+skinparam linetype polyline
+
+state OFERTA_ABIERTO
+state CANDIDATURA_ABIERTO
+state OFERTA_ABIERTO_SALIDA as "OFERTA_ABIERTO"
+
+OFERTA_ABIERTO -[#green]-> presentarCandidatura
+note on link
+<b>Alumni</b> solicita presentar candidatura a la oferta
+end note
+
+state presentarCandidatura as "presentarCandidatura()" {
+    state cPre <<choice>>
+    state " " as PreparandoBorrador
+    state cAuth <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> PreparandoBorrador
+    note on link
+    [OfertaEmpleo.estado == Publicada, Curriculum Cargado/Actualizado y sin candidatura activa]
+    <b>Sistema</b> crea Candidatura en estado Borrador y adjunta Curriculum
+    <b>Sistema</b> ejecuta <<include>> otorgarAutorizacion() (finalidad: envío de CV en candidatura)
+    <b>Sistema</b> permite solicitar confirmar postulación / guardar borrador / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [oferta no Publicada, sin CV cargado o candidatura activa duplicada]
+    <b>Sistema</b> presenta mensaje de bloqueo explicando el motivo
+    end note
+
+    PreparandoBorrador -[#green]-> cAuth
+    note on link
+    <b>Alumni</b> acepta consentimiento de datos y solicita confirmar postulación
+    end note
+
+    cAuth -[#green]-> [*]
+    note on link
+    [cvAdjunto == true y AutorizacionDatos -> Otorgada (consentimientoAceptado == true)]
+    <b>Sistema</b> pasa Candidatura de Borrador a Enviada y notifica a la Empresa
+    end note
+
+    cAuth -[#orange]-> [*]
+    note on link
+    [autorización denegada (Pendiente -> Rechazada)]
+    <b>Sistema</b> mantiene Candidatura en Borrador sin enviar datos a la Empresa
+    end note
+
+    PreparandoBorrador -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+presentarCandidatura -[#green]-> CANDIDATURA_ABIERTO
+note on link
+Candidatura [*] -> Borrador -> Enviada; AutorizacionDatos -> Otorgada
+end note
+
+presentarCandidatura -[#orange]-> CANDIDATURA_ABIERTO
+note on link
+Candidatura permanece en Borrador (consentimiento denegado)
+end note
+
+presentarCandidatura -[#red]-> OFERTA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+presentarCandidatura -[#blue]-> OFERTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

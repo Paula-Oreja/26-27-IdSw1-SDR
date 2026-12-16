@@ -1,0 +1,67 @@
+@startuml iniciarSesion
+skinparam linetype polyline
+
+state SESION_CERRADA
+state INICIO_ABIERTO
+state SISTEMA_DISPONIBLE
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+
+SESION_CERRADA -[#green]-> iniciarSesion
+note on link
+<b>UsuarioNoLogueado</b> introduce credenciales
+end note
+
+state iniciarSesion as "iniciarSesion()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [credenciales válidas y cuenta activa como Alumni o Empresa validada]
+    <b>Sistema</b> identifica el rol (Alumni o Empresa)
+    <b>Sistema</b> presenta la pantalla de inicio del rol identificado
+    <b>punto de extensión:</b> tras validación exitosa
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [credenciales válidas y cuenta activa como Administrador]
+    <b>Sistema</b> identifica el rol (Administrador)
+    <b>Sistema</b> presenta el panel de administración
+    <b>punto de extensión:</b> tras validación exitosa
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [credenciales incorrectas]
+    <b>Sistema</b> presenta mensaje de credenciales inválidas
+    end note
+
+    c -[#orange]-> [*]
+    note on link
+    [cuenta inactiva, suspendida o empresa pendiente de validación]
+    <b>Sistema</b> presenta mensaje de cuenta no autorizada o pendiente de validación
+    end note
+}
+
+iniciarSesion -[#green]-> INICIO_ABIERTO
+note on link
+rol == Alumni o rol == Empresa
+end note
+
+iniciarSesion -[#green]-> SISTEMA_DISPONIBLE
+note on link
+rol == Administrador
+end note
+
+iniciarSesion -[#red]-> SESION_CERRADA_SALIDA
+note on link
+credenciales inválidas, self-loop
+end note
+
+iniciarSesion -[#orange]-> SESION_CERRADA_SALIDA
+note on link
+cuenta no autorizada, self-loop
+end note
+@enduml

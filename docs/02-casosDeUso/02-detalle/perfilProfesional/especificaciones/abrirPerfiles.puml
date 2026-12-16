@@ -1,0 +1,30 @@
+@startuml abrirPerfiles
+skinparam linetype polyline
+
+state SISTEMA_DISPONIBLE
+state PERFIL_ABIERTO
+state PERFILES_ABIERTO
+
+SISTEMA_DISPONIBLE -[#green]-> abrirPerfiles
+note on link
+<b>Administrador</b> solicita abrir la gestión de perfiles profesionales
+end note
+
+PERFIL_ABIERTO -[#green]-> abrirPerfiles
+note on link
+<b>Administrador</b> solicita volver al listado de perfiles profesionales
+end note
+
+state abrirPerfiles as "abrirPerfiles()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra el listado de PerfilProfesional con datos de Alumni y estado
+    (Incompleto, Completo, Verificado, Inactivo), priorizando perfiles Completo para verificación
+    end note
+}
+
+abrirPerfiles -[#green]-> PERFILES_ABIERTO
+note on link
+listado de perfiles profesionales abierto
+end note
+@enduml

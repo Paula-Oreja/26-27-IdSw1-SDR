@@ -1,0 +1,57 @@
+@startuml revocarAutorizacion
+skinparam linetype polyline
+
+state AUTORIZACIONES_ABIERTO
+state AUTORIZACIONES_ABIERTO_SALIDA as "AUTORIZACIONES_ABIERTO"
+
+AUTORIZACIONES_ABIERTO -[#green]-> revocarAutorizacion
+note on link
+<b>Alumni</b> solicita revocar una autorización de datos vigente
+end note
+
+state revocarAutorizacion as "revocarAutorizacion()" {
+    state c <<choice>>
+    state " " as ConfirmandoRevocacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoRevocacion
+    note on link
+    [AutorizacionDatos.estado == Otorgada]
+    <b>Sistema</b> presenta finalidad, datos y advertencia de revocación de acceso a terceros
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [AutorizacionDatos.estado != Otorgada]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se revocan autorizaciones Otorgada)
+    end note
+
+    ConfirmandoRevocacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma revocación
+    <b>Sistema</b> cambia AutorizacionDatos a Revocada y bloquea acceso posterior a los datos
+    end note
+
+    ConfirmandoRevocacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar revocación
+    end note
+}
+
+revocarAutorizacion -[#green]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+AutorizacionDatos Otorgada -> Revocada; acceso revocado
+end note
+
+revocarAutorizacion -[#red]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+revocarAutorizacion -[#blue]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -17,6 +17,7 @@ Administrador -- abrirPanelAdministracion
 abrirPanelAdministracion ..> iniciarSesion : <<extend>>\n(condición: rol == Administrador)\n(punto: tras validación exitosa)
 
 package PerfilProfesional {
+    usecase abrirPerfiles as "abrirPerfiles()"
     usecase abrirPerfil as "abrirPerfil()"
     usecase verificarPerfil as "verificarPerfil()"
 }
@@ -56,6 +57,7 @@ package OfertaEmpleo {
 }
 
 ' Lado izquierdo del actor (Ámbito Social)
+abrirPerfiles -- Administrador
 abrirPerfil -- Administrador
 verificarPerfil -- Administrador
 

@@ -1,0 +1,69 @@
+@startuml reportarContenido
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> reportarContenido
+note on link
+<b>Alumni</b> solicita reportar contenido inapropiado
+end note
+
+state reportarContenido as "reportarContenido()" {
+    state cPre <<choice>>
+    state " " as IntroduciendoMotivo
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> IntroduciendoMotivo
+    note on link
+    [Publicacion.estado == Publicada]
+    <b>Sistema</b> presenta formulario de motivo del reporte
+    <b>Sistema</b> permite solicitar enviar reporte / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Publicacion.estado != Publicada]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se reportan publicaciones Publicada)
+    end note
+
+    IntroduciendoMotivo -[#green]-> cVal
+    note on link
+    <b>Alumni</b> indica motivo y solicita enviar reporte
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia Publicacion a EnModeracion y notifica al Administrador
+    end note
+
+    cVal -[#red]-> IntroduciendoMotivo
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    IntroduciendoMotivo -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+reportarContenido -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion Publicada -> EnModeracion
+end note
+
+reportarContenido -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+reportarContenido -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

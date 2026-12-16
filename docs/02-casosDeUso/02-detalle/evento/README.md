@@ -35,15 +35,97 @@ Propuesta, revisión, publicación, cancelación e inscripción de Alumni a even
 | `rechazarEvento()` | Administrador | `[Leer / Actualizar]` | Rechaza una propuesta de evento indicando motivo (`Rechazado`). |
 | `cancelarEvento()` | Administrador | `[Eliminar]` | Cancela un evento publicado o cerrado (`Cancelado`). |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirEventos()`
 
 <div align="center">
 
-![Especificación - Evento](./especificacion.svg)
+![Especificación - abrirEventos()](./especificaciones/abrirEventos.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirEventos()`](./especificaciones/abrirEventos.puml)
+
+### `abrirEvento()`
+
+<div align="center">
+
+![Especificación - abrirEvento()](./especificaciones/abrirEvento.svg)
+
+</div>
+
+- [Código PlantUML — `abrirEvento()`](./especificaciones/abrirEvento.puml)
+
+### `proponerEvento()`
+
+<div align="center">
+
+![Especificación - proponerEvento()](./especificaciones/proponerEvento.svg)
+
+</div>
+
+- [Código PlantUML — `proponerEvento()`](./especificaciones/proponerEvento.puml)
+
+### `editarPropuestaEvento()`
+
+<div align="center">
+
+![Especificación - editarPropuestaEvento()](./especificaciones/editarPropuestaEvento.svg)
+
+</div>
+
+- [Código PlantUML — `editarPropuestaEvento()`](./especificaciones/editarPropuestaEvento.puml)
+
+### `inscribirseEnEvento()`
+
+<div align="center">
+
+![Especificación - inscribirseEnEvento()](./especificaciones/inscribirseEnEvento.svg)
+
+</div>
+
+- [Código PlantUML — `inscribirseEnEvento()`](./especificaciones/inscribirseEnEvento.puml)
+
+### `cancelarInscripcion()`
+
+<div align="center">
+
+![Especificación - cancelarInscripcion()](./especificaciones/cancelarInscripcion.svg)
+
+</div>
+
+- [Código PlantUML — `cancelarInscripcion()`](./especificaciones/cancelarInscripcion.puml)
+
+### `aprobarYPublicarEvento()`
+
+<div align="center">
+
+![Especificación - aprobarYPublicarEvento()](./especificaciones/aprobarYPublicarEvento.svg)
+
+</div>
+
+- [Código PlantUML — `aprobarYPublicarEvento()`](./especificaciones/aprobarYPublicarEvento.puml)
+
+### `rechazarEvento()`
+
+<div align="center">
+
+![Especificación - rechazarEvento()](./especificaciones/rechazarEvento.svg)
+
+</div>
+
+- [Código PlantUML — `rechazarEvento()`](./especificaciones/rechazarEvento.puml)
+
+### `cancelarEvento()`
+
+<div align="center">
+
+![Especificación - cancelarEvento()](./especificaciones/cancelarEvento.svg)
+
+</div>
+
+- [Código PlantUML — `cancelarEvento()`](./especificaciones/cancelarEvento.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

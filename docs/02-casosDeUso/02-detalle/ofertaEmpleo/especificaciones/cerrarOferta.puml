@@ -1,0 +1,74 @@
+@startuml cerrarOferta
+skinparam linetype polyline
+
+state OFERTA_ABIERTO
+state OFERTA_ABIERTO_SALIDA as "OFERTA_ABIERTO"
+
+OFERTA_ABIERTO -[#green]-> cerrarOferta
+note on link
+<b>Empresa</b> solicita cerrar o descartar la oferta de empleo
+end note
+
+state cerrarOferta as "cerrarOferta()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoCierre
+    state cEst <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoCierre
+    note on link
+    [OfertaEmpleo.estado == Publicada o Rechazada]
+    <b>Sistema</b> advierte que dejará de admitir candidaturas (o descartará la propuesta)
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [OfertaEmpleo.estado != Publicada y != Rechazada]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando el estado actual
+    end note
+
+    ConfirmandoCierre -[#green]-> cEst
+    note on link
+    <b>Empresa</b> confirma el cierre o descarte
+    end note
+
+    cEst -[#green]-> [*]
+    note on link
+    [estado == Publicada]
+    <b>Sistema</b> cambia OfertaEmpleo a Cerrada (sin edición ni nuevas candidaturas)
+    end note
+
+    cEst -[#orange]-> [*]
+    note on link
+    [estado == Rechazada]
+    <b>Sistema</b> descarta definitivamente la propuesta (Rechazada -> [*])
+    end note
+
+    ConfirmandoCierre -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+cerrarOferta -[#green]-> OFERTA_ABIERTO_SALIDA
+note on link
+OfertaEmpleo Publicada -> Cerrada
+end note
+
+cerrarOferta -[#orange]-> OFERTA_ABIERTO_SALIDA
+note on link
+OfertaEmpleo Rechazada -> [*] (propuesta descartada)
+end note
+
+cerrarOferta -[#red]-> OFERTA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+cerrarOferta -[#blue]-> OFERTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

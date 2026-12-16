@@ -34,15 +34,87 @@ Gestión de la ficha de empresa colaboradora y control administrativo de validac
 | `reactivarEmpresa()` | Administrador | `[Actualizar]` | Reactiva una empresa suspendida devolviéndola a `Validada`. |
 | `darDeBajaEmpresa()` | Empresa, Administrador | `[Eliminar]` | Da de baja la empresa (baja voluntaria o definitiva por administración -> `Inactiva`). |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirEmpresas()`
 
 <div align="center">
 
-![Especificación - Empresa](./especificacion.svg)
+![Especificación - abrirEmpresas()](./especificaciones/abrirEmpresas.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirEmpresas()`](./especificaciones/abrirEmpresas.puml)
+
+### `abrirEmpresa()`
+
+<div align="center">
+
+![Especificación - abrirEmpresa()](./especificaciones/abrirEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `abrirEmpresa()`](./especificaciones/abrirEmpresa.puml)
+
+### `editarEmpresa()`
+
+<div align="center">
+
+![Especificación - editarEmpresa()](./especificaciones/editarEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `editarEmpresa()`](./especificaciones/editarEmpresa.puml)
+
+### `validarEmpresa()`
+
+<div align="center">
+
+![Especificación - validarEmpresa()](./especificaciones/validarEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `validarEmpresa()`](./especificaciones/validarEmpresa.puml)
+
+### `rechazarEmpresa()`
+
+<div align="center">
+
+![Especificación - rechazarEmpresa()](./especificaciones/rechazarEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `rechazarEmpresa()`](./especificaciones/rechazarEmpresa.puml)
+
+### `suspenderEmpresa()`
+
+<div align="center">
+
+![Especificación - suspenderEmpresa()](./especificaciones/suspenderEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `suspenderEmpresa()`](./especificaciones/suspenderEmpresa.puml)
+
+### `reactivarEmpresa()`
+
+<div align="center">
+
+![Especificación - reactivarEmpresa()](./especificaciones/reactivarEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `reactivarEmpresa()`](./especificaciones/reactivarEmpresa.puml)
+
+### `darDeBajaEmpresa()`
+
+<div align="center">
+
+![Especificación - darDeBajaEmpresa()](./especificaciones/darDeBajaEmpresa.svg)
+
+</div>
+
+- [Código PlantUML — `darDeBajaEmpresa()`](./especificaciones/darDeBajaEmpresa.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

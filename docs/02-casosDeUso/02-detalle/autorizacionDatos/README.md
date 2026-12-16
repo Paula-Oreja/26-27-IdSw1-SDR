@@ -31,15 +31,57 @@ Gestión granular de consentimientos expresos otorgados por el Alumni para compa
 | `revocarAutorizacion()` | Alumni | `[Eliminar]` | Revoca una autorización vigente y bloquea el acceso posterior de terceros a los datos. |
 | `renovarAutorizacion()` | Alumni | `[Actualizar]` | Renueva la vigencia de una autorización expirada o vuelve a conceder una revocada. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirAutorizaciones()`
 
 <div align="center">
 
-![Especificación - Autorización de Datos](./especificacion.svg)
+![Especificación - abrirAutorizaciones()](./especificaciones/abrirAutorizaciones.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirAutorizaciones()`](./especificaciones/abrirAutorizaciones.puml)
+
+### `otorgarAutorizacion()`
+
+<div align="center">
+
+![Especificación - otorgarAutorizacion()](./especificaciones/otorgarAutorizacion.svg)
+
+</div>
+
+- [Código PlantUML — `otorgarAutorizacion()`](./especificaciones/otorgarAutorizacion.puml)
+
+### `denegarAutorizacion()`
+
+<div align="center">
+
+![Especificación - denegarAutorizacion()](./especificaciones/denegarAutorizacion.svg)
+
+</div>
+
+- [Código PlantUML — `denegarAutorizacion()`](./especificaciones/denegarAutorizacion.puml)
+
+### `revocarAutorizacion()`
+
+<div align="center">
+
+![Especificación - revocarAutorizacion()](./especificaciones/revocarAutorizacion.svg)
+
+</div>
+
+- [Código PlantUML — `revocarAutorizacion()`](./especificaciones/revocarAutorizacion.puml)
+
+### `renovarAutorizacion()`
+
+<div align="center">
+
+![Especificación - renovarAutorizacion()](./especificaciones/renovarAutorizacion.svg)
+
+</div>
+
+- [Código PlantUML — `renovarAutorizacion()`](./especificaciones/renovarAutorizacion.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

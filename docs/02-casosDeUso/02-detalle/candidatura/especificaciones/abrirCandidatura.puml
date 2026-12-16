@@ -1,0 +1,36 @@
+@startuml abrirCandidatura
+skinparam linetype polyline
+
+state CANDIDATURAS_ABIERTO
+state CANDIDATURA_ABIERTO
+
+CANDIDATURAS_ABIERTO -[#green]-> abrirCandidatura
+note on link
+<b>Alumni</b> o <b>Empresa</b> selecciona una candidatura
+end note
+
+state abrirCandidatura as "abrirCandidatura()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra detalle de la Candidatura propia (id, fechaPostulacion, cvAdjunto,
+    consentimientoAceptado, estado) y opción de cancelar borrador o retirar candidatura
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra detalle de la Candidatura recibida, perfil y CV (si AutorizacionDatos == Otorgada)
+    con acciones de revisión, preselección, aceptación o descarte
+    end note
+}
+
+abrirCandidatura -[#green]-> CANDIDATURA_ABIERTO
+note on link
+detalle de candidatura abierto
+end note
+@enduml

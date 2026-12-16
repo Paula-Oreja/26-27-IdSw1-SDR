@@ -1,0 +1,24 @@
+@startuml abrirAutorizaciones
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state AUTORIZACIONES_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirAutorizaciones
+note on link
+<b>Alumni</b> solicita abrir sus autorizaciones de datos
+end note
+
+state abrirAutorizaciones as "abrirAutorizaciones()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra el listado de AutorizacionDatos del Alumni
+    (finalidad, datos, fecha, vigencia, estado)
+    end note
+}
+
+abrirAutorizaciones -[#green]-> AUTORIZACIONES_ABIERTO
+note on link
+listado de autorizaciones abierto
+end note
+@enduml

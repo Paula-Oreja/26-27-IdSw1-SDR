@@ -1,0 +1,70 @@
+@startuml rechazarOferta
+skinparam linetype polyline
+
+state OFERTA_ABIERTO
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTO_SALIDA as "OFERTA_ABIERTO"
+
+OFERTA_ABIERTO -[#green]-> rechazarOferta
+note on link
+<b>Administrador</b> solicita rechazar la oferta de empleo
+end note
+
+state rechazarOferta as "rechazarOferta()" {
+    state cPre <<choice>>
+    state " " as IntroduciendoMotivo
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> IntroduciendoMotivo
+    note on link
+    [OfertaEmpleo.estado == PendienteRevision]
+    <b>Sistema</b> solicita motivo del rechazo para corrección por parte de la Empresa
+    <b>Sistema</b> permite solicitar confirmar rechazo / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [OfertaEmpleo.estado != PendienteRevision]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se rechazan ofertas PendienteRevision)
+    end note
+
+    IntroduciendoMotivo -[#green]-> cVal
+    note on link
+    <b>Administrador</b> indica motivo y confirma rechazo
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia OfertaEmpleo a Rechazada y notifica el motivo a la Empresa
+    end note
+
+    cVal -[#red]-> IntroduciendoMotivo
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    IntroduciendoMotivo -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+rechazarOferta -[#green]-> OFERTAS_ABIERTO
+note on link
+OfertaEmpleo PendienteRevision -> Rechazada
+end note
+
+rechazarOferta -[#red]-> OFERTA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+rechazarOferta -[#blue]-> OFERTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

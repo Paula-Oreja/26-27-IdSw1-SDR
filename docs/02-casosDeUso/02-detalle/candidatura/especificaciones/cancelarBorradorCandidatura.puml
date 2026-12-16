@@ -1,0 +1,58 @@
+@startuml cancelarBorradorCandidatura
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURAS_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> cancelarBorradorCandidatura
+note on link
+<b>Alumni</b> solicita cancelar un borrador de candidatura
+end note
+
+state cancelarBorradorCandidatura as "cancelarBorradorCandidatura()" {
+    state c <<choice>>
+    state " " as ConfirmandoCancelacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoCancelacion
+    note on link
+    [Candidatura.estado == Borrador]
+    <b>Sistema</b> presenta datos del borrador y advertencia de eliminación
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura.estado != Borrador]
+    <b>Sistema</b> informa que la candidatura ya fue enviada (debe usar retirarCandidatura())
+    end note
+
+    ConfirmandoCancelacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma cancelación del borrador
+    <b>Sistema</b> descarta el borrador de Candidatura
+    end note
+
+    ConfirmandoCancelacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar operación
+    end note
+}
+
+cancelarBorradorCandidatura -[#green]-> CANDIDATURAS_ABIERTO
+note on link
+Candidatura Borrador -> [*]; borrador eliminado
+end note
+
+cancelarBorradorCandidatura -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+cancelarBorradorCandidatura -[#blue]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

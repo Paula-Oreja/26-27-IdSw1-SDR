@@ -33,15 +33,77 @@ Propuesta, edición, revisión administrativa, publicación, consulta y cierre d
 | `aprobarYPublicarOferta()` | Administrador | `[Leer / Actualizar]` | Aprueba una oferta en revisión y la publica para los Alumni (`Publicada`). |
 | `rechazarOferta()` | Administrador | `[Leer / Actualizar]` | Rechaza una oferta indicando motivo para su corrección (`Rechazada`). |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirOfertas()`
 
 <div align="center">
 
-![Especificación - Oferta de Empleo](./especificacion.svg)
+![Especificación - abrirOfertas()](./especificaciones/abrirOfertas.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirOfertas()`](./especificaciones/abrirOfertas.puml)
+
+### `abrirOferta()`
+
+<div align="center">
+
+![Especificación - abrirOferta()](./especificaciones/abrirOferta.svg)
+
+</div>
+
+- [Código PlantUML — `abrirOferta()`](./especificaciones/abrirOferta.puml)
+
+### `proponerOferta()`
+
+<div align="center">
+
+![Especificación - proponerOferta()](./especificaciones/proponerOferta.svg)
+
+</div>
+
+- [Código PlantUML — `proponerOferta()`](./especificaciones/proponerOferta.puml)
+
+### `editarOferta()`
+
+<div align="center">
+
+![Especificación - editarOferta()](./especificaciones/editarOferta.svg)
+
+</div>
+
+- [Código PlantUML — `editarOferta()`](./especificaciones/editarOferta.puml)
+
+### `cerrarOferta()`
+
+<div align="center">
+
+![Especificación - cerrarOferta()](./especificaciones/cerrarOferta.svg)
+
+</div>
+
+- [Código PlantUML — `cerrarOferta()`](./especificaciones/cerrarOferta.puml)
+
+### `aprobarYPublicarOferta()`
+
+<div align="center">
+
+![Especificación - aprobarYPublicarOferta()](./especificaciones/aprobarYPublicarOferta.svg)
+
+</div>
+
+- [Código PlantUML — `aprobarYPublicarOferta()`](./especificaciones/aprobarYPublicarOferta.puml)
+
+### `rechazarOferta()`
+
+<div align="center">
+
+![Especificación - rechazarOferta()](./especificaciones/rechazarOferta.svg)
+
+</div>
+
+- [Código PlantUML — `rechazarOferta()`](./especificaciones/rechazarOferta.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

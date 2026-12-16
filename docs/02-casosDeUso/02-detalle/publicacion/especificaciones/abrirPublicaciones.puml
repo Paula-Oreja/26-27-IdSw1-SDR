@@ -1,0 +1,54 @@
+@startuml abrirPublicaciones
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state COMUNIDAD_ABIERTO
+state PUBLICACION_ABIERTO
+state SISTEMA_DISPONIBLE
+state PUBLICACIONES_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirPublicaciones
+note on link
+<b>Alumni</b> solicita abrir publicaciones
+end note
+
+COMUNIDAD_ABIERTO -[#green]-> abrirPublicaciones
+note on link
+<b>Alumni</b> solicita ver publicaciones de la comunidad
+end note
+
+PUBLICACION_ABIERTO -[#green]-> abrirPublicaciones
+note on link
+<b>Alumni</b> o <b>Administrador</b> solicita volver al listado
+end note
+
+SISTEMA_DISPONIBLE -[#green]-> abrirPublicaciones
+note on link
+<b>Administrador</b> solicita abrir gestión de publicaciones
+end note
+
+state abrirPublicaciones as "abrirPublicaciones()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra publicaciones en estado Publicada y los Borrador propios
+    (titulo, fecha, tipo, estado)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra todas las publicaciones incluyendo EnModeracion y Oculta
+    para supervisión y moderación
+    end note
+}
+
+abrirPublicaciones -[#green]-> PUBLICACIONES_ABIERTO
+note on link
+listado de publicaciones abierto
+end note
+@enduml

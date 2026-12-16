@@ -17,7 +17,7 @@
 
 # Detalle de Casos de Uso
 
-Especificación detallada y diagramas de estado en formato CRUD organizados por los **11 paquetes funcionales** del catálogo de casos de uso (**69 casos de uso** en total).
+Especificación detallada y diagramas de estado en formato CRUD organizados por los **11 paquetes funcionales** del catálogo de casos de uso (**70 casos de uso** en total).
 
 | Paquete | Ámbito | Casos de Uso | Especificación | Diagrama de Estados |
 | :--- | :--- | :---: | :---: | :---: |
@@ -29,6 +29,6 @@ Especificación detallada y diagramas de estado en formato CRUD organizados por 
 | [Empresa](./empresa/README.md) | Ámbito Empresarial | 8 | Sí | Sí |
 | [Evento](./evento/README.md) | Ámbito Social | 9 | Sí | Sí |
 | [Oferta de Empleo](./ofertaEmpleo/README.md) | Ámbito Empresarial | 7 | Sí | Sí |
-| [Perfil Profesional](./perfilProfesional/README.md) | Ámbito Social | 7 | Sí | Sí |
+| [Perfil Profesional](./perfilProfesional/README.md) | Ámbito Social | 8 | Sí | Sí |
 | [Privacidad](./privacidad/README.md) | Ámbito Social | 2 | Sí | Sí |
 | [Publicación](./publicacion/README.md) | Ámbito Social | 10 | Sí | Sí |

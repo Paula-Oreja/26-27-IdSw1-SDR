@@ -1,0 +1,69 @@
+@startuml ocultarContenido
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> ocultarContenido
+note on link
+<b>Administrador</b> solicita ocultar contenido en moderación
+end note
+
+state ocultarContenido as "ocultarContenido()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoOcultacion
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoOcultacion
+    note on link
+    [Publicacion.estado == EnModeracion]
+    <b>Sistema</b> solicita motivo de ocultación y confirmación
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Publicacion.estado != EnModeracion]
+    <b>Sistema</b> presenta mensaje de bloqueo (requiere estado EnModeracion)
+    end note
+
+    ConfirmandoOcultacion -[#green]-> cVal
+    note on link
+    <b>Administrador</b> introduce motivo y confirma ocultación
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia Publicacion a Oculta (no visible en comunidad) y notifica al autor
+    end note
+
+    cVal -[#red]-> ConfirmandoOcultacion
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    ConfirmandoOcultacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+ocultarContenido -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion EnModeracion -> Oculta; oculta en comunidad
+end note
+
+ocultarContenido -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+ocultarContenido -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -30,15 +30,47 @@ Exploración, acceso, adhesión y baja en comunidades de antiguos alumnos organi
 | `unirseAComunidad()` | Alumni | `[Crear]` | Incorpora al Alumni como miembro activo de la comunidad seleccionada. |
 | `abandonarComunidad()` | Alumni | `[Eliminar]` | Da de baja la pertenencia del Alumni a la comunidad seleccionada. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirComunidades()`
 
 <div align="center">
 
-![Especificación - Comunidad Alumni](./especificacion.svg)
+![Especificación - abrirComunidades()](./especificaciones/abrirComunidades.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirComunidades()`](./especificaciones/abrirComunidades.puml)
+
+### `abrirComunidad()`
+
+<div align="center">
+
+![Especificación - abrirComunidad()](./especificaciones/abrirComunidad.svg)
+
+</div>
+
+- [Código PlantUML — `abrirComunidad()`](./especificaciones/abrirComunidad.puml)
+
+### `unirseAComunidad()`
+
+<div align="center">
+
+![Especificación - unirseAComunidad()](./especificaciones/unirseAComunidad.svg)
+
+</div>
+
+- [Código PlantUML — `unirseAComunidad()`](./especificaciones/unirseAComunidad.puml)
+
+### `abandonarComunidad()`
+
+<div align="center">
+
+![Especificación - abandonarComunidad()](./especificaciones/abandonarComunidad.svg)
+
+</div>
+
+- [Código PlantUML — `abandonarComunidad()`](./especificaciones/abandonarComunidad.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

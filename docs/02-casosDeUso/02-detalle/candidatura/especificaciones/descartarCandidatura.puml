@@ -1,0 +1,58 @@
+@startuml descartarCandidatura
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURAS_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> descartarCandidatura
+note on link
+<b>Empresa</b> solicita descartar la candidatura
+end note
+
+state descartarCandidatura as "descartarCandidatura()" {
+    state c <<choice>>
+    state " " as ConfirmandoDescarte
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoDescarte
+    note on link
+    [Candidatura.estado == EnRevision o EnEntrevista]
+    <b>Sistema</b> advierte que el proceso finalizará para el candidato y permite indicar observaciones
+    <b>Sistema</b> permite solicitar confirmar descarte / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura.estado != EnRevision y != EnEntrevista]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando el estado actual
+    end note
+
+    ConfirmandoDescarte -[#green]-> [*]
+    note on link
+    <b>Empresa</b> confirma descarte
+    <b>Sistema</b> cambia Candidatura a Rechazada y notifica descarte al Alumni
+    end note
+
+    ConfirmandoDescarte -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+descartarCandidatura -[#green]-> CANDIDATURAS_ABIERTO
+note on link
+Candidatura EnRevision/EnEntrevista -> Rechazada
+end note
+
+descartarCandidatura -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+descartarCandidatura -[#blue]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

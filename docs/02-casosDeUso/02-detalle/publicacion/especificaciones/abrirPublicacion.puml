@@ -1,0 +1,36 @@
+@startuml abrirPublicacion
+skinparam linetype polyline
+
+state PUBLICACIONES_ABIERTO
+state PUBLICACION_ABIERTO
+
+PUBLICACIONES_ABIERTO -[#green]-> abrirPublicacion
+note on link
+<b>Alumni</b> o <b>Administrador</b> selecciona una publicación
+end note
+
+state abrirPublicacion as "abrirPublicacion()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra contenido completo de Publicacion (titulo, fecha, tipo, estado)
+    y acciones disponibles según autoría (editar, publicar, eliminar o reportar)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra contenido completo, historial de reportes y estado
+    con acciones de moderación (aprobar, ocultar, restaurar o eliminar)
+    end note
+}
+
+abrirPublicacion -[#green]-> PUBLICACION_ABIERTO
+note on link
+detalle de publicación abierto
+end note
+@enduml

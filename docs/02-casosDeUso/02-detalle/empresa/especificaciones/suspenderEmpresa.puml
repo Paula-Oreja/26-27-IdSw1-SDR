@@ -1,0 +1,69 @@
+@startuml suspenderEmpresa
+skinparam linetype polyline
+
+state EMPRESA_ABIERTO
+state EMPRESA_ABIERTO_SALIDA as "EMPRESA_ABIERTO"
+
+EMPRESA_ABIERTO -[#green]-> suspenderEmpresa
+note on link
+<b>Administrador</b> solicita suspender temporalmente la empresa
+end note
+
+state suspenderEmpresa as "suspenderEmpresa()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoSuspension
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoSuspension
+    note on link
+    [Empresa.estado == Validada]
+    <b>Sistema</b> advierte que las ofertas publicadas dejarán de ser visibles y solicita motivo
+    <b>Sistema</b> permite solicitar confirmar suspensión / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Empresa.estado != Validada]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se suspenden empresas Validada)
+    end note
+
+    ConfirmandoSuspension -[#green]-> cVal
+    note on link
+    <b>Administrador</b> indica motivo y confirma suspensión
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia Empresa a Suspendida y oculta sus OfertaEmpleo publicadas
+    end note
+
+    cVal -[#red]-> ConfirmandoSuspension
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    ConfirmandoSuspension -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+suspenderEmpresa -[#green]-> EMPRESA_ABIERTO_SALIDA
+note on link
+Empresa Validada -> Suspendida; ofertas ocultadas
+end note
+
+suspenderEmpresa -[#red]-> EMPRESA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+suspenderEmpresa -[#blue]-> EMPRESA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

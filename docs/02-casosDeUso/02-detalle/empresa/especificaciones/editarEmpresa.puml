@@ -1,0 +1,80 @@
+@startuml editarEmpresa
+skinparam linetype polyline
+
+state EMPRESA_ABIERTO
+state EMPRESA_ABIERTO_SALIDA as "EMPRESA_ABIERTO"
+
+EMPRESA_ABIERTO -[#green]-> editarEmpresa
+note on link
+<b>Empresa</b> solicita editar su ficha corporativa
+end note
+
+state editarEmpresa as "editarEmpresa()" {
+    state cPre <<choice>>
+    state " " as EditandoEmpresa
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoEmpresa
+    note on link
+    [Empresa.estado == Validada, Registrada o Rechazada]
+    <b>Sistema</b> presenta datos actuales (nombre, cif, sector, ubicacion, web y documentación)
+    <b>Sistema</b> permite solicitar guardar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Empresa.estado == PendienteValidacion, Suspendida o Inactiva]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando que la ficha no es editable en su estado actual
+    end note
+
+    EditandoEmpresa -[#green]-> cVal
+    note on link
+    <b>Empresa</b> modifica los datos y solicita guardar
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos y estado == Validada]
+    <b>Sistema</b> guarda los cambios manteniendo Empresa en estado Validada
+    end note
+
+    cVal -[#orange]-> [*]
+    note on link
+    [datos válidos y estado == Registrada o Rechazada]
+    <b>Sistema</b> guarda correcciones y reenvía Empresa a PendienteValidacion
+    end note
+
+    cVal -[#red]-> EditandoEmpresa
+    note on link
+    [datos inválidos o incompletos]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoEmpresa -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+editarEmpresa -[#green]-> EMPRESA_ABIERTO_SALIDA
+note on link
+Empresa actualizada (permanece Validada)
+end note
+
+editarEmpresa -[#orange]-> EMPRESA_ABIERTO_SALIDA
+note on link
+Empresa Registrada/Rechazada -> PendienteValidacion
+end note
+
+editarEmpresa -[#red]-> EMPRESA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+editarEmpresa -[#blue]-> EMPRESA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

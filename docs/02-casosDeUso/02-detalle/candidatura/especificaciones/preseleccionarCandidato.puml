@@ -1,0 +1,57 @@
+@startuml preseleccionarCandidato
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> preseleccionarCandidato
+note on link
+<b>Empresa</b> solicita preseleccionar al candidato para entrevista
+end note
+
+state preseleccionarCandidato as "preseleccionarCandidato()" {
+    state c <<choice>>
+    state " " as ConfirmandoPreseleccion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoPreseleccion
+    note on link
+    [Candidatura.estado == EnRevision]
+    <b>Sistema</b> permite añadir detalles de convocatoria a entrevista
+    <b>Sistema</b> permite solicitar confirmar preselección / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura.estado != EnRevision]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se preseleccionan candidaturas EnRevision)
+    end note
+
+    ConfirmandoPreseleccion -[#green]-> [*]
+    note on link
+    <b>Empresa</b> confirma preselección
+    <b>Sistema</b> cambia Candidatura a EnEntrevista y notifica convocatoria al Alumni
+    end note
+
+    ConfirmandoPreseleccion -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+preseleccionarCandidato -[#green]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+Candidatura EnRevision -> EnEntrevista; convocatoria notificada al Alumni
+end note
+
+preseleccionarCandidato -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+preseleccionarCandidato -[#blue]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -1,0 +1,72 @@
+@startuml proponerOferta
+skinparam linetype polyline
+
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTO
+state OFERTAS_ABIERTO_SALIDA as "OFERTAS_ABIERTO"
+
+OFERTAS_ABIERTO -[#green]-> proponerOferta
+note on link
+<b>Empresa</b> solicita proponer una nueva oferta de empleo
+end note
+
+state proponerOferta as "proponerOferta()" {
+    state cPre <<choice>>
+    state " " as IntroduciendoOferta
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> IntroduciendoOferta
+    note on link
+    [Empresa.estado == Validada]
+    <b>Sistema</b> presenta formulario de OfertaEmpleo (puesto, ubicacion, contrato, rangoSalarial)
+    <b>Sistema</b> permite solicitar enviar a revisión / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Empresa.estado != Validada]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo empresas Validada pueden proponer ofertas)
+    end note
+
+    IntroduciendoOferta -[#green]-> cVal
+    note on link
+    <b>Empresa</b> introduce los datos de la oferta
+    <b>Empresa</b> solicita enviar a revisión
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> crea OfertaEmpleo en Propuesta, la pasa a PendienteRevision
+    <b>Sistema</b> notifica al Administrador la oferta pendiente
+    end note
+
+    cVal -[#red]-> IntroduciendoOferta
+    note on link
+    [datos incompletos o rango salarial inválido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    IntroduciendoOferta -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+proponerOferta -[#green]-> OFERTA_ABIERTO
+note on link
+OfertaEmpleo [*] -> Propuesta -> PendienteRevision
+end note
+
+proponerOferta -[#red]-> OFERTAS_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+proponerOferta -[#blue]-> OFERTAS_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

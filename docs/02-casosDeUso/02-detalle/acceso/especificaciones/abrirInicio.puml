@@ -1,0 +1,62 @@
+@startuml abrirInicio
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PRIVACIDAD_ABIERTO
+state AUTORIZACIONES_ABIERTO
+state COMUNIDADES_ABIERTO
+state PUBLICACIONES_ABIERTO
+state EVENTOS_ABIERTO
+state OFERTAS_ABIERTO
+state CANDIDATURAS_ABIERTO
+state EMPRESA_ABIERTO
+state INICIO_ABIERTO
+
+PERFIL_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Alumni</b> solicita volver al inicio
+end note
+
+PRIVACIDAD_ABIERTO -[#green]-> abrirInicio
+AUTORIZACIONES_ABIERTO -[#green]-> abrirInicio
+COMUNIDADES_ABIERTO -[#green]-> abrirInicio
+PUBLICACIONES_ABIERTO -[#green]-> abrirInicio
+EVENTOS_ABIERTO -[#green]-> abrirInicio
+
+OFERTAS_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Alumni</b> o <b>Empresa</b> solicita volver al inicio
+end note
+
+CANDIDATURAS_ABIERTO -[#green]-> abrirInicio
+
+EMPRESA_ABIERTO -[#green]-> abrirInicio
+note on link
+<b>Empresa</b> solicita volver al inicio
+end note
+
+state abrirInicio as "abrirInicio()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra el panel inicial de Alumni con accesos a Perfil,
+    Privacidad, Autorizaciones, Comunidades, Publicaciones, Eventos, Ofertas y Candidaturas
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra el panel inicial de Empresa con accesos a
+    Ficha de Empresa, Ofertas de Empleo propias y Candidaturas recibidas
+    end note
+}
+
+abrirInicio -[#green]-> INICIO_ABIERTO
+note on link
+panel inicial cargado según rol
+end note
+@enduml

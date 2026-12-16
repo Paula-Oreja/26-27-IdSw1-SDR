@@ -28,15 +28,27 @@ Consulta y configuración de la visibilidad del perfil, datos de contacto, asist
 | `abrirPrivacidad()` | Alumni | `[Leer]` | Muestra la configuración actual de privacidad del Alumni (`PRIVACIDAD_ABIERTO`). |
 | `configurarPrivacidad()` | Alumni | `[Actualizar]` | Modifica visibilidad del perfil, visualización de contacto, visibilidad en eventos y compartición con empresas. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `abrirPrivacidad()`
 
 <div align="center">
 
-![Especificación - Privacidad](./especificacion.svg)
+![Especificación - abrirPrivacidad()](./especificaciones/abrirPrivacidad.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `abrirPrivacidad()`](./especificaciones/abrirPrivacidad.puml)
+
+### `configurarPrivacidad()`
+
+<div align="center">
+
+![Especificación - configurarPrivacidad()](./especificaciones/configurarPrivacidad.svg)
+
+</div>
+
+- [Código PlantUML — `configurarPrivacidad()`](./especificaciones/configurarPrivacidad.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

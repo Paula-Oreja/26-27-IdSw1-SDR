@@ -1,0 +1,74 @@
+@startuml reactivarPerfil
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> reactivarPerfil
+note on link
+<b>Alumni</b> solicita reactivar su perfil profesional
+end note
+
+state reactivarPerfil as "reactivarPerfil()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoReactivacion
+    state cPrev <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoReactivacion
+    note on link
+    [PerfilProfesional.estado == Inactivo]
+    <b>Sistema</b> informa que el perfil volverá a su estado anterior
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [PerfilProfesional.estado != Inactivo]
+    <b>Sistema</b> informa que el perfil ya se encuentra activo
+    end note
+
+    ConfirmandoReactivacion -[#green]-> cPrev
+    note on link
+    <b>Alumni</b> confirma la reactivación
+    end note
+
+    cPrev -[#green]-> [*]
+    note on link
+    [el perfil estaba Verificado antes de desactivarse]
+    <b>Sistema</b> restaura PerfilProfesional a estado Verificado
+    end note
+
+    cPrev -[#orange]-> [*]
+    note on link
+    [el perfil estaba Incompleto antes de desactivarse]
+    <b>Sistema</b> restaura PerfilProfesional a estado Incompleto (requiere verificación posterior)
+    end note
+
+    ConfirmandoReactivacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+reactivarPerfil -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Inactivo -> Verificado
+end note
+
+reactivarPerfil -[#orange]-> PERFIL_ABIERTO_SALIDA
+note on link
+PerfilProfesional Inactivo -> Incompleto (sin omitir verificación)
+end note
+
+reactivarPerfil -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+reactivarPerfil -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

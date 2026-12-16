@@ -1,0 +1,57 @@
+@startuml eliminarCurriculum
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> eliminarCurriculum
+note on link
+<b>Alumni</b> solicita eliminar su archivo de currículum
+end note
+
+state eliminarCurriculum as "eliminarCurriculum()" {
+    state c <<choice>>
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoEliminacion
+    note on link
+    [Curriculum.estado == Cargado o Actualizado]
+    <b>Sistema</b> muestra archivo actual y advierte que no podrá adjuntarse en nuevas candidaturas
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Curriculum.estado == Vacio o Eliminado]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando que no existe CV activo
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> solicita confirmar eliminación
+    <b>Sistema</b> elimina el archivo, revoca acceso futuro y cambia Curriculum a Eliminado
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarCurriculum -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Curriculum Cargado/Actualizado -> Eliminado
+end note
+
+eliminarCurriculum -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+eliminarCurriculum -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

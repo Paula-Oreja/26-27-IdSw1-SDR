@@ -1,0 +1,36 @@
+@startuml abrirEvento
+skinparam linetype polyline
+
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO
+
+EVENTOS_ABIERTO -[#green]-> abrirEvento
+note on link
+<b>Alumni</b> o <b>Administrador</b> selecciona un evento
+end note
+
+state abrirEvento as "abrirEvento()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra detalle del Evento (titulo, modalidad, fecha, aforo, estado)
+    y acciones disponibles (inscribirse, cancelar inscripción o editar propuesta)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra detalle completo del Evento y comunidad organizadora
+    con acciones de revisión (aprobar y publicar, rechazar o cancelar)
+    end note
+}
+
+abrirEvento -[#green]-> EVENTO_ABIERTO
+note on link
+detalle del evento abierto
+end note
+@enduml

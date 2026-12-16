@@ -1,0 +1,57 @@
+@startuml reactivarEmpresa
+skinparam linetype polyline
+
+state EMPRESA_ABIERTO
+state EMPRESA_ABIERTO_SALIDA as "EMPRESA_ABIERTO"
+
+EMPRESA_ABIERTO -[#green]-> reactivarEmpresa
+note on link
+<b>Administrador</b> solicita reactivar una empresa suspendida
+end note
+
+state reactivarEmpresa as "reactivarEmpresa()" {
+    state c <<choice>>
+    state " " as ConfirmandoReactivacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoReactivacion
+    note on link
+    [Empresa.estado == Suspendida]
+    <b>Sistema</b> informa que la empresa volverá a estar habilitada para operar
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Empresa.estado != Suspendida]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se reactivan empresas Suspendida)
+    end note
+
+    ConfirmandoReactivacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma reactivación
+    <b>Sistema</b> cambia Empresa a Validada y notifica a la Empresa
+    end note
+
+    ConfirmandoReactivacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+reactivarEmpresa -[#green]-> EMPRESA_ABIERTO_SALIDA
+note on link
+Empresa Suspendida -> Validada
+end note
+
+reactivarEmpresa -[#red]-> EMPRESA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+reactivarEmpresa -[#blue]-> EMPRESA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

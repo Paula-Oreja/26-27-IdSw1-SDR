@@ -1,0 +1,58 @@
+@startuml aprobarYPublicarEvento
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> aprobarYPublicarEvento
+note on link
+<b>Administrador</b> solicita aprobar y publicar el evento
+end note
+
+state aprobarYPublicarEvento as "aprobarYPublicarEvento()" {
+    state c <<choice>>
+    state " " as ConfirmandoPublicacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoPublicacion
+    note on link
+    [Evento.estado == EnRevision]
+    <b>Sistema</b> muestra resumen del evento (titulo, modalidad, fecha, aforo)
+    <b>Sistema</b> permite solicitar confirmar publicación / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Evento.estado != EnRevision]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se publican eventos EnRevision)
+    end note
+
+    ConfirmandoPublicacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma aprobación y publicación
+    <b>Sistema</b> cambia Evento a Publicado y abre inscripciones para Alumni
+    end note
+
+    ConfirmandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+aprobarYPublicarEvento -[#green]-> EVENTOS_ABIERTO
+note on link
+Evento EnRevision -> Publicado
+end note
+
+aprobarYPublicarEvento -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+aprobarYPublicarEvento -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

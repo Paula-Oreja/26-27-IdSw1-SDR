@@ -1,0 +1,57 @@
+@startuml retirarCandidatura
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> retirarCandidatura
+note on link
+<b>Alumni</b> solicita retirar su candidatura activa
+end note
+
+state retirarCandidatura as "retirarCandidatura()" {
+    state c <<choice>>
+    state " " as ConfirmandoRetirada
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoRetirada
+    note on link
+    [Candidatura.estado == Enviada, EnRevision o EnEntrevista]
+    <b>Sistema</b> advierte que se abandonará el proceso y se revocará el acceso de la Empresa a los datos
+    <b>Sistema</b> permite solicitar confirmar retirada / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura.estado == Borrador, Seleccionada, Rechazada o Retirada]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando el estado actual
+    end note
+
+    ConfirmandoRetirada -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma retirada de candidatura
+    <b>Sistema</b> pasa Candidatura a Retirada, revoca AutorizacionDatos y notifica a la Empresa
+    end note
+
+    ConfirmandoRetirada -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+retirarCandidatura -[#green]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+Candidatura Enviada/EnRevision/EnEntrevista -> Retirada; revoca acceso de la Empresa a los datos
+end note
+
+retirarCandidatura -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+retirarCandidatura -[#blue]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

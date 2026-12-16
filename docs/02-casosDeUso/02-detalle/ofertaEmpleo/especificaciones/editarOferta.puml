@@ -1,0 +1,69 @@
+@startuml editarOferta
+skinparam linetype polyline
+
+state OFERTA_ABIERTO
+state OFERTA_ABIERTO_SALIDA as "OFERTA_ABIERTO"
+
+OFERTA_ABIERTO -[#green]-> editarOferta
+note on link
+<b>Empresa</b> solicita editar su oferta de empleo
+end note
+
+state editarOferta as "editarOferta()" {
+    state cPre <<choice>>
+    state " " as EditandoOferta
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EditandoOferta
+    note on link
+    [OfertaEmpleo.estado == Propuesta o Rechazada]
+    <b>Sistema</b> presenta datos actuales (puesto, ubicacion, contrato, rangoSalarial) y motivo de rechazo si aplica
+    <b>Sistema</b> permite solicitar guardar y enviar a revisión / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [OfertaEmpleo.estado == PendienteRevision, Publicada o Cerrada]
+    <b>Sistema</b> presenta mensaje de bloqueo (sin edición permitida en PendienteRevision o Cerrada)
+    end note
+
+    EditandoOferta -[#green]-> cVal
+    note on link
+    <b>Empresa</b> corrige la oferta y solicita reenviar a revisión
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> guarda cambios (Rechazada -> Propuesta -> PendienteRevision) y notifica al Administrador
+    end note
+
+    cVal -[#red]-> EditandoOferta
+    note on link
+    [datos inválidos o incompletos]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoOferta -[#blue]-> [*]
+    note on link
+    <b>Empresa</b> solicita cancelar
+    end note
+}
+
+editarOferta -[#green]-> OFERTA_ABIERTO_SALIDA
+note on link
+OfertaEmpleo Rechazada/Propuesta -> PendienteRevision
+end note
+
+editarOferta -[#red]-> OFERTA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+editarOferta -[#blue]-> OFERTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

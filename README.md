@@ -82,7 +82,7 @@ Navegación y contexto operativo de cada actor, trazado 1 a 1 con su catálogo d
 
 ## [Detalle de Casos de Uso](docs/02-casosDeUso/02-detalle/README.md)
 
-Especificación de casos de uso y diagramas de estado en formato CRUD organizados en los **11 paquetes funcionales** del sistema (69 casos de uso en total).
+Especificación de casos de uso y diagramas de estado en formato CRUD organizados en los **11 paquetes funcionales** del sistema (70 casos de uso en total).
 
 <details>
 <summary><strong>Acceso y Privacidad / RGPD (3 paquetes · 12 casos de uso)</strong></summary>
@@ -94,9 +94,9 @@ Especificación de casos de uso y diagramas de estado en formato CRUD organizado
 </details>
 
 <details>
-<summary><strong>Ámbito Social y Perfil Alumni (5 paquetes · 33 casos de uso)</strong></summary>
+<summary><strong>Ámbito Social y Perfil Alumni (5 paquetes · 34 casos de uso)</strong></summary>
 
-- [Perfil Profesional](docs/02-casosDeUso/02-detalle/perfilProfesional/README.md) — `abrirPerfil()`, `editarPerfilPropio()`, `anadirExperiencia()`, `eliminarExperiencia()`, `desactivarPerfil()`, `reactivarPerfil()`, `verificarPerfil()`
+- [Perfil Profesional](docs/02-casosDeUso/02-detalle/perfilProfesional/README.md) — `abrirPerfiles()`, `abrirPerfil()`, `editarPerfilPropio()`, `anadirExperiencia()`, `eliminarExperiencia()`, `desactivarPerfil()`, `reactivarPerfil()`, `verificarPerfil()`
 - [Currículum](docs/02-casosDeUso/02-detalle/curriculum/README.md) — `incorporarCurriculum()`, `actualizarCurriculum()`, `eliminarCurriculum()`
 - [Comunidad Alumni](docs/02-casosDeUso/02-detalle/comunidadAlumni/README.md) — `abrirComunidades()`, `abrirComunidad()`, `unirseAComunidad()`, `abandonarComunidad()`
 - [Publicación](docs/02-casosDeUso/02-detalle/publicacion/README.md) — `abrirPublicaciones()`, `crearPublicacion()`, `abrirPublicacion()`, `editarPublicacion()`, `publicar()`, `eliminarPublicacion()`, `reportarContenido()`, `moderarPublicacion()`, `ocultarContenido()`, `restaurarPublicacion()`

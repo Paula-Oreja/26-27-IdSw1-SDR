@@ -1,0 +1,57 @@
+@startuml denegarAutorizacion
+skinparam linetype polyline
+
+state AUTORIZACIONES_ABIERTO
+state AUTORIZACIONES_ABIERTO_SALIDA as "AUTORIZACIONES_ABIERTO"
+
+AUTORIZACIONES_ABIERTO -[#green]-> denegarAutorizacion
+note on link
+<b>Alumni</b> solicita denegar una solicitud de autorización pendiente
+end note
+
+state denegarAutorizacion as "denegarAutorizacion()" {
+    state c <<choice>>
+    state " " as ConfirmandoDenegacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoDenegacion
+    note on link
+    [AutorizacionDatos.estado == Pendiente]
+    <b>Sistema</b> muestra finalidad y advierte que el proceso asociado no compartirá datos
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [AutorizacionDatos.estado != Pendiente]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se deniegan solicitudes Pendiente)
+    end note
+
+    ConfirmandoDenegacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma la denegación
+    <b>Sistema</b> cambia AutorizacionDatos a estado Rechazada
+    end note
+
+    ConfirmandoDenegacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+denegarAutorizacion -[#green]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+AutorizacionDatos Pendiente -> Rechazada
+end note
+
+denegarAutorizacion -[#red]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+denegarAutorizacion -[#blue]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

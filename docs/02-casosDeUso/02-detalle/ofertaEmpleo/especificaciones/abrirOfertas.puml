@@ -1,0 +1,54 @@
+@startuml abrirOfertas
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state SISTEMA_DISPONIBLE
+state OFERTA_ABIERTO
+state OFERTAS_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirOfertas
+note on link
+<b>Alumni</b> o <b>Empresa</b> solicita abrir ofertas de empleo
+end note
+
+SISTEMA_DISPONIBLE -[#green]-> abrirOfertas
+note on link
+<b>Administrador</b> solicita abrir revisión de ofertas de empleo
+end note
+
+OFERTA_ABIERTO -[#green]-> abrirOfertas
+note on link
+<b>Alumni</b>, <b>Empresa</b> o <b>Administrador</b> solicita volver al listado
+end note
+
+state abrirOfertas as "abrirOfertas()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra solo OfertaEmpleo en estado Publicada de empresas Validada
+    (puesto, ubicacion, contrato, rangoSalarial)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Empresa]
+    <b>Sistema</b> muestra todas las OfertaEmpleo propias en cualquier estado
+    (Propuesta, PendienteRevision, Publicada, Rechazada, Cerrada)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra las OfertaEmpleo priorizando las PendienteRevision para su validación
+    end note
+}
+
+abrirOfertas -[#green]-> OFERTAS_ABIERTO
+note on link
+listado de ofertas abierto según rol
+end note
+@enduml

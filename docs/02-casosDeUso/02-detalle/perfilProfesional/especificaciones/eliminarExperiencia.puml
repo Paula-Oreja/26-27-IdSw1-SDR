@@ -1,0 +1,57 @@
+@startuml eliminarExperiencia
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> eliminarExperiencia
+note on link
+<b>Alumni</b> solicita eliminar una experiencia laboral
+end note
+
+state eliminarExperiencia as "eliminarExperiencia()" {
+    state c <<choice>>
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoEliminacion
+    note on link
+    [la experiencia pertenece al PerfilProfesional del Alumni]
+    <b>Sistema</b> presenta resumen de la ExperienciaLaboral (puesto, empresa, periodo) y advertencia
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [experiencia inexistente o no pertenece al Alumni]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> solicita confirmar eliminación
+    <b>Sistema</b> elimina la ExperienciaLaboral del PerfilProfesional
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarExperiencia -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+ExperienciaLaboral eliminada; historial actualizado
+end note
+
+eliminarExperiencia -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+eliminarExperiencia -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

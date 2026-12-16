@@ -1,0 +1,57 @@
+@startuml otorgarAutorizacion
+skinparam linetype polyline
+
+state AUTORIZACIONES_ABIERTO
+state AUTORIZACIONES_ABIERTO_SALIDA as "AUTORIZACIONES_ABIERTO"
+
+AUTORIZACIONES_ABIERTO -[#green]-> otorgarAutorizacion
+note on link
+<b>Alumni</b> solicita otorgar una autorización de datos
+end note
+
+state otorgarAutorizacion as "otorgarAutorizacion()" {
+    state c <<choice>>
+    state " " as RevisandoConsentimiento
+
+    [*] -[#green]-> c
+
+    c -[#green]-> RevisandoConsentimiento
+    note on link
+    [AutorizacionDatos.estado == Pendiente o Revocada]
+    <b>Sistema</b> presenta finalidad, datos incluidos y vigencia del consentimiento
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [AutorizacionDatos.estado != Pendiente y != Revocada]
+    <b>Sistema</b> presenta mensaje de bloqueo indicando el estado actual
+    end note
+
+    RevisandoConsentimiento -[#green]-> [*]
+    note on link
+    <b>Alumni</b> acepta y confirma la autorización
+    <b>Sistema</b> registra fecha y cambia AutorizacionDatos a Otorgada
+    end note
+
+    RevisandoConsentimiento -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+otorgarAutorizacion -[#green]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+AutorizacionDatos Pendiente/Revocada -> Otorgada
+end note
+
+otorgarAutorizacion -[#red]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+otorgarAutorizacion -[#blue]-> AUTORIZACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

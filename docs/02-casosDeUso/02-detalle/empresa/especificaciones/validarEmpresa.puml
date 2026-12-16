@@ -1,0 +1,58 @@
+@startuml validarEmpresa
+skinparam linetype polyline
+
+state EMPRESA_ABIERTO
+state EMPRESAS_ABIERTO
+state EMPRESA_ABIERTO_SALIDA as "EMPRESA_ABIERTO"
+
+EMPRESA_ABIERTO -[#green]-> validarEmpresa
+note on link
+<b>Administrador</b> solicita validar la empresa
+end note
+
+state validarEmpresa as "validarEmpresa()" {
+    state c <<choice>>
+    state " " as ConfirmandoValidacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoValidacion
+    note on link
+    [Empresa.estado == PendienteValidacion]
+    <b>Sistema</b> muestra ficha y documentación legal verificada (nombre, cif, sector, web)
+    <b>Sistema</b> permite solicitar confirmar validación / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Empresa.estado != PendienteValidacion]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se validan empresas PendienteValidacion)
+    end note
+
+    ConfirmandoValidacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma validación
+    <b>Sistema</b> cambia Empresa a Validada y notifica confirmación a la Empresa
+    end note
+
+    ConfirmandoValidacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+validarEmpresa -[#green]-> EMPRESAS_ABIERTO
+note on link
+Empresa PendienteValidacion -> Validada; habilitada para proponer ofertas
+end note
+
+validarEmpresa -[#red]-> EMPRESA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+validarEmpresa -[#blue]-> EMPRESA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

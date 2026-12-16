@@ -1,0 +1,24 @@
+@startuml abrirPrivacidad
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state PRIVACIDAD_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirPrivacidad
+note on link
+<b>Alumni</b> solicita abrir la configuración de privacidad
+end note
+
+state abrirPrivacidad as "abrirPrivacidad()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra la ConfiguracionPrivacidad actual del Alumni
+    (visibilidadPerfil, mostrarContacto, mostrarEnEventos, compartirConEmpresas)
+    end note
+}
+
+abrirPrivacidad -[#green]-> PRIVACIDAD_ABIERTO
+note on link
+configuración de privacidad abierta
+end note
+@enduml

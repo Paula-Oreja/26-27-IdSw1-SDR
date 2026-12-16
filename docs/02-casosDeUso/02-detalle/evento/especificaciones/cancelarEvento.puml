@@ -1,0 +1,70 @@
+@startuml cancelarEvento
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> cancelarEvento
+note on link
+<b>Administrador</b> solicita cancelar el evento
+end note
+
+state cancelarEvento as "cancelarEvento()" {
+    state cPre <<choice>>
+    state " " as ConfirmandoCancelacion
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> ConfirmandoCancelacion
+    note on link
+    [Evento.estado == Publicado o Cerrado]
+    <b>Sistema</b> advierte que se notificará a los inscritos y solicita motivo
+    <b>Sistema</b> permite solicitar confirmar cancelación / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Evento.estado != Publicado y != Cerrado]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoCancelacion -[#green]-> cVal
+    note on link
+    <b>Administrador</b> indica motivo y confirma cancelación del evento
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [motivo válido]
+    <b>Sistema</b> cambia Evento a Cancelado y notifica a los Alumni inscritos
+    end note
+
+    cVal -[#red]-> ConfirmandoCancelacion
+    note on link
+    [motivo vacío]
+    <b>Sistema</b> presenta mensaje de error solicitando motivo
+    end note
+
+    ConfirmandoCancelacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar operación
+    end note
+}
+
+cancelarEvento -[#green]-> EVENTOS_ABIERTO
+note on link
+Evento Publicado/Cerrado -> Cancelado
+end note
+
+cancelarEvento -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+cancelarEvento -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

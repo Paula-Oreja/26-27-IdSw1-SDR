@@ -1,0 +1,56 @@
+@startuml configurarPrivacidad
+skinparam linetype polyline
+
+state PRIVACIDAD_ABIERTO
+state PRIVACIDAD_ABIERTO_SALIDA as "PRIVACIDAD_ABIERTO"
+
+PRIVACIDAD_ABIERTO -[#green]-> configurarPrivacidad
+note on link
+<b>Alumni</b> solicita modificar la configuración de privacidad
+end note
+
+state configurarPrivacidad as "configurarPrivacidad()" {
+    state " " as EditandoPrivacidad
+    state c <<choice>>
+
+    [*] -[#green]-> EditandoPrivacidad
+    note on link
+    <b>Sistema</b> presenta opciones actuales (visibilidadPerfil, mostrarContacto,
+    mostrarEnEventos, compartirConEmpresas)
+    <b>Sistema</b> permite solicitar guardar / cancelar
+    end note
+
+    EditandoPrivacidad -[#green]-> c
+    note on link
+    <b>Alumni</b> ajusta las preferencias de privacidad
+    <b>Alumni</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [preferencias válidas]
+    <b>Sistema</b> guarda ConfiguracionPrivacidad y aplica nuevas reglas de visibilidad
+    end note
+
+    c -[#red]-> EditandoPrivacidad
+    note on link
+    [combinación de visibilidad inválida]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    EditandoPrivacidad -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+configurarPrivacidad -[#green]-> PRIVACIDAD_ABIERTO_SALIDA
+note on link
+ConfiguracionPrivacidad actualizada
+end note
+
+configurarPrivacidad -[#blue]-> PRIVACIDAD_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

@@ -1,0 +1,75 @@
+@startuml eliminarPublicacion
+skinparam linetype polyline
+
+state PUBLICACIONES_ABIERTO
+state PUBLICACION_ABIERTO
+state PUBLICACIONES_ABIERTO_SALIDA as "PUBLICACIONES_ABIERTO"
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACIONES_ABIERTO -[#green]-> eliminarPublicacion
+note on link
+<b>Alumni</b> o <b>Administrador</b> solicita eliminar publicación desde listado
+end note
+
+PUBLICACION_ABIERTO -[#green]-> eliminarPublicacion
+note on link
+<b>Alumni</b> o <b>Administrador</b> solicita eliminar publicación desde detalle
+end note
+
+state eliminarPublicacion as "eliminarPublicacion()" {
+    state c <<choice>>
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoEliminacion
+    note on link
+    [(rol == Alumni, es autor y estado == Borrador o Publicada)
+    o (rol == Administrador y estado == Oculta)]
+    <b>Sistema</b> presenta datos de la publicación y advertencia de baja definitiva
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [sin permisos o estado no eliminable]
+    <b>Sistema</b> presenta mensaje de bloqueo explicando el motivo
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Actor</b> confirma eliminación
+    <b>Sistema</b> cambia Publicacion a Eliminada (no visible en comunidad)
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Actor</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarPublicacion -[#green]-> PUBLICACIONES_ABIERTO_SALIDA
+note on link
+Publicacion Borrador/Publicada/Oculta -> Eliminada; listado actualizado
+end note
+
+eliminarPublicacion -[#red]-> PUBLICACIONES_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios (desde listado)
+end note
+
+eliminarPublicacion -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios (desde detalle)
+end note
+
+eliminarPublicacion -[#blue]-> PUBLICACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios (desde listado)
+end note
+
+eliminarPublicacion -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios (desde detalle)
+end note
+@enduml

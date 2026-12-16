@@ -1,0 +1,24 @@
+@startuml abrirComunidad
+skinparam linetype polyline
+
+state COMUNIDADES_ABIERTO
+state COMUNIDAD_ABIERTO
+
+COMUNIDADES_ABIERTO -[#green]-> abrirComunidad
+note on link
+<b>Alumni</b> selecciona una comunidad para abrirla
+end note
+
+state abrirComunidad as "abrirComunidad()" {
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> muestra el detalle de ComunidadAlumni (nombre, ambito, miembrosActivos)
+    y accesos a sus Publicacion y Evento asociados
+    end note
+}
+
+abrirComunidad -[#green]-> COMUNIDAD_ABIERTO
+note on link
+detalle de comunidad abierto
+end note
+@enduml

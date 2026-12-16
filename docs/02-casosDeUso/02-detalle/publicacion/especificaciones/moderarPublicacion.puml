@@ -1,0 +1,74 @@
+@startuml moderarPublicacion
+skinparam linetype polyline
+
+state PUBLICACION_ABIERTO
+state PUBLICACION_ABIERTO_SALIDA as "PUBLICACION_ABIERTO"
+
+PUBLICACION_ABIERTO -[#green]-> moderarPublicacion
+note on link
+<b>Administrador</b> solicita moderar una publicación reportada
+end note
+
+state moderarPublicacion as "moderarPublicacion()" {
+    state cPre <<choice>>
+    state " " as EvaluandoPublicacion
+    state cDec <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> EvaluandoPublicacion
+    note on link
+    [Publicacion.estado == EnModeracion]
+    <b>Sistema</b> presenta contenido de la publicación y motivos del reporte
+    <b>Sistema</b> permite solicitar aprobar contenido / ocultar contenido / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Publicacion.estado != EnModeracion]
+    <b>Sistema</b> presenta mensaje de bloqueo (solo se moderan publicaciones EnModeracion)
+    end note
+
+    EvaluandoPublicacion -[#green]-> cDec
+    note on link
+    <b>Administrador</b> registra su decisión de moderación
+    end note
+
+    cDec -[#green]-> [*]
+    note on link
+    [contenido aprobado conforme a normas]
+    <b>Sistema</b> devuelve Publicacion a estado Publicada
+    end note
+
+    cDec -[#orange]-> [*]
+    note on link
+    [contenido incumple normas]
+    <b>Sistema</b> cambia Publicacion a estado Oculta y notifica al autor
+    end note
+
+    EvaluandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+moderarPublicacion -[#green]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion EnModeracion -> Publicada
+end note
+
+moderarPublicacion -[#orange]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+Publicacion EnModeracion -> Oculta
+end note
+
+moderarPublicacion -[#red]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+moderarPublicacion -[#blue]-> PUBLICACION_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

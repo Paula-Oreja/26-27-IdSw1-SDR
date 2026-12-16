@@ -1,0 +1,58 @@
+@startuml aprobarYPublicarOferta
+skinparam linetype polyline
+
+state OFERTA_ABIERTO
+state OFERTAS_ABIERTO
+state OFERTA_ABIERTO_SALIDA as "OFERTA_ABIERTO"
+
+OFERTA_ABIERTO -[#green]-> aprobarYPublicarOferta
+note on link
+<b>Administrador</b> solicita aprobar y publicar la oferta de empleo
+end note
+
+state aprobarYPublicarOferta as "aprobarYPublicarOferta()" {
+    state c <<choice>>
+    state " " as ConfirmandoPublicacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoPublicacion
+    note on link
+    [OfertaEmpleo.estado == PendienteRevision y Empresa.estado == Validada]
+    <b>Sistema</b> presenta resumen de la oferta (puesto, ubicacion, contrato, rangoSalarial)
+    <b>Sistema</b> permite solicitar confirmar publicación / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [OfertaEmpleo.estado != PendienteRevision o Empresa no Validada]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoPublicacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> confirma aprobación y publicación
+    <b>Sistema</b> cambia OfertaEmpleo a Publicada, notifica a la Empresa y la muestra a Alumni
+    end note
+
+    ConfirmandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+}
+
+aprobarYPublicarOferta -[#green]-> OFERTAS_ABIERTO
+note on link
+OfertaEmpleo PendienteRevision -> Publicada
+end note
+
+aprobarYPublicarOferta -[#red]-> OFERTA_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+aprobarYPublicarOferta -[#blue]-> OFERTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

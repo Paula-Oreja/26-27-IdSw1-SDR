@@ -1,0 +1,57 @@
+@startuml cancelarInscripcion
+skinparam linetype polyline
+
+state EVENTO_ABIERTO
+state EVENTO_ABIERTO_SALIDA as "EVENTO_ABIERTO"
+
+EVENTO_ABIERTO -[#green]-> cancelarInscripcion
+note on link
+<b>Alumni</b> solicita cancelar su inscripción al evento
+end note
+
+state cancelarInscripcion as "cancelarInscripcion()" {
+    state c <<choice>>
+    state " " as ConfirmandoCancelacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoCancelacion
+    note on link
+    [Alumni inscrito y Evento.estado == Publicado o Cerrado]
+    <b>Sistema</b> advierte que liberará su plaza y revocará la autorización asociada
+    <b>Sistema</b> permite solicitar confirmar / cancelar
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Alumni no inscrito o Evento ya Finalizado/Cancelado]
+    <b>Sistema</b> presenta mensaje de bloqueo
+    end note
+
+    ConfirmandoCancelacion -[#green]-> [*]
+    note on link
+    <b>Alumni</b> confirma cancelación
+    <b>Sistema</b> elimina la inscripción, libera plaza y revoca AutorizacionDatos del evento
+    end note
+
+    ConfirmandoCancelacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar operación
+    end note
+}
+
+cancelarInscripcion -[#green]-> EVENTO_ABIERTO_SALIDA
+note on link
+inscripción cancelada; plaza liberada y AutorizacionDatos -> Revocada
+end note
+
+cancelarInscripcion -[#red]-> EVENTO_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+cancelarInscripcion -[#blue]-> EVENTO_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

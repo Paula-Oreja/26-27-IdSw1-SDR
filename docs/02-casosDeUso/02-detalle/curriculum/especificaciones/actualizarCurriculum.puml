@@ -1,0 +1,69 @@
+@startuml actualizarCurriculum
+skinparam linetype polyline
+
+state PERFIL_ABIERTO
+state PERFIL_ABIERTO_SALIDA as "PERFIL_ABIERTO"
+
+PERFIL_ABIERTO -[#green]-> actualizarCurriculum
+note on link
+<b>Alumni</b> solicita actualizar su currículum con una nueva versión
+end note
+
+state actualizarCurriculum as "actualizarCurriculum()" {
+    state cPre <<choice>>
+    state " " as SubiendoNuevaVersion
+    state cVal <<choice>>
+
+    [*] -[#green]-> cPre
+
+    cPre -[#green]-> SubiendoNuevaVersion
+    note on link
+    [Curriculum.estado == Cargado o Actualizado]
+    <b>Sistema</b> muestra archivo actual y fechaActualizacion
+    <b>Sistema</b> permite seleccionar nuevo archivo y solicitar guardar / cancelar
+    end note
+
+    cPre -[#red]-> [*]
+    note on link
+    [Curriculum.estado == Vacio o Eliminado]
+    <b>Sistema</b> informa que no hay CV cargado (debe usar incorporarCurriculum())
+    end note
+
+    SubiendoNuevaVersion -[#green]-> cVal
+    note on link
+    <b>Alumni</b> selecciona nueva versión y solicita sustituir
+    end note
+
+    cVal -[#green]-> [*]
+    note on link
+    [formato PDF/DOCX y tamaño válidos]
+    <b>Sistema</b> sustituye archivo, actualiza fechaActualizacion y deja Curriculum en Actualizado
+    end note
+
+    cVal -[#red]-> SubiendoNuevaVersion
+    note on link
+    [archivo inválido o tamaño excedido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    SubiendoNuevaVersion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+actualizarCurriculum -[#green]-> PERFIL_ABIERTO_SALIDA
+note on link
+Curriculum Cargado/Actualizado -> Actualizado
+end note
+
+actualizarCurriculum -[#red]-> PERFIL_ABIERTO_SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+actualizarCurriculum -[#blue]-> PERFIL_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

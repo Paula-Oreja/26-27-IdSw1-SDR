@@ -1,0 +1,54 @@
+@startuml abrirEventos
+skinparam linetype polyline
+
+state INICIO_ABIERTO
+state COMUNIDAD_ABIERTO
+state EVENTO_ABIERTO
+state SISTEMA_DISPONIBLE
+state EVENTOS_ABIERTO
+
+INICIO_ABIERTO -[#green]-> abrirEventos
+note on link
+<b>Alumni</b> solicita abrir eventos
+end note
+
+COMUNIDAD_ABIERTO -[#green]-> abrirEventos
+note on link
+<b>Alumni</b> solicita ver eventos de la comunidad
+end note
+
+EVENTO_ABIERTO -[#green]-> abrirEventos
+note on link
+<b>Alumni</b> o <b>Administrador</b> solicita volver al listado de eventos
+end note
+
+SISTEMA_DISPONIBLE -[#green]-> abrirEventos
+note on link
+<b>Administrador</b> solicita abrir gestión de eventos
+end note
+
+state abrirEventos as "abrirEventos()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Alumni]
+    <b>Sistema</b> muestra eventos en estado Publicado/Cerrado y propuestas propias
+    (titulo, modalidad, fecha, aforo, estado)
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [rol == Administrador]
+    <b>Sistema</b> muestra todos los eventos incluyendo Propuesto y EnRevision
+    para revisión, publicación o cancelación
+    end note
+}
+
+abrirEventos -[#green]-> EVENTOS_ABIERTO
+note on link
+listado de eventos abierto
+end note
+@enduml

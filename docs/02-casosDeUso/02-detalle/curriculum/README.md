@@ -29,15 +29,37 @@ Incorporación, actualización de versiones y eliminación del documento de curr
 | `actualizarCurriculum()` | Alumni | `[Actualizar]` | Sustituye el currículum existente por una nueva versión actualizada. |
 | `eliminarCurriculum()` | Alumni | `[Eliminar]` | Elimina el archivo del currículum del perfil y revoca el acceso asociado. |
 
-## Especificación (Casos de Uso)
+## Especificaciones de Casos de Uso
+
+### `incorporarCurriculum()`
 
 <div align="center">
 
-![Especificación - Currículum](./especificacion.svg)
+![Especificación - incorporarCurriculum()](./especificaciones/incorporarCurriculum.svg)
 
 </div>
 
-- [Código PlantUML de Especificación](./especificacion.puml)
+- [Código PlantUML — `incorporarCurriculum()`](./especificaciones/incorporarCurriculum.puml)
+
+### `actualizarCurriculum()`
+
+<div align="center">
+
+![Especificación - actualizarCurriculum()](./especificaciones/actualizarCurriculum.svg)
+
+</div>
+
+- [Código PlantUML — `actualizarCurriculum()`](./especificaciones/actualizarCurriculum.puml)
+
+### `eliminarCurriculum()`
+
+<div align="center">
+
+![Especificación - eliminarCurriculum()](./especificaciones/eliminarCurriculum.svg)
+
+</div>
+
+- [Código PlantUML — `eliminarCurriculum()`](./especificaciones/eliminarCurriculum.puml)
 
 ## Diagrama de Estados (Formato CRUD)
 

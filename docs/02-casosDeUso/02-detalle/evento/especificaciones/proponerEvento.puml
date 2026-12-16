@@ -1,0 +1,57 @@
+@startuml proponerEvento
+skinparam linetype polyline
+
+state EVENTOS_ABIERTO
+state EVENTO_ABIERTO
+state EVENTOS_ABIERTO_SALIDA as "EVENTOS_ABIERTO"
+
+EVENTOS_ABIERTO -[#green]-> proponerEvento
+note on link
+<b>Alumni</b> solicita proponer un nuevo evento
+end note
+
+state proponerEvento as "proponerEvento()" {
+    state " " as IntroduciendoEvento
+    state c <<choice>>
+
+    [*] -[#green]-> IntroduciendoEvento
+    note on link
+    <b>Sistema</b> presenta formulario de Evento (titulo, modalidad, fecha, aforo y ComunidadAlumni)
+    <b>Sistema</b> permite solicitar enviar a revisión / cancelar
+    end note
+
+    IntroduciendoEvento -[#green]-> c
+    note on link
+    <b>Alumni</b> completa los datos del evento
+    <b>Alumni</b> solicita enviar a revisión
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos, fecha futura y aforo > 0]
+    <b>Sistema</b> crea Evento en estado Propuesto y lo envía a EnRevision
+    <b>Sistema</b> notifica al Administrador la nueva propuesta
+    end note
+
+    c -[#red]-> IntroduciendoEvento
+    note on link
+    [datos inválidos, fecha pasada o aforo <= 0]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    IntroduciendoEvento -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+proponerEvento -[#green]-> EVENTO_ABIERTO
+note on link
+Evento [*] -> Propuesto -> EnRevision
+end note
+
+proponerEvento -[#blue]-> EVENTOS_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml

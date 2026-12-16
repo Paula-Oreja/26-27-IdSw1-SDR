@@ -1,0 +1,51 @@
+@startuml revisarCandidatura
+skinparam linetype polyline
+
+state CANDIDATURA_ABIERTO
+state CANDIDATURA_ABIERTO_SALIDA as "CANDIDATURA_ABIERTO"
+
+CANDIDATURA_ABIERTO -[#green]-> revisarCandidatura
+note on link
+<b>Empresa</b> solicita revisar la candidatura recibida
+end note
+
+state revisarCandidatura as "revisarCandidatura()" {
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> [*]
+    note on link
+    [Candidatura.estado == Enviada y AutorizacionDatos.estado == Otorgada]
+    <b>Sistema</b> muestra PerfilProfesional, ExperienciaLaboral y Curriculum del Alumni
+    <b>Sistema</b> cambia Candidatura de Enviada a EnRevision
+    end note
+
+    c -[#orange]-> [*]
+    note on link
+    [Candidatura.estado == EnRevision o EnEntrevista y AutorizacionDatos == Otorgada]
+    <b>Sistema</b> muestra nuevamente los datos autorizados sin cambiar de estado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Candidatura Retirada/finalizada o AutorizacionDatos revocada/expirada]
+    <b>Sistema</b> bloquea el acceso a los datos personales del candidato
+    end note
+}
+
+revisarCandidatura -[#green]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+Candidatura Enviada -> EnRevision
+end note
+
+revisarCandidatura -[#orange]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+consulta en estado actual, self-loop
+end note
+
+revisarCandidatura -[#red]-> CANDIDATURA_ABIERTO_SALIDA
+note on link
+bloqueada, acceso a datos no autorizado
+end note
+@enduml

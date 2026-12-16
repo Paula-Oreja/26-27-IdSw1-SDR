@@ -1,0 +1,56 @@
+@startuml crearPublicacion
+skinparam linetype polyline
+
+state PUBLICACIONES_ABIERTO
+state PUBLICACION_ABIERTO
+state PUBLICACIONES_ABIERTO_SALIDA as "PUBLICACIONES_ABIERTO"
+
+PUBLICACIONES_ABIERTO -[#green]-> crearPublicacion
+note on link
+<b>Alumni</b> solicita crear una nueva publicación
+end note
+
+state crearPublicacion as "crearPublicacion()" {
+    state " " as RedactandoPublicacion
+    state c <<choice>>
+
+    [*] -[#green]-> RedactandoPublicacion
+    note on link
+    <b>Sistema</b> presenta formulario de Publicacion (titulo, tipo, comunidad y contenido)
+    <b>Sistema</b> permite solicitar guardar borrador / cancelar
+    end note
+
+    RedactandoPublicacion -[#green]-> c
+    note on link
+    <b>Alumni</b> introduce los datos de la publicación
+    <b>Alumni</b> solicita guardar borrador
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos válidos]
+    <b>Sistema</b> crea Publicacion con fecha actual en estado Borrador
+    end note
+
+    c -[#red]-> RedactandoPublicacion
+    note on link
+    [titulo o contenido vacío o inválido]
+    <b>Sistema</b> presenta mensaje de error de validación
+    end note
+
+    RedactandoPublicacion -[#blue]-> [*]
+    note on link
+    <b>Alumni</b> solicita cancelar
+    end note
+}
+
+crearPublicacion -[#green]-> PUBLICACION_ABIERTO
+note on link
+Publicacion [*] -> Borrador
+end note
+
+crearPublicacion -[#blue]-> PUBLICACIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+@enduml
