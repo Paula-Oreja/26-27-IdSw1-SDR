@@ -6,125 +6,38 @@
 [![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/01-modeloDeDominio/README.md)
 [![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](../../../../docs/02-casosDeUso/README.md)
 [![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](../../../../docs/02-casosDeUso/02-detalle/README.md)
+[![Secuencia](https://img.shields.io/badge/Secuencia-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 [![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../../docs/99-recursos/README.md)
 
-[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **empresa**
+[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **Empresa**
 
 </div>
 
 ---
 <!-- NAV:END -->
 
-# Empresa
+# Paquete: Empresa
 
-**Ámbito:** Ámbito Empresarial
+**Ámbito:** Ámbito Empresarial · **Casos de uso:** 8
 
 Gestión de la ficha de empresa colaboradora y control administrativo de validación, rechazo, suspensión, reactivación y baja.
 
-## Catálogo de Casos de Uso del Paquete
+> **Entidad asociada:** Consulta el ciclo de vida completo en el [Diagrama de Estados de `Empresa`](../../../01-modeloDeDominio/diagramasDeEstado/empresa/diagramaEstados.svg).
 
-| Caso de Uso | Actor(es) | Operación CRUD | Descripción |
-| :--- | :--- | :---: | :--- |
-| `abrirEmpresas()` | Administrador | `[Leer]` | Muestra el listado de empresas registradas y pendientes de validación (`EMPRESAS_ABIERTO`). |
-| `abrirEmpresa()` | Empresa, Administrador | `[Leer]` | Abre la ficha detallada de la empresa (`EMPRESA_ABIERTO`). |
-| `editarEmpresa()` | Empresa | `[Actualizar]` | Actualiza los datos corporativos y documentación de la ficha propia. |
-| `validarEmpresa()` | Administrador | `[Leer / Actualizar]` | Valida la documentación y habilita a la empresa (`Validada`). |
-| `rechazarEmpresa()` | Administrador | `[Leer / Actualizar]` | Rechaza el alta indicando motivo para posible corrección (`Rechazada`). |
-| `suspenderEmpresa()` | Administrador | `[Actualizar]` | Suspende temporalmente la empresa y oculta sus ofertas (`Suspendida`). |
-| `reactivarEmpresa()` | Administrador | `[Actualizar]` | Reactiva una empresa suspendida devolviéndola a `Validada`. |
-| `darDeBajaEmpresa()` | Empresa, Administrador | `[Eliminar]` | Da de baja la empresa (baja voluntaria o definitiva por administración -> `Inactiva`). |
+## Casos de Uso del Paquete
 
-## Especificaciones de Casos de Uso
+Cada caso de uso dispone de su propia carpeta con su diagrama de especificación detallado y documentación explicativa.
 
-### `abrirEmpresas()`
-
-<div align="center">
-
-![Especificación - abrirEmpresas()](./especificaciones/abrirEmpresas.svg)
-
-</div>
-
-- [Código PlantUML — `abrirEmpresas()`](./especificaciones/abrirEmpresas.puml)
-
-### `abrirEmpresa()`
-
-<div align="center">
-
-![Especificación - abrirEmpresa()](./especificaciones/abrirEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `abrirEmpresa()`](./especificaciones/abrirEmpresa.puml)
-
-### `editarEmpresa()`
-
-<div align="center">
-
-![Especificación - editarEmpresa()](./especificaciones/editarEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `editarEmpresa()`](./especificaciones/editarEmpresa.puml)
-
-### `validarEmpresa()`
-
-<div align="center">
-
-![Especificación - validarEmpresa()](./especificaciones/validarEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `validarEmpresa()`](./especificaciones/validarEmpresa.puml)
-
-### `rechazarEmpresa()`
-
-<div align="center">
-
-![Especificación - rechazarEmpresa()](./especificaciones/rechazarEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `rechazarEmpresa()`](./especificaciones/rechazarEmpresa.puml)
-
-### `suspenderEmpresa()`
-
-<div align="center">
-
-![Especificación - suspenderEmpresa()](./especificaciones/suspenderEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `suspenderEmpresa()`](./especificaciones/suspenderEmpresa.puml)
-
-### `reactivarEmpresa()`
-
-<div align="center">
-
-![Especificación - reactivarEmpresa()](./especificaciones/reactivarEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `reactivarEmpresa()`](./especificaciones/reactivarEmpresa.puml)
-
-### `darDeBajaEmpresa()`
-
-<div align="center">
-
-![Especificación - darDeBajaEmpresa()](./especificaciones/darDeBajaEmpresa.svg)
-
-</div>
-
-- [Código PlantUML — `darDeBajaEmpresa()`](./especificaciones/darDeBajaEmpresa.puml)
-
-## Diagrama de Estados (Formato CRUD)
-
-<div align="center">
-
-![Diagrama de Estados - Empresa](./diagramaEstados.svg)
-
-</div>
-
-- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
+| Caso de Uso | Actor(es) | CRUD | Contexto (Entrada → Salida) | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| [`abrirEmpresas()`](./abrirEmpresas/README.md) | Administrador | `[Leer]` | `SISTEMA_DISPONIBLE`, `EMPRESA_ABIERTO` → `EMPRESAS_ABIERTO` | Muestra el listado de empresas registradas y pendientes de validación (`EMPRESAS_ABIERTO`). |
+| [`abrirEmpresa()`](./abrirEmpresa/README.md) | Empresa, Administrador | `[Leer]` | `INICIO_ABIERTO`, `EMPRESAS_ABIERTO` → `EMPRESA_ABIERTO` | Abre la ficha detallada de la empresa (`EMPRESA_ABIERTO`). |
+| [`editarEmpresa()`](./editarEmpresa/README.md) | Empresa | `[Actualizar]` | `EMPRESA_ABIERTO` → `EMPRESA_ABIERTO` | Actualiza los datos corporativos y documentación de la ficha propia. |
+| [`validarEmpresa()`](./validarEmpresa/README.md) | Administrador | `[Leer / Actualizar]` | `EMPRESA_ABIERTO` → `EMPRESAS_ABIERTO`, `EMPRESA_ABIERTO` | Valida la documentación y habilita a la empresa (`Validada`). |
+| [`rechazarEmpresa()`](./rechazarEmpresa/README.md) | Administrador | `[Leer / Actualizar]` | `EMPRESA_ABIERTO` → `EMPRESAS_ABIERTO`, `EMPRESA_ABIERTO` | Rechaza el alta indicando motivo para posible corrección (`Rechazada`). |
+| [`suspenderEmpresa()`](./suspenderEmpresa/README.md) | Administrador | `[Actualizar]` | `EMPRESA_ABIERTO` → `EMPRESA_ABIERTO` | Suspende temporalmente la empresa y oculta sus ofertas (`Suspendida`). |
+| [`reactivarEmpresa()`](./reactivarEmpresa/README.md) | Administrador | `[Actualizar]` | `EMPRESA_ABIERTO` → `EMPRESA_ABIERTO` | Reactiva una empresa suspendida devolviéndola a `Validada`. |
+| [`darDeBajaEmpresa()`](./darDeBajaEmpresa/README.md) | Empresa, Administrador | `[Eliminar]` | `EMPRESA_ABIERTO` → `SESION_CERRADA`, `EMPRESAS_ABIERTO`, `EMPRESA_ABIERTO` | Da de baja la empresa (baja voluntaria o definitiva por administración -> `Inactiva`). |
 
 <!-- FOOTER:START -->
 

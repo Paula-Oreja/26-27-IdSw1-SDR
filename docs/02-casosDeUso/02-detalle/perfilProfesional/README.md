@@ -6,125 +6,38 @@
 [![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/01-modeloDeDominio/README.md)
 [![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](../../../../docs/02-casosDeUso/README.md)
 [![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](../../../../docs/02-casosDeUso/02-detalle/README.md)
+[![Secuencia](https://img.shields.io/badge/Secuencia-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 [![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../../docs/99-recursos/README.md)
 
-[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **perfilProfesional**
+[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **Perfil Profesional**
 
 </div>
 
 ---
 <!-- NAV:END -->
 
-# Perfil Profesional
+# Paquete: Perfil Profesional
 
-**Ámbito:** Ámbito Social
+**Ámbito:** Ámbito Social · **Casos de uso:** 8
 
 Gestión del perfil profesional propio del Alumni, su historial de experiencia laboral y la verificación por parte del Administrador.
 
-## Catálogo de Casos de Uso del Paquete
+> **Entidad asociada:** Consulta el ciclo de vida completo en el [Diagrama de Estados de `PerfilProfesional`](../../../01-modeloDeDominio/diagramasDeEstado/perfilProfesional/diagramaEstados.svg).
 
-| Caso de Uso | Actor(es) | Operación CRUD | Descripción |
-| :--- | :--- | :---: | :--- |
-| `abrirPerfiles()` | Administrador | `[Leer]` | Muestra el listado de perfiles profesionales para supervisión y verificación (`PERFILES_ABIERTO`). |
-| `abrirPerfil()` | Alumni, Administrador | `[Leer]` | Accede a la vista del perfil profesional (`PERFIL_ABIERTO`). |
-| `editarPerfilPropio()` | Alumni | `[Actualizar]` | Actualiza titular, idiomas, intereses y ubicación del perfil profesional propio. |
-| `anadirExperiencia()` | Alumni | `[Crear]` | Registra una nueva `ExperienciaLaboral` asociada al perfil profesional. |
-| `eliminarExperiencia()` | Alumni | `[Eliminar]` | Elimina una `ExperienciaLaboral` existente del perfil profesional. |
-| `desactivarPerfil()` | Alumni | `[Eliminar]` | Desactiva temporalmente el perfil (`Inactivo`), ocultándolo a empresas y comunidad. |
-| `reactivarPerfil()` | Alumni | `[Actualizar]` | Reactiva un perfil inactivo devolviéndolo a su estado previo (`Verificado` o `Incompleto`). |
-| `verificarPerfil()` | Administrador | `[Leer / Actualizar]` | Revisa la información completada por el Alumni y marca el perfil como `Verificado` o solicita correcciones. |
+## Casos de Uso del Paquete
 
-## Especificaciones de Casos de Uso
+Cada caso de uso dispone de su propia carpeta con su diagrama de especificación detallado y documentación explicativa.
 
-### `abrirPerfiles()`
-
-<div align="center">
-
-![Especificación - abrirPerfiles()](./especificaciones/abrirPerfiles.svg)
-
-</div>
-
-- [Código PlantUML — `abrirPerfiles()`](./especificaciones/abrirPerfiles.puml)
-
-### `abrirPerfil()`
-
-<div align="center">
-
-![Especificación - abrirPerfil()](./especificaciones/abrirPerfil.svg)
-
-</div>
-
-- [Código PlantUML — `abrirPerfil()`](./especificaciones/abrirPerfil.puml)
-
-### `editarPerfilPropio()`
-
-<div align="center">
-
-![Especificación - editarPerfilPropio()](./especificaciones/editarPerfilPropio.svg)
-
-</div>
-
-- [Código PlantUML — `editarPerfilPropio()`](./especificaciones/editarPerfilPropio.puml)
-
-### `anadirExperiencia()`
-
-<div align="center">
-
-![Especificación - anadirExperiencia()](./especificaciones/anadirExperiencia.svg)
-
-</div>
-
-- [Código PlantUML — `anadirExperiencia()`](./especificaciones/anadirExperiencia.puml)
-
-### `eliminarExperiencia()`
-
-<div align="center">
-
-![Especificación - eliminarExperiencia()](./especificaciones/eliminarExperiencia.svg)
-
-</div>
-
-- [Código PlantUML — `eliminarExperiencia()`](./especificaciones/eliminarExperiencia.puml)
-
-### `desactivarPerfil()`
-
-<div align="center">
-
-![Especificación - desactivarPerfil()](./especificaciones/desactivarPerfil.svg)
-
-</div>
-
-- [Código PlantUML — `desactivarPerfil()`](./especificaciones/desactivarPerfil.puml)
-
-### `reactivarPerfil()`
-
-<div align="center">
-
-![Especificación - reactivarPerfil()](./especificaciones/reactivarPerfil.svg)
-
-</div>
-
-- [Código PlantUML — `reactivarPerfil()`](./especificaciones/reactivarPerfil.puml)
-
-### `verificarPerfil()`
-
-<div align="center">
-
-![Especificación - verificarPerfil()](./especificaciones/verificarPerfil.svg)
-
-</div>
-
-- [Código PlantUML — `verificarPerfil()`](./especificaciones/verificarPerfil.puml)
-
-## Diagrama de Estados (Formato CRUD)
-
-<div align="center">
-
-![Diagrama de Estados - Perfil Profesional](./diagramaEstados.svg)
-
-</div>
-
-- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
+| Caso de Uso | Actor(es) | CRUD | Contexto (Entrada → Salida) | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| [`abrirPerfiles()`](./abrirPerfiles/README.md) | Administrador | `[Leer]` | `SISTEMA_DISPONIBLE`, `PERFIL_ABIERTO` → `PERFILES_ABIERTO` | Muestra el listado de perfiles profesionales para supervisión y verificación (`PERFILES_ABIERTO`). |
+| [`abrirPerfil()`](./abrirPerfil/README.md) | Alumni, Administrador | `[Leer]` | `INICIO_ABIERTO`, `PERFILES_ABIERTO` → `PERFIL_ABIERTO` | Accede a la vista del perfil profesional (`PERFIL_ABIERTO`). |
+| [`editarPerfilPropio()`](./editarPerfilPropio/README.md) | Alumni | `[Actualizar]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Actualiza titular, idiomas, intereses y ubicación del perfil profesional propio. |
+| [`anadirExperiencia()`](./anadirExperiencia/README.md) | Alumni | `[Crear]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Registra una nueva `ExperienciaLaboral` asociada al perfil profesional. |
+| [`eliminarExperiencia()`](./eliminarExperiencia/README.md) | Alumni | `[Eliminar]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Elimina una `ExperienciaLaboral` existente del perfil profesional. |
+| [`desactivarPerfil()`](./desactivarPerfil/README.md) | Alumni | `[Eliminar]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Desactiva temporalmente el perfil (`Inactivo`), ocultándolo a empresas y comunidad. |
+| [`reactivarPerfil()`](./reactivarPerfil/README.md) | Alumni | `[Actualizar]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Reactiva un perfil inactivo devolviéndolo a su estado previo (`Verificado` o `Incompleto`). |
+| [`verificarPerfil()`](./verificarPerfil/README.md) | Administrador | `[Leer / Actualizar]` | `PERFIL_ABIERTO` → `PERFIL_ABIERTO` | Revisa la información completada por el Alumni y marca el perfil como `Verificado` o solicita correcciones. |
 
 <!-- FOOTER:START -->
 

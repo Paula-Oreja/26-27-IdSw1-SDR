@@ -1,0 +1,68 @@
+@startuml
+title Secuencia - Sección 1: Ámbito Social (Perfil, Privacidad, Comunidad y Eventos)
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #555555
+    ActorBorderColor #555555
+    LifeLineBorderColor #777777
+    ParticipantBackgroundColor #FAFAFA
+    ParticipantBorderColor #555555
+}
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+entity PerfilProfesional
+entity Publicacion
+entity Evento
+entity AutorizacionDatos
+actor Administrador
+
+== Perfil Profesional, Currículum y Privacidad ==
+
+Alumni -> Sistema : editarPerfilPropio() / anadirExperiencia() / incorporarCurriculum()
+Sistema -> PerfilProfesional : actualizarPerfil(estado = Completo)
+PerfilProfesional --> Sistema : perfilPendienteVerificacion
+Alumni -> Sistema : configurarPrivacidad()
+Sistema --> Alumni : confirmarPrivacidadActualizada()
+
+Administrador -> Sistema : verificarPerfil()
+Sistema -> PerfilProfesional : marcarVerificado(estado = Verificado)
+PerfilProfesional --> Sistema : perfilVerificado
+Sistema --> Alumni : notificarPerfilVerificado()
+
+== Comunidad, Publicaciones y Moderación ==
+
+Alumni -> Sistema : unirseAComunidad() / crearPublicacion() / publicar()
+Sistema -> Publicacion : registrarPublicacion(estado = Publicada)
+Publicacion --> Sistema : publicacionActiva
+
+opt Contenido reportado para moderación
+    Alumni -> Sistema : reportarContenido()
+    Sistema -> Publicacion : marcarEnModeracion(estado = EnModeracion)
+    Administrador -> Sistema : moderarPublicacion()
+    alt Contenido conforme a normas
+        Sistema -> Publicacion : aprobarContenido(estado = Publicada)
+    else Contenido inapropiado
+        Sistema -> Publicacion : ocultarContenido(estado = Oculta)
+    end
+end
+
+== Propuesta, Publicación e Inscripción en Evento ==
+
+Alumni -> Sistema : proponerEvento()
+Sistema -> Evento : registrarPropuesta(estado = EnRevision)
+Sistema -> Administrador : notificarEventoPendiente()
+
+Administrador -> Sistema : aprobarYPublicarEvento()
+Sistema -> Evento : publicarEvento(estado = Publicado)
+Sistema --> Alumni : mostrarEventoDisponible()
+
+Alumni -> Sistema : inscribirseEnEvento()
+Sistema -> AutorizacionDatos : otorgarAutorizacion(finalidad = "Imagen y asistencia en evento")
+AutorizacionDatos --> Sistema : autorizacionConfirmada(estado = Otorgada)
+Sistema -> Evento : registrarParticipacion(idAlumni)
+Evento --> Sistema : plazaConfirmada
+Sistema --> Alumni : confirmarInscripcionEvento()
+@enduml

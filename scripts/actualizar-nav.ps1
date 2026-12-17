@@ -23,6 +23,17 @@ function Get-FriendlyName {
         "02-detalle" { return "Detalle" }
         "03-diagramasSecuencia" { return "Diagramas de Secuencia" }
         "99-recursos" { return "Recursos" }
+        "acceso" { return "Acceso" }
+        "autorizacionDatos" { return "Autorización de Datos" }
+        "candidatura" { return "Candidatura" }
+        "comunidadAlumni" { return "Comunidad Alumni" }
+        "curriculum" { return "Currículum" }
+        "empresa" { return "Empresa" }
+        "evento" { return "Evento" }
+        "ofertaEmpleo" { return "Oferta de Empleo" }
+        "perfilProfesional" { return "Perfil Profesional" }
+        "privacidad" { return "Privacidad" }
+        "publicacion" { return "Publicación" }
         default { return $Segment }
     }
 }
@@ -61,6 +72,7 @@ function Build-TopNav {
 [![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](${prefix}docs/01-modeloDeDominio/README.md)
 [![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](${prefix}docs/02-casosDeUso/README.md)
 [![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](${prefix}docs/02-casosDeUso/02-detalle/README.md)
+[![Secuencia](https://img.shields.io/badge/Secuencia-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](${prefix}docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 [![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](${prefix}docs/99-recursos/README.md)
 
 $crumb
@@ -81,8 +93,9 @@ function Build-FooterNav {
     }
     $grandParentRel = $grandParent.Substring($rootPath.Length + 1).Replace('\', '/')
 
-    # Solo agregar Anterior / Siguiente en sesiones y detalle de casos de uso
-    if ($grandParentRel -ne "docs/00-sesiones" -and $grandParentRel -ne "docs/02-casosDeUso/02-detalle") {
+    # Agregar Anterior / Siguiente en sesiones, paquetes de detalle y cada CU individual
+    $isDetalleCu = $grandParentRel -like "docs/02-casosDeUso/02-detalle/*"
+    if ($grandParentRel -ne "docs/00-sesiones" -and $grandParentRel -ne "docs/02-casosDeUso/02-detalle" -and -not $isDetalleCu) {
         return ""
     }
 
@@ -94,7 +107,8 @@ function Build-FooterNav {
     }
 
     $prevLink = if ($idx -gt 0) { "[&larr; $($siblings[$idx - 1].Name)](../$($siblings[$idx - 1].Name)/README.md)" } else { "" }
-    $upLink   = "[Volver al indice](../README.md)"
+    $upLabel  = if ($isDetalleCu) { "Volver al paquete" } else { "Volver al indice" }
+    $upLink   = "[$upLabel](../README.md)"
     $nextLink = if ($idx -ge 0 -and $idx -lt ($siblings.Count - 1)) { "[$($siblings[$idx + 1].Name) &rarr;](../$($siblings[$idx + 1].Name)/README.md)" } else { "" }
 
     $parts = @($prevLink, $upLink, $nextLink) | Where-Object { $_ -ne "" }

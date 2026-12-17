@@ -1,0 +1,68 @@
+@startuml
+title Secuencia - Sección 3: Ámbito Empresarial (Presentación y Resolución de Candidatura)
+
+autonumber
+skinparam shadowing false
+skinparam sequence {
+    ArrowColor #555555
+    ActorBorderColor #555555
+    LifeLineBorderColor #777777
+    ParticipantBackgroundColor #FAFAFA
+    ParticipantBorderColor #555555
+}
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+entity OfertaEmpleo
+entity AutorizacionDatos
+entity Candidatura
+actor Empresa
+
+== Consulta de Ofertas y Presentación de Candidatura ==
+
+Alumni -> Sistema : abrirOfertas() / abrirOferta()
+Sistema -> OfertaEmpleo : buscarOfertasPublicadas()
+OfertaEmpleo --> Sistema : ofertasDisponibles
+Sistema --> Alumni : mostrarOfertas()
+
+Alumni -> Sistema : presentarCandidatura(idAlumni, idOferta)
+Sistema -> OfertaEmpleo : verificarDisponibilidad(idOferta)
+OfertaEmpleo --> Sistema : ofertaPublicada
+
+alt Oferta vigente, CV cargado y sin candidatura activa
+    Sistema -> AutorizacionDatos : otorgarAutorizacion(finalidad = "Envío de CV en candidatura")
+    AutorizacionDatos --> Sistema : autorizacionConfirmada(estado = Otorgada)
+    Sistema -> Candidatura : registrarCandidatura(idAlumni, idOferta, cvAdjunto = true)
+    Candidatura --> Sistema : candidaturaCreada(estado = Enviada)
+    Sistema -> Empresa : notificarNuevaCandidatura(idOferta, idCandidatura)
+    Sistema --> Alumni : confirmarCandidaturaPresentada(idCandidatura)
+else Oferta no disponible, sin CV o candidatura duplicada
+    Sistema --> Alumni : informarNoDisponible()
+end
+
+== Revisión y Resolución por la Empresa ==
+
+Empresa -> Sistema : revisarCandidatura(idCandidatura)
+Sistema -> Candidatura : actualizarEstado(estado = EnRevision)
+Candidatura --> Sistema : datosYCvAutorizados
+
+alt Candidato preseleccionado
+    Empresa -> Sistema : preseleccionarCandidato(idCandidatura)
+    Sistema -> Candidatura : actualizarEstado(estado = EnEntrevista)
+    Sistema --> Alumni : notificarConvocatoriaEntrevista()
+
+    alt Candidatura aceptada
+        Empresa -> Sistema : aceptarCandidatura(idCandidatura)
+        Sistema -> Candidatura : actualizarEstado(estado = Seleccionada)
+        Sistema --> Alumni : notificarSeleccion()
+    else Candidatura descartada tras entrevista
+        Empresa -> Sistema : descartarCandidatura(idCandidatura)
+        Sistema -> Candidatura : actualizarEstado(estado = Rechazada)
+        Sistema --> Alumni : notificarCandidaturaDescartada()
+    end
+else Candidatura descartada en revisión
+    Empresa -> Sistema : descartarCandidatura(idCandidatura)
+    Sistema -> Candidatura : actualizarEstado(estado = Rechazada)
+    Sistema --> Alumni : notificarCandidaturaDescartada()
+end
+@enduml

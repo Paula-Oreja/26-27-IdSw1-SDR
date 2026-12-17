@@ -6,136 +6,39 @@
 [![Modelo de Dominio](https://img.shields.io/badge/Modelo%20de%20Dominio-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/01-modeloDeDominio/README.md)
 [![Casos de Uso](https://img.shields.io/badge/Casos%20de%20Uso-FFF?style=flat&logo=blueprint&logoColor=black)](../../../../docs/02-casosDeUso/README.md)
 [![Detalle CU](https://img.shields.io/badge/Detalle%20CU-FFF?style=flat&logo=figma&logoColor=black)](../../../../docs/02-casosDeUso/02-detalle/README.md)
+[![Secuencia](https://img.shields.io/badge/Secuencia-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../../docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 [![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../../docs/99-recursos/README.md)
 
-[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **candidatura**
+[Inicio](../../../../README.md) / [Documentacion](../../../../docs/README.md) / [Casos de Uso](../../../../docs/02-casosDeUso/README.md) / [Detalle](../../../../docs/02-casosDeUso/02-detalle/README.md) / **Candidatura**
 
 </div>
 
 ---
 <!-- NAV:END -->
 
-# Candidatura
+# Paquete: Candidatura
 
-**Ámbito:** Ámbito Empresarial
+**Ámbito:** Ámbito Empresarial · **Casos de uso:** 9
 
 Presentación y retirada de candidaturas por parte del Alumni (con autorización expresa de datos) y evaluación completa por parte de la Empresa.
 
-## Catálogo de Casos de Uso del Paquete
+> **Entidad asociada:** Consulta el ciclo de vida completo en el [Diagrama de Estados de `Candidatura`](../../../01-modeloDeDominio/diagramasDeEstado/candidatura/diagramaEstados.svg).
 
-| Caso de Uso | Actor(es) | Operación CRUD | Descripción |
-| :--- | :--- | :---: | :--- |
-| `abrirCandidaturas()` | Alumni, Empresa | `[Leer]` | Muestra el listado de candidaturas propias (Alumni) o recibidas (Empresa) (`CANDIDATURAS_ABIERTO`). |
-| `abrirCandidatura()` | Alumni, Empresa | `[Leer]` | Muestra el detalle de una candidatura concreta (`CANDIDATURA_ABIERTO`). |
-| `presentarCandidatura()` | Alumni | `[Crear]` | Postula a una oferta `Publicada` adjuntando CV (`<<include>>` `otorgarAutorizacion()`). |
-| `cancelarBorradorCandidatura()` | Alumni | `[Eliminar]` | Cancela y descarta una candidatura en estado `Borrador` antes de enviarla. |
-| `retirarCandidatura()` | Alumni | `[Eliminar]` | Retira una candidatura activa y revoca el acceso de la empresa a los datos. |
-| `revisarCandidatura()` | Empresa | `[Leer / Actualizar]` | Abre y revisa el perfil/CV autorizado del candidato (`EnRevision`). |
-| `preseleccionarCandidato()` | Empresa | `[Actualizar]` | Avanza la candidatura a fase de entrevista (`EnEntrevista`). |
-| `aceptarCandidatura()` | Empresa | `[Actualizar]` | Emite resolución favorable y selecciona al candidato (`Seleccionada`). |
-| `descartarCandidatura()` | Empresa | `[Actualizar]` | Descarta al candidato en revisión o tras entrevista (`Rechazada`). |
+## Casos de Uso del Paquete
 
-## Especificaciones de Casos de Uso
+Cada caso de uso dispone de su propia carpeta con su diagrama de especificación detallado y documentación explicativa.
 
-### `abrirCandidaturas()`
-
-<div align="center">
-
-![Especificación - abrirCandidaturas()](./especificaciones/abrirCandidaturas.svg)
-
-</div>
-
-- [Código PlantUML — `abrirCandidaturas()`](./especificaciones/abrirCandidaturas.puml)
-
-### `abrirCandidatura()`
-
-<div align="center">
-
-![Especificación - abrirCandidatura()](./especificaciones/abrirCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `abrirCandidatura()`](./especificaciones/abrirCandidatura.puml)
-
-### `presentarCandidatura()`
-
-<div align="center">
-
-![Especificación - presentarCandidatura()](./especificaciones/presentarCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `presentarCandidatura()`](./especificaciones/presentarCandidatura.puml)
-
-### `cancelarBorradorCandidatura()`
-
-<div align="center">
-
-![Especificación - cancelarBorradorCandidatura()](./especificaciones/cancelarBorradorCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `cancelarBorradorCandidatura()`](./especificaciones/cancelarBorradorCandidatura.puml)
-
-### `retirarCandidatura()`
-
-<div align="center">
-
-![Especificación - retirarCandidatura()](./especificaciones/retirarCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `retirarCandidatura()`](./especificaciones/retirarCandidatura.puml)
-
-### `revisarCandidatura()`
-
-<div align="center">
-
-![Especificación - revisarCandidatura()](./especificaciones/revisarCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `revisarCandidatura()`](./especificaciones/revisarCandidatura.puml)
-
-### `preseleccionarCandidato()`
-
-<div align="center">
-
-![Especificación - preseleccionarCandidato()](./especificaciones/preseleccionarCandidato.svg)
-
-</div>
-
-- [Código PlantUML — `preseleccionarCandidato()`](./especificaciones/preseleccionarCandidato.puml)
-
-### `aceptarCandidatura()`
-
-<div align="center">
-
-![Especificación - aceptarCandidatura()](./especificaciones/aceptarCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `aceptarCandidatura()`](./especificaciones/aceptarCandidatura.puml)
-
-### `descartarCandidatura()`
-
-<div align="center">
-
-![Especificación - descartarCandidatura()](./especificaciones/descartarCandidatura.svg)
-
-</div>
-
-- [Código PlantUML — `descartarCandidatura()`](./especificaciones/descartarCandidatura.puml)
-
-## Diagrama de Estados (Formato CRUD)
-
-<div align="center">
-
-![Diagrama de Estados - Candidatura](./diagramaEstados.svg)
-
-</div>
-
-- [Código PlantUML de Diagrama de Estados](./diagramaEstados.puml)
+| Caso de Uso | Actor(es) | CRUD | Contexto (Entrada → Salida) | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| [`abrirCandidaturas()`](./abrirCandidaturas/README.md) | Alumni, Empresa | `[Leer]` | `INICIO_ABIERTO`, `OFERTA_ABIERTO`, `CANDIDATURA_ABIERTO` → `CANDIDATURAS_ABIERTO` | Muestra el listado de candidaturas propias (Alumni) o recibidas (Empresa) (`CANDIDATURAS_ABIERTO`). |
+| [`abrirCandidatura()`](./abrirCandidatura/README.md) | Alumni, Empresa | `[Leer]` | `CANDIDATURAS_ABIERTO` → `CANDIDATURA_ABIERTO` | Muestra el detalle de una candidatura concreta (`CANDIDATURA_ABIERTO`). |
+| [`presentarCandidatura()`](./presentarCandidatura/README.md) | Alumni | `[Crear]` | `OFERTA_ABIERTO` → `CANDIDATURA_ABIERTO`, `OFERTA_ABIERTO` | Postula a una oferta `Publicada` adjuntando CV (`<<include>>` `otorgarAutorizacion()`). |
+| [`cancelarBorradorCandidatura()`](./cancelarBorradorCandidatura/README.md) | Alumni | `[Eliminar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURAS_ABIERTO`, `CANDIDATURA_ABIERTO` | Cancela y descarta una candidatura en estado `Borrador` antes de enviarla. |
+| [`retirarCandidatura()`](./retirarCandidatura/README.md) | Alumni | `[Eliminar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURA_ABIERTO` | Retira una candidatura activa y revoca el acceso de la empresa a los datos. |
+| [`revisarCandidatura()`](./revisarCandidatura/README.md) | Empresa | `[Leer / Actualizar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURA_ABIERTO` | Abre y revisa el perfil/CV autorizado del candidato (`EnRevision`). |
+| [`preseleccionarCandidato()`](./preseleccionarCandidato/README.md) | Empresa | `[Actualizar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURA_ABIERTO` | Avanza la candidatura a fase de entrevista (`EnEntrevista`). |
+| [`aceptarCandidatura()`](./aceptarCandidatura/README.md) | Empresa | `[Actualizar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURAS_ABIERTO`, `CANDIDATURA_ABIERTO` | Emite resolución favorable y selecciona al candidato (`Seleccionada`). |
+| [`descartarCandidatura()`](./descartarCandidatura/README.md) | Empresa | `[Actualizar]` | `CANDIDATURA_ABIERTO` → `CANDIDATURAS_ABIERTO`, `CANDIDATURA_ABIERTO` | Descarta al candidato en revisión o tras entrevista (`Rechazada`). |
 
 <!-- FOOTER:START -->
 
