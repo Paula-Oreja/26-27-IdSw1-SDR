@@ -39,7 +39,8 @@
 
 | Artefacto | Descripción | Diagrama | Código |
 | :--- | :--- | :---: | :---: |
-| **Modelo del Dominio (Clases)** | 15 entidades en `Entorno Universitario` (`Alumni`, `Universidad`) y `Empresarial` | [Ver SVG](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg) | [PUML](docs/01-modeloDeDominio/recursos/modeloDeDominio.puml) |
+| **Modelo del Dominio (Vista Cliente)** | 15 entidades en `Entorno Universitario` (`Alumni`, `Universidad`) y `Empresarial` | [Ver SVG](docs/01-modeloDeDominio/recursos/modeloDeDominio.svg) | [PUML](docs/01-modeloDeDominio/recursos/modeloDeDominio.puml) |
+| **Diagrama de Clases Formal** | 15 clases con atributos, multiplicidades, composiciones, agregaciones y dependencias | [Ver SVG](docs/01-modeloDeDominio/recursos/diagramaDeClasesFormal.svg) | [PUML](docs/01-modeloDeDominio/recursos/diagramaDeClasesFormal.puml) |
 | **Diagrama de Objetos** | Instancia completa coherente con las 15 entidades y sus relaciones | [Ver SVG](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.svg) | [PUML](docs/01-modeloDeDominio/recursos/diagramaDeObjetos.puml) |
 
 <details>
