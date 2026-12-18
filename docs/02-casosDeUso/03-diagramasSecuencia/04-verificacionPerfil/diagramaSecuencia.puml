@@ -1,0 +1,21 @@
+@startuml secuencia-verificacion-perfil
+title 4. Verificación del Perfil Profesional
+autonumber
+skinparam shadowing false
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+actor Administrador
+
+Alumni -> Sistema: Completa su perfil, añade experiencia laboral y sube su currículum
+Sistema --> Alumni: Marca el perfil como completo
+Sistema -> Administrador: Notifica perfil pendiente de verificación
+
+alt Perfil correcto
+Administrador -> Sistema: Verifica el perfil profesional
+Sistema --> Alumni: Notifica que su perfil ha sido verificado
+else Faltan datos o hay errores
+Administrador -> Sistema: Solicita correcciones en el perfil
+Sistema --> Alumni: Notifica los ajustes necesarios
+end
+@enduml
