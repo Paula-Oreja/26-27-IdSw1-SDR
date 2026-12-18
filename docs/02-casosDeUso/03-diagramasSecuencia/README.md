@@ -9,46 +9,47 @@
 [![Secuencia](https://img.shields.io/badge/Secuencia-FFF?style=flat&logo=diagramsdotnet&logoColor=black)](../../../docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 [![Recursos](https://img.shields.io/badge/Recursos-FFF?style=flat&logo=gitbook&logoColor=black)](../../../docs/99-recursos/README.md)
 
-[Inicio](../../../README.md) / [Documentacion](../../../docs/README.md) / [Casos de Uso](../../../docs/02-casosDeUso/README.md) / **Diagramas de Secuencia**
+[Inicio](../../../README.md) / [Documentación](../../../docs/README.md) / [Casos de Uso](../../../docs/02-casosDeUso/README.md) / **Diagramas de Secuencia**
 
 </div>
 
 ---
 <!-- NAV:END -->
 
-# Diagramas de Secuencia por Sección
+# Diagramas de Secuencia por Proceso
 
-Flujos de interacción entre actores (`Alumni`, `Empresa`, `Administrador`), la `Plataforma Alumni` y las entidades del dominio, divididos en **3 secciones independientes** para facilitar su lectura y mantenimiento.
+Flujos de interacción en lenguaje de negocio entre los actores (`Alumni`, `Empresa`, `Administrador`) y la `Plataforma Alumni`, divididos en **4 procesos clave** para facilitar su comprensión y validación con el cliente.
 
-| Sección | Ámbito | Actores involucrados | Diagrama |
+| Proceso | Ámbito | Actores involucrados | Diagrama |
 | :--- | :--- | :--- | :---: |
-| [1. Ámbito Social](#1-ámbito-social-perfil-privacidad-comunidad-y-eventos) | Social / Perfil | `Alumni`, `Administrador` | [PlantUML](./01-ambitoSocial/diagramaSecuencia.puml) |
-| [2. Alta de Empresa y Validación de Oferta](#2-ámbito-empresarial-alta-de-empresa-y-validación-de-oferta) | Empresarial | `UsuarioNoLogueado`, `Empresa`, `Administrador` | [PlantUML](./02-empresaYOferta/diagramaSecuencia.puml) |
-| [3. Presentación y Resolución de Candidatura](#3-ámbito-empresarial-presentación-y-resolución-de-candidatura) | Empresarial | `Alumni`, `Empresa` | [PlantUML](./03-presentarCandidatura/diagramaSecuencia.puml) |
+| [1. Candidatura y Proceso de Selección](#1-candidatura-y-proceso-de-selección) | Empresarial | `Alumni`, `Empresa` | [PlantUML](./01-candidaturaYSeleccion/diagramaSecuencia.puml) |
+| [2. Alta de Empresa y Publicación de Oferta](#2-alta-de-empresa-y-publicación-de-oferta) | Empresarial | `Empresa`, `Administrador` | [PlantUML](./02-empresaYOferta/diagramaSecuencia.puml) |
+| [3. Propuesta e Inscripción a un Evento](#3-propuesta-e-inscripción-a-un-evento) | Social / Comunidad | `Alumni`, `Administrador` | [PlantUML](./03-eventos/diagramaSecuencia.puml) |
+| [4. Verificación del Perfil Profesional](#4-verificación-del-perfil-profesional) | Social / Perfil | `Alumni`, `Administrador` | [PlantUML](./04-verificacionPerfil/diagramaSecuencia.puml) |
 
 ---
 
-## 1. Ámbito Social (Perfil, Privacidad, Comunidad y Eventos)
+## 1. Candidatura y Proceso de Selección
 
-Cubre la actualización y verificación del perfil profesional, la configuración de privacidad, la participación y moderación en comunidades y la propuesta, publicación e inscripción en eventos con autorización expresa de datos.
+Muestra la presentación de candidatura con autorización de datos, la revisión del perfil y CV por parte de la empresa, las decisiones del proceso (entrevista, selección o descarte) y la retirada voluntaria o revocación de consentimiento.
 
 <div align="center">
 
-![Secuencia - Ámbito Social](./01-ambitoSocial/diagramaSecuencia.svg)
+![Secuencia - Candidatura y Proceso de Selección](./01-candidaturaYSeleccion/diagramaSecuencia.svg)
 
 </div>
 
-- [Código PlantUML](./01-ambitoSocial/diagramaSecuencia.puml)
+- [Código PlantUML](./01-candidaturaYSeleccion/diagramaSecuencia.puml)
 
 ---
 
-## 2. Ámbito Empresarial: Alta de Empresa y Validación de Oferta
+## 2. Alta de Empresa y Publicación de Oferta
 
-Cubre la solicitud y validación administrativa de una empresa colaboradora, así como la propuesta, revisión y publicación (o rechazo) de ofertas de empleo.
+Muestra la solicitud y validación administrativa de una empresa colaboradora, así como la propuesta, revisión y publicación (o rechazo con correcciones) de una oferta de empleo.
 
 <div align="center">
 
-![Secuencia - Empresa y Oferta](./02-empresaYOferta/diagramaSecuencia.svg)
+![Secuencia - Alta de Empresa y Publicación de Oferta](./02-empresaYOferta/diagramaSecuencia.svg)
 
 </div>
 
@@ -56,14 +57,28 @@ Cubre la solicitud y validación administrativa de una empresa colaboradora, as�
 
 ---
 
-## 3. Ámbito Empresarial: Presentación y Resolución de Candidatura
+## 3. Propuesta e Inscripción a un Evento
 
-Cubre la consulta de ofertas publicadas, la presentación de candidatura con autorización de datos y CV, y el flujo completo de revisión, entrevista y resolución por parte de la empresa.
+Muestra la propuesta de un evento por parte de un Alumni, la revisión y publicación (o rechazo) por el Administrador, y la inscripción posterior de otros Alumni con autorización de datos y control de aforo.
 
 <div align="center">
 
-![Secuencia - Presentar Candidatura](./03-presentarCandidatura/diagramaSecuencia.svg)
+![Secuencia - Propuesta e Inscripción a un Evento](./03-eventos/diagramaSecuencia.svg)
 
 </div>
 
-- [Código PlantUML](./03-presentarCandidatura/diagramaSecuencia.puml)
+- [Código PlantUML](./03-eventos/diagramaSecuencia.puml)
+
+---
+
+## 4. Verificación del Perfil Profesional
+
+Muestra cómo el Alumni completa su perfil profesional, añade experiencia laboral y sube su currículum para que el Administrador lo verifique o solicite correcciones.
+
+<div align="center">
+
+![Secuencia - Verificación del Perfil Profesional](./04-verificacionPerfil/diagramaSecuencia.svg)
+
+</div>
+
+- [Código PlantUML](./04-verificacionPerfil/diagramaSecuencia.puml)
