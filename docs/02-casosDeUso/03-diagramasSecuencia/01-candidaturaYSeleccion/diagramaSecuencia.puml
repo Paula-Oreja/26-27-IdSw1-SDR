@@ -1,0 +1,30 @@
+@startuml secuencia-candidatura-seleccion
+title 1. Candidatura y Proceso de Selección
+autonumber
+skinparam shadowing false
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+actor Empresa
+
+Alumni -> Sistema: Presenta candidatura y autoriza el uso de sus datos
+Sistema -> Empresa: Notifica nueva candidatura recibida
+
+Empresa -> Sistema: Revisa la candidatura
+Sistema --> Empresa: Muestra el perfil profesional y el currículum
+
+alt Candidato avanza en el proceso
+Empresa -> Sistema: Preselecciona al candidato para entrevista
+Sistema --> Alumni: Notifica convocatoria a entrevista
+Empresa -> Sistema: Acepta la candidatura
+Sistema --> Alumni: Notifica selección final
+else Candidato descartado
+Empresa -> Sistema: Descarta la candidatura
+Sistema --> Alumni: Notifica que no continúa en el proceso
+end
+
+opt Retirada voluntaria
+Alumni -> Sistema: Retira la candidatura o revoca su autorización
+Sistema -> Empresa: Bloquea el acceso a los datos y notifica la retirada
+end
+@enduml
