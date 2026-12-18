@@ -14,7 +14,7 @@ package Acceso {
 UsuarioNoLogueado -- iniciarSesion
 Administrador -- cerrarSesion
 Administrador -- abrirPanelAdministracion
-abrirPanelAdministracion ..> iniciarSesion : <<extend>>\n(condición: rol == Administrador)\n(punto: tras validación exitosa)
+abrirPanelAdministracion ..> iniciarSesion : [rol == Administrador]
 
 package PerfilProfesional {
     usecase abrirPerfiles as "abrirPerfiles()"
