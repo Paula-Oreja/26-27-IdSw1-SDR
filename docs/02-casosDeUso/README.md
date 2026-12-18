@@ -25,4 +25,4 @@ Modelado funcional de la plataforma organizado por actor, contexto operativo, de
 | [00 - Actores](./00-actores/README.md) | Diagramas de actores y casos de uso por actor (`Alumni`, `Empresa`, `Administrador`) |
 | [01 - Diagramas de Contexto](./01-diagramasContexto/README.md) | Diagramas de contexto operativo por actor |
 | [02 - Detalle](./02-detalle/README.md) | 11 paquetes independientes con 70 carpetas de caso de uso (diagrama + README explicativo) |
-| [03 - Diagramas de Secuencia](./03-diagramasSecuencia/README.md) | 3 diagramas de secuencia separados por sección (Social, Empresa/Oferta y Candidatura) |
+| [03 - Diagramas de Secuencia](./03-diagramasSecuencia/README.md) | 4 diagramas de secuencia separados por sección|
