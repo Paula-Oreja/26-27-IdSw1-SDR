@@ -1,0 +1,23 @@
+@startuml secuencia-eventos
+title 3. Propuesta e Inscripción a un Evento
+autonumber
+skinparam shadowing false
+
+actor Alumni
+participant "Plataforma Alumni" as Sistema
+actor Administrador
+
+Alumni -> Sistema: Propone un nuevo evento para la comunidad
+Sistema -> Administrador: Notifica propuesta pendiente de revisión
+
+alt Evento aprobado
+Administrador -> Sistema: Aprueba y publica el evento
+Sistema --> Alumni: Muestra el evento disponible en la comunidad
+
+Alumni -> Sistema: Se inscribe en el evento y autoriza el uso de sus datos
+Sistema --> Alumni: Confirma la inscripción y descuenta una plaza
+else Evento rechazado
+Administrador -> Sistema: Rechaza la propuesta de evento
+Sistema --> Alumni: Notifica el rechazo para que pueda editarla
+end
+@enduml
