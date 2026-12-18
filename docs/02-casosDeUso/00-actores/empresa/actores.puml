@@ -16,7 +16,7 @@ UsuarioNoLogueado -- iniciarSesion
 UsuarioNoLogueado -- solicitarAltaEmpresa
 Empresa -- cerrarSesion
 Empresa -- abrirInicio
-abrirInicio ..> iniciarSesion : <<extend>>\n(condición: rol == Empresa)\n(punto: tras validación exitosa)
+abrirInicio ..> iniciarSesion : [rol == Empresa]
 
 package "Empresa" as pkgEmpresa {
     usecase abrirEmpresa as "abrirEmpresa()"
