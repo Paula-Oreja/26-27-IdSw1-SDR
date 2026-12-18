@@ -112,13 +112,14 @@ Cada paquete agrupa sus casos de uso en **carpetas individuales** con su diagram
 
 ---
 
-## 4. [Diagramas de Secuencia por Sección](docs/02-casosDeUso/03-diagramasSecuencia/README.md)
+## 4. [Diagramas de Secuencia por Proceso](docs/02-casosDeUso/03-diagramasSecuencia/README.md)
 
-| Sección | Flujo cubierto | Diagrama | Código |
+| Proceso | Flujo cubierto | Diagrama | Código |
 | :--- | :--- | :---: | :---: |
-| **1. Ámbito Social** | Perfil profesional, privacidad, publicaciones, moderación y eventos | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/01-ambitoSocial/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/01-ambitoSocial/diagramaSecuencia.puml) |
-| **2. Empresa y Oferta** | Solicitud y validación de empresa; propuesta y validación de oferta | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/02-empresaYOferta/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/02-empresaYOferta/diagramaSecuencia.puml) |
-| **3. Candidatura** | Consulta de ofertas, postulación con autorización y resolución empresarial | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/03-presentarCandidatura/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/03-presentarCandidatura/diagramaSecuencia.puml) |
+| **1. Candidatura y Selección** | Postulación con autorización, revisión, entrevista, resolución y retirada | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/01-candidaturaYSeleccion/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/01-candidaturaYSeleccion/diagramaSecuencia.puml) |
+| **2. Empresa y Oferta** | Solicitud y validación de empresa; propuesta y publicación de oferta | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/02-empresaYOferta/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/02-empresaYOferta/diagramaSecuencia.puml) |
+| **3. Eventos** | Propuesta de evento, aprobación administrativa e inscripción con aforo | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/03-eventos/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/03-eventos/diagramaSecuencia.puml) |
+| **4. Verificación de Perfil** | Completado de perfil, experiencia y CV; validación o correcciones | [Ver SVG](docs/02-casosDeUso/03-diagramasSecuencia/04-verificacionPerfil/diagramaSecuencia.svg) | [PUML](docs/02-casosDeUso/03-diagramasSecuencia/04-verificacionPerfil/diagramaSecuencia.puml) |
 
 ---
 
