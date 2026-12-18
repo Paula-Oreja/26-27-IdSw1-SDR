@@ -14,7 +14,7 @@ package Acceso {
 UsuarioNoLogueado -- iniciarSesion
 Alumni -- cerrarSesion
 Alumni -- abrirInicio
-abrirInicio ..> iniciarSesion : <<extend>>\n(condición: rol == Alumni)\n(punto: tras validación exitosa)
+abrirInicio ..> iniciarSesion : [rol == Alumni]
 
 package PerfilProfesional {
     usecase abrirPerfil as "abrirPerfil()"
