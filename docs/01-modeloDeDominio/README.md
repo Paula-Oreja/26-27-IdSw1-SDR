@@ -18,6 +18,7 @@
 
 # Modelo de Dominio
 
+## Modelo del Dominio (Vista Cliente)
 
 <div align="center">
 
@@ -27,6 +28,16 @@
 
 - [Código PlantUML del Modelo de Dominio](./recursos/modeloDeDominio.puml)
 - [Diagramas de Estado de Entidades](./diagramasDeEstado/README.md)
+
+## Diagrama de Clases Formal
+
+<div align="center">
+
+![Diagrama de Clases Formal](./recursos/diagramaDeClasesFormal.svg)
+
+</div>
+
+- [Código PlantUML del Diagrama de Clases Formal](./recursos/diagramaDeClasesFormal.puml)
 
 ## Diagrama de Objetos
 
