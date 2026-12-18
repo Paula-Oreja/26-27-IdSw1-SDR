@@ -1,0 +1,151 @@
+@startuml
+hide circle
+hide empty members
+skinparam linetype polyline
+
+class Alumni {
+  id
+  nombre
+  correo
+  promocion
+  pais
+  estadoCuenta
+}
+
+class Administrador {
+  id
+  nombre
+  correo
+  cargo
+}
+
+class PerfilProfesional {
+  titular
+  idiomas
+  intereses
+  ubicacion
+  estado
+}
+
+class ExperienciaLaboral {
+  puesto
+  empresa
+  periodo
+  actual
+}
+
+class Curriculum {
+  archivo
+  formato
+  fechaActualizacion
+  estado
+}
+
+class ConfiguracionPrivacidad {
+  visibilidadPerfil
+  mostrarContacto
+  mostrarEnEventos
+  compartirConEmpresas
+}
+
+class AutorizacionDatos {
+  finalidad
+  datos
+  fecha
+  vigencia
+  estado
+}
+
+class ComunidadAlumni {
+  nombre
+  ambito
+  miembrosActivos
+}
+
+class Publicacion {
+  titulo
+  fecha
+  tipo
+  estado
+}
+
+class Evento {
+  titulo
+  modalidad
+  fecha
+  aforo
+  estado
+}
+
+class Universidad {
+  nombre
+  siglas
+  ciudad
+  pais
+}
+
+class Titulacion {
+  nombre
+  nivel
+  modalidad
+  creditosECTS
+}
+
+class Empresa {
+  nombre
+  cif
+  sector
+  ubicacion
+  web
+  estado
+}
+
+class OfertaEmpleo {
+  puesto
+  ubicacion
+  contrato
+  rangoSalarial
+  estado
+}
+
+class Candidatura {
+  id
+  fechaPostulacion
+  cvAdjunto
+  consentimientoAceptado
+  estado
+}
+
+' Composiciones (dependencia de existencia)
+Alumni "1" *-d- "1" PerfilProfesional : dispone de >
+Alumni "1" *-d- "1" ConfiguracionPrivacidad : maneja >
+Alumni "1" *-d- "0..1" Curriculum : dispone de >
+PerfilProfesional "1" *-d- "0..*" ExperienciaLaboral : incluye >
+Universidad "1" *-d- "1..*" Titulacion : ofrece >
+
+' Agregaciones y asociaciones del ámbito Alumni / Comunidad
+Alumni "1" -d- "0..*" AutorizacionDatos : otorga >
+Alumni "0..*" -d- "0..*" ComunidadAlumni : pertenece a >
+Alumni "0..*" -d- "0..*" Evento : participa en >
+Alumni "1" -d- "0..*" Publicacion : crea >
+ComunidadAlumni "1" o-d- "0..*" Evento : organiza >
+ComunidadAlumni "1" o-d- "0..*" Publicacion : agrupa >
+
+' Relaciones con Universidad y Administración
+Alumni "0..*" -r- "1..*" Titulacion : ha cursado >
+Administrador "1..*" -l- "0..*" Alumni : supervisa >
+Administrador "1..*" -d- "1" Universidad : pertenece a >
+Administrador "0..1" -l- "0..*" Evento : revisa y publica >
+Administrador "0..1" -l- "0..*" Publicacion : modera >
+Administrador "0..1" -r- "0..*" Empresa : valida >
+Administrador "0..1" -r- "0..*" OfertaEmpleo : revisa >
+
+' Relaciones del ámbito Empresarial
+Empresa "1" -d- "0..*" OfertaEmpleo : propone >
+OfertaEmpleo "1" o-d- "0..*" Candidatura : recibe >
+Alumni "1" -r- "0..*" Candidatura : presenta >
+
+' Dependencias de autorización
+Candidatura "0..*" ..> "1" AutorizacionDatos : requiere
+Evento "0..*" ..> "0..*" AutorizacionDatos : requiere
+@enduml
