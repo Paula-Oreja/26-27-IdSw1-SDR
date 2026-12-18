@@ -1,65 +1,31 @@
 @startuml
-title Secuencia - Sección 2: Ámbito Empresarial (Alta de Empresa y Validación de Oferta)
-
+title 2. Alta de Empresa y Publicación de Oferta
 autonumber
 skinparam shadowing false
-skinparam sequence {
-    ArrowColor #555555
-    ActorBorderColor #555555
-    LifeLineBorderColor #777777
-    ParticipantBackgroundColor #FAFAFA
-    ParticipantBorderColor #555555
-}
 
-actor UsuarioNoLogueado
 actor Empresa
 participant "Plataforma Alumni" as Sistema
-entity "Empresa" as EntEmpresa
-entity OfertaEmpleo
 actor Administrador
 
-== Alta y Validación de Empresa Colaboradora ==
+Empresa -> Sistema: Solicita el alta como empresa colaboradora
+Sistema -> Administrador: Notifica nueva solicitud pendiente de validación
 
-UsuarioNoLogueado -> Sistema : solicitarAltaEmpresa(datosEmpresa)
-Sistema -> EntEmpresa : crearSolicitud(estado = PendienteValidacion)
-EntEmpresa --> Sistema : empresaPendiente
-Sistema -> Administrador : notificarEmpresaPendiente()
-
-Administrador -> Sistema : abrirEmpresas() / abrirEmpresa()
 alt Empresa validada
-    Administrador -> Sistema : validarEmpresa(idEmpresa)
-    Sistema -> EntEmpresa : actualizarEstado(estado = Validada)
-    EntEmpresa --> Sistema : empresaValidada
-    Sistema --> Empresa : confirmarEmpresaValidada()
-else Empresa rechazada
-    Administrador -> Sistema : rechazarEmpresa(idEmpresa, motivo)
-    Sistema -> EntEmpresa : actualizarEstado(estado = Rechazada)
-    Sistema --> UsuarioNoLogueado : notificarRechazoYMotivo(motivo)
+Administrador -> Sistema: Valida a la empresa
+Sistema --> Empresa: Confirma el alta y habilita el acceso
+
+Empresa -> Sistema: Propone una nueva oferta de empleo
+Sistema -> Administrador: Notifica oferta pendiente de revisión
+
+alt Oferta aprobada
+Administrador -> Sistema: Aprueba y publica la oferta
+Sistema --> Empresa: Notifica que la oferta ya es visible
+else Oferta rechazada
+Administrador -> Sistema: Rechaza la oferta indicando el motivo
+Sistema --> Empresa: Solicita correcciones en la oferta
 end
-
-== Propuesta y Validación de Oferta de Empleo ==
-
-Empresa -> Sistema : proponerOferta(datosOferta)
-Sistema -> OfertaEmpleo : crearEnRevision(datosOferta)
-OfertaEmpleo --> Sistema : ofertaRegistrada(estado = PendienteRevision)
-Sistema --> Empresa : confirmarEnvioARevision()
-
-Administrador -> Sistema : abrirOfertas() / abrirOferta()
-Sistema -> OfertaEmpleo : obtenerPendientesRevision()
-OfertaEmpleo --> Sistema : listadoOfertas
-Sistema --> Administrador : mostrarOfertasPendientes()
-
-alt Oferta aprobada y publicada
-    Administrador -> Sistema : aprobarYPublicarOferta(idOferta)
-    Sistema -> OfertaEmpleo : actualizarEstado(estado = Publicada)
-    OfertaEmpleo --> Sistema : ofertaPublicada
-    Sistema --> Empresa : notificarOfertaPublicada(idOferta)
-    Sistema --> Administrador : confirmarPublicacion()
-else Oferta rechazada para corrección
-    Administrador -> Sistema : rechazarOferta(idOferta, motivo)
-    Sistema -> OfertaEmpleo : actualizarEstado(estado = Rechazada)
-    OfertaEmpleo --> Sistema : ofertaRechazada
-    Sistema --> Empresa : notificarRechazoYMotivo(idOferta, motivo)
-    Sistema --> Administrador : confirmarRechazo()
+else Empresa rechazada
+Administrador -> Sistema: Rechaza la solicitud de alta
+Sistema --> Empresa: Notifica el rechazo y el motivo
 end
 @enduml
